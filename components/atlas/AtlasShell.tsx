@@ -1,5 +1,6 @@
 import type { ReferenceRecord, SearchTaxon, TaxonRecord } from "../../lib/content/schemas";
 import { ResearchPanel } from "../research/ResearchPanel";
+import { SpecimenViewer } from "../specimen/SpecimenViewer";
 import { DesktopGate } from "./DesktopGate";
 import { TopBar } from "./TopBar";
 
@@ -25,7 +26,10 @@ export function AtlasShell({ taxon, taxa, references }: AtlasShellProps) {
         <div className="atlas-grid">
           <section aria-labelledby="specimen-heading" className="specimen-stage">
             <div className="specimen-stage__meta">
-              <p className="eyebrow">Specimen workspace · exterior</p>
+              <div>
+                <p className="eyebrow">Specimen workspace · exterior</p>
+                <h1 className="stage-taxon-name"><em>{taxon.scientificName}</em></h1>
+              </div>
               <p className={`status-line status-line--${taxon.status}`}>{statusLabel[taxon.status]}</p>
             </div>
             <div className="stage-register" aria-hidden="true">
@@ -33,21 +37,25 @@ export function AtlasShell({ taxon, taxa, references }: AtlasShellProps) {
               <span>66°</span>
               <span>01 / 50</span>
             </div>
-            <div className="archival-orbit" aria-hidden="true">
-              <span className="archival-orbit__axis archival-orbit__axis--horizontal" />
-              <span className="archival-orbit__axis archival-orbit__axis--vertical" />
-              <span className="archival-orbit__core" />
-            </div>
-            <div className="specimen-title">
-              <span className="specimen-title__index">TYR–001</span>
-              <h1 id="specimen-heading">{taxon.commonName ?? taxon.scientificName}</h1>
-              {taxon.commonName ? <p><em>{taxon.scientificName}</em></p> : null}
-            </div>
-            <p className="stage-note">
-              {taxon.status === "reconstruction_available"
-                ? "Drag to examine the reviewed exterior reconstruction."
-                : "No reviewed 3D reconstruction is published for this taxon yet."}
-            </p>
+            {hasResearch ? (
+              <SpecimenViewer taxon={taxon} />
+            ) : (
+              <>
+                <div className="archival-orbit" aria-hidden="true">
+                  <span className="archival-orbit__axis archival-orbit__axis--horizontal" />
+                  <span className="archival-orbit__axis archival-orbit__axis--vertical" />
+                  <span className="archival-orbit__core" />
+                </div>
+                <div className="specimen-title">
+                  <span className="specimen-title__index">INDEX / {taxa.findIndex((item) => item.slug === taxon.slug) + 1}</span>
+                  <h2 id="specimen-heading">{taxon.commonName ?? taxon.scientificName}</h2>
+                  {taxon.commonName ? <p><em>{taxon.scientificName}</em></p> : null}
+                </div>
+                <p className="stage-note">
+                  No reviewed 3D reconstruction is published for this taxon yet.
+                </p>
+              </>
+            )}
           </section>
 
           {hasResearch ? (
