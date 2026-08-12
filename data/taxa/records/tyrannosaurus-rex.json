@@ -79,6 +79,36 @@
       "referenceIds": ["smithsonian-usnm-pal555000", "smithsonian-nations-trex"],
       "competingInterpretation": "Proposed uses such as rising from rest or clasping a mate remain speculative.",
       "reviewedAt": "2026-08-11"
+    },
+    {
+      "id": "trex-robust-adult-skull",
+      "topic": "Cranial form",
+      "claim": "Adult T. rex had a deep, robust cranium with structural reinforcement suited to resisting high feeding loads; a life reconstruction should preserve that breadth and depth rather than use a narrow, gracile skull.",
+      "evidenceClass": "biomechanical_inference",
+      "confidence": "high",
+      "referenceIds": ["johnson-ransom-2026-cranial-biomechanics", "smithsonian-usnm-pal555000"],
+      "competingInterpretation": "Biomechanical performance does not determine the exact external thickness of every facial soft-tissue region.",
+      "reviewedAt": "2026-08-12"
+    },
+    {
+      "id": "trex-muscular-neck",
+      "topic": "Neck musculature",
+      "claim": "Adult T. rex had proportionally large neck-muscle attachment areas, supporting a deep, muscular neck rather than a narrow shrink-wrapped connection between skull and torso.",
+      "evidenceClass": "biomechanical_inference",
+      "confidence": "high",
+      "referenceIds": ["snively-russell-2007-neck-muscles", "johnson-ransom-2026-cranial-biomechanics"],
+      "competingInterpretation": "Muscle attachment and comparative anatomy constrain bulk and function but not a unique external neck outline.",
+      "reviewedAt": "2026-08-12"
+    },
+    {
+      "id": "trex-birdlike-foot-function",
+      "topic": "Feet and stance",
+      "claim": "The foot was digitigrade, with three main forward weight-bearing digits; trackway-informed modelling supports distal, toe-first contact and bird-like foot function rather than a flat plantigrade stance.",
+      "evidenceClass": "biomechanical_inference",
+      "confidence": "medium",
+      "referenceIds": ["boeye-2026-tyrannosaurus-foot", "smithsonian-usnm-pal555000"],
+      "competingInterpretation": "The 2026 model evaluates foot-strike consequences and broader tyrannosaur trackways; exact soft-tissue pad thickness in T. rex remains incompletely constrained.",
+      "reviewedAt": "2026-08-12"
     }
   ],
   "referenceIds": [
@@ -87,10 +117,13 @@
     "hutchinson-2011-trex-mass",
     "bell-2017-tyrannosauroid-integument",
     "smithsonian-usnm-pal555000",
-    "smithsonian-nations-trex"
+    "smithsonian-nations-trex",
+    "johnson-ransom-2026-cranial-biomechanics",
+    "snively-russell-2007-neck-muscles",
+    "boeye-2026-tyrannosaurus-foot"
   ],
-  "reviewedAt": "2026-08-11",
-  "recordVersion": "1.0.0",
+  "reviewedAt": "2026-08-12",
+  "recordVersion": "1.2.0",
   "assets": {
     "exterior": null,
     "skeleton": null,

@@ -1,0 +1,33 @@
+{
+  "kind": "generator_benchmark",
+  "speciesSlug": "tyrannosaurus-rex",
+  "id": "trellis-gguf-q4-v1",
+  "inputReferenceId": "trex-reference-v1",
+  "generator": "TRELLIS.2 GGUF via Modly",
+  "modelId": "Aero-Ex/Trellis2-GGUF",
+  "modelRevision": "main",
+  "codeRevision": "pending-install",
+  "seed": 0,
+  "status": "planned",
+  "license": {
+    "name": "MIT",
+    "url": "https://huggingface.co/microsoft/TRELLIS.2-4B",
+    "publicDisplay": "compatible",
+    "notes": "Microsoft identifies the official TRELLIS.2 model weights as MIT; the quantized conversion must preserve that notice and revision provenance."
+  },
+  "startedAt": null,
+  "completedAt": null,
+  "elapsedSeconds": null,
+  "peakMemoryMb": null,
+  "config": {
+    "pipeline": "fast",
+    "quantization": "Q4_K_M",
+    "ssSteps": 20,
+    "slatSteps": 20,
+    "foregroundRatio": 0.85,
+    "remeshResolution": 192,
+    "texture": false
+  },
+  "output": null,
+  "logPath": null
+}

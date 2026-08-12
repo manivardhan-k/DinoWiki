@@ -1,0 +1,91 @@
+{
+  "kind": "anatomy_review",
+  "speciesSlug": "tyrannosaurus-rex",
+  "id": "reference-v1-review",
+  "briefVersion": "1.0.0",
+  "candidateId": "reference:trex-reference-v1",
+  "reviewedAt": "2026-08-12",
+  "reviewer": {
+    "type": "automated",
+    "name": "DinoWiki production audit",
+    "qualification": "Constraint-by-constraint draft screening; not a scientific approval"
+  },
+  "results": [
+    {
+      "constraintId": "adult-proportion-envelope",
+      "result": "needs_review",
+      "notes": "The render is intentionally robust, but perspective and absent scale bars prevent a reliable mass-envelope judgment."
+    },
+    {
+      "constraintId": "horizontal-torso",
+      "result": "pass",
+      "notes": "The torso is approximately horizontal and does not use the obsolete upright posture."
+    },
+    {
+      "constraintId": "tail-counterbalance",
+      "result": "pass",
+      "notes": "The tail is long, elevated, and thick at its base without ground contact."
+    },
+    {
+      "constraintId": "deep-robust-skull",
+      "result": "pass",
+      "notes": "The head is deep and robust rather than gracile."
+    },
+    {
+      "constraintId": "covered-teeth-when-closed",
+      "result": "pass",
+      "notes": "The closed mouth has complete marginal tooth coverage."
+    },
+    {
+      "constraintId": "non-shrinkwrapped-face",
+      "result": "pass",
+      "notes": "Facial tissues do not trace skull openings or expose skeletal hollows."
+    },
+    {
+      "constraintId": "muscular-neck",
+      "result": "needs_review",
+      "notes": "The neck is deep, but the head-on-body transition needs orthographic comparison against the specimen envelope."
+    },
+    {
+      "constraintId": "short-muscular-forelimbs",
+      "result": "pass",
+      "notes": "The forelimbs are short with restrained muscle volume."
+    },
+    {
+      "constraintId": "two-manual-digits",
+      "result": "needs_review",
+      "notes": "Two claws are visible on each hand, but the three-quarter view cannot fully verify wrist orientation and hidden geometry."
+    },
+    {
+      "constraintId": "digitigrade-hindlimbs",
+      "result": "pass",
+      "notes": "The heels are held clear of the ground."
+    },
+    {
+      "constraintId": "pedal-digit-layout",
+      "result": "fail",
+      "notes": "The feet read as too columnar and elephantine; toe separation, digit proportions, and the elevated hallux require correction in the mesh."
+    },
+    {
+      "constraintId": "sampled-scaled-regions",
+      "result": "pass",
+      "notes": "Small-scale texture is visible across the sampled-region analogues without large dorsal armor."
+    },
+    {
+      "constraintId": "integument-uncertainty",
+      "result": "pass",
+      "notes": "The baseline is scaled and the metadata retains the uncertainty about unsampled localized filaments."
+    },
+    {
+      "constraintId": "color-is-plausible",
+      "result": "pass",
+      "notes": "The palette is restrained and explicitly recorded as non-evidentiary."
+    },
+    {
+      "constraintId": "neutral-audit-pose",
+      "result": "pass",
+      "notes": "The closed-mouth neutral stance exposes the main silhouette and avoids unsupported behavior."
+    }
+  ],
+  "status": "needs_review"
+}

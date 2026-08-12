@@ -1,0 +1,25 @@
+{
+  "kind": "publication_decision",
+  "speciesSlug": "tyrannosaurus-rex",
+  "briefVersion": "1.0.0",
+  "dossierVersion": "1.2.0",
+  "decidedAt": "2026-08-12",
+  "status": "draft",
+  "selectedBenchmarkId": null,
+  "anatomyReviewId": null,
+  "licenseReview": {
+    "status": "unknown",
+    "license": "Pending candidate selection",
+    "sourceUrl": "https://github.com/microsoft/TRELLIS.2/blob/main/LICENSE",
+    "reviewedAt": "2026-08-12"
+  },
+  "performanceReview": {
+    "status": "pending",
+    "fileSizeBytes": null,
+    "triangleCount": null,
+    "reviewedAt": null
+  },
+  "humanScientificReview": null,
+  "finalArtifact": null,
+  "notes": "Research and controlled reference work are present. No generated candidate, Blender correction, qualified human scientific review, or web artifact has passed yet; keep the atlas record research_available."
+}

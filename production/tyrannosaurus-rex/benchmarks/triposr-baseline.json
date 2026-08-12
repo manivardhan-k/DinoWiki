@@ -1,0 +1,29 @@
+{
+  "kind": "generator_benchmark",
+  "speciesSlug": "tyrannosaurus-rex",
+  "id": "triposr-baseline-v1",
+  "inputReferenceId": "trex-reference-v1",
+  "generator": "TripoSR",
+  "modelId": "stabilityai/TripoSR",
+  "modelRevision": "main",
+  "codeRevision": "pending-install",
+  "seed": 0,
+  "status": "planned",
+  "license": {
+    "name": "MIT",
+    "url": "https://github.com/VAST-AI-Research/TripoSR/blob/main/LICENSE",
+    "publicDisplay": "compatible",
+    "notes": "The official repository states that source code and pretrained models are released under MIT."
+  },
+  "startedAt": null,
+  "completedAt": null,
+  "elapsedSeconds": null,
+  "peakMemoryMb": null,
+  "config": {
+    "bakeTexture": false,
+    "mcResolution": 256,
+    "role": "lower-quality permissive baseline if the TRELLIS.2 Apple path cannot complete"
+  },
+  "output": null,
+  "logPath": null
+}

@@ -56,5 +56,6 @@ describe("taxonRecordSchema", () => {
 
 it("accepts every committed search entry and reference", () => {
   expect(taxonIndex.map((taxon) => searchTaxonSchema.parse(taxon))).toHaveLength(50);
-  expect(references.map((reference) => referenceRecordSchema.parse(reference))).toHaveLength(6);
+  expect(references.map((reference) => referenceRecordSchema.parse(reference))).toEqual(references);
+  expect(references.length).toBeGreaterThanOrEqual(6);
 });
