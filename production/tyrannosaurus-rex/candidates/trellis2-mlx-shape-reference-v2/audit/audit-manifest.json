@@ -1,0 +1,29 @@
+{
+  "source": "production/tyrannosaurus-rex/candidates/trellis2-mlx-shape-reference-v2/mesh.glb",
+  "meshObjects": 1,
+  "bounds": {
+    "minimum": [
+      -0.17532533407211304,
+      -0.23295122385025024,
+      -0.49996697902679443
+    ],
+    "maximum": [
+      0.17521554231643677,
+      0.23462751507759094,
+      0.49997395277023315
+    ]
+  },
+  "extents": [
+    0.3505408763885498,
+    0.4675787389278412,
+    0.9999409317970276
+  ],
+  "views": [
+    "x-positive.png",
+    "x-negative.png",
+    "y-positive.png",
+    "y-negative.png",
+    "z-positive.png",
+    "z-negative.png"
+  ]
+}

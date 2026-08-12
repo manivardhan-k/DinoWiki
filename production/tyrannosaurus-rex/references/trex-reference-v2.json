@@ -1,0 +1,16 @@
+{
+  "kind": "reference_input",
+  "speciesSlug": "tyrannosaurus-rex",
+  "id": "trex-reference-v2",
+  "file": "references/trex-reference-v2.png",
+  "sha256": "24ca98e0e57b1c6b8d74e8eb1cd5919c5338ebd9e38590f9403332208497fe5f",
+  "createdAt": "2026-08-12",
+  "role": "generator_input",
+  "evidenceRole": "not_evidence",
+  "source": {
+    "type": "ai_generated",
+    "tool": "OpenAI built-in image generation",
+    "promptFile": "references/trex-reference-v2.prompt.txt"
+  },
+  "notes": "A controlled second single-image reconstruction input derived from brief 1.0.0. The transparent PNG was produced from the retained chroma source references/trex-reference-v2-chroma.png (SHA-256 2285aa293da6c5ffc946a50e67d19a80bb92f20885788c3eb4e0bab8a3bd940c) using border-key sampling, a soft matte, thresholds 12 and 220, and despill. It is an AI production aid, not evidence and not an approved reconstruction."
+}

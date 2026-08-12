@@ -6,7 +6,7 @@
   "decidedAt": "2026-08-12",
   "status": "blocked",
   "selectedBenchmarkId": null,
-  "anatomyReviewId": "trellis2-mlx-shape-corrected-v1-review",
+  "anatomyReviewId": "trellis2-mlx-shape-reference-v2-corrected-review",
   "licenseReview": {
     "status": "compatible",
     "license": "TRELLIS.2 MIT; DINOv3 custom license for non-redistributed local conditioning",
@@ -15,11 +15,11 @@
   },
   "performanceReview": {
     "status": "fail",
-    "fileSizeBytes": 11512136,
-    "triangleCount": 482146,
+    "fileSizeBytes": 10529888,
+    "triangleCount": 440778,
     "reviewedAt": "2026-08-12"
   },
   "humanScientificReview": null,
   "finalArtifact": null,
-  "notes": "The local feasibility pilot completed: TripoSR and Apple-native TRELLIS.2 both generated GLBs, and TRELLIS.2 fit within 8.38 GiB peak MLX memory. Blender correction established canonical orientation and 12.3 m scale, but the single-image candidate still fails bilateral hand, foot, and neutral-pose constraints. The corrected GLB is non-watertight and exceeds the unoptimized web budget at 482,146 triangles and 11,512,136 bytes. No benchmark is selected, no public artifact is copied, and the atlas record must remain research_available. The next reconstruction phase requires multi-view or manually controlled Blender anatomy followed by qualified human scientific review."
+  "notes": "The local feasibility pilot completed: TripoSR and two Apple-native TRELLIS.2 runs generated GLBs within the 16 GB machine's memory envelope. The second three-quarter reference improved front and head readability and reduced the corrected candidate to 440,778 triangles and 10,529,888 bytes, but it still fails bilateral hand, foot, and neutral-pose constraints and remains non-watertight. Generated microdetail is not an evidence-mapped integument layer, no plausible-color texture has been approved, and the asset exceeds the unoptimized web budget. No benchmark is selected, no public artifact is copied, and the atlas record must remain research_available. The next reconstruction phase requires multi-view or manually controlled Blender anatomy followed by qualified human scientific review."
 }

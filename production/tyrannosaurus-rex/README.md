@@ -13,7 +13,7 @@ The generated reference image and all generator outputs are production aids, not
 
 ## Pilot result
 
-The 2026-08-12 local benchmark proved that Apple-native TRELLIS.2 shape generation is feasible on this 16 GB machine: the bounded 512 geometry path peaked at 8.38 GiB MLX memory. TripoSR also ran on Metal. Neither single-image output passed the anatomy gate, so neither appears in `public/specimens/` or replaces DinoWiki's explicitly non-reconstruction visualizer.
+The 2026-08-12 local benchmark proved that Apple-native TRELLIS.2 shape generation is feasible on this 16 GB machine: two bounded 512 geometry runs peaked at 8.38 and 8.26 GiB MLX memory. TripoSR also ran on Metal. Neither single-image TRELLIS.2 candidate passed the anatomy gate. A second three-quarter input improved front and head readability but did not recover countable bilateral manual digits, reliable feet, or a clean canonical stance. None of these candidates appears in `public/specimens/` or replaces DinoWiki's explicitly non-reconstruction visualizer.
 
 The next asset phase is multi-view or manually controlled Blender reconstruction, beginning with correct bilateral feet, hands, tail volume, and hidden-side anatomy. Texture and plausible color come only after the silhouette and topology pass, followed by qualified human scientific review.
 

@@ -1,0 +1,22 @@
+{
+  "kind": "candidate_correction_manifest",
+  "source": "production/tyrannosaurus-rex/candidates/trellis2-mlx-shape-reference-v2/mesh.glb",
+  "sourceSha256": "a4755b79b913785bcd1db67852e65abdd5efb8384c68b18a94939368fe45164c",
+  "sourceVertices": 218311,
+  "sourceFaces": 440782,
+  "sourceConnectedComponents": 3,
+  "operations": [
+    "evaluated 3 edge-connected components and retained the largest surface; discarded 2 vertices and 4 faces from minor components",
+    "mapped imported Z length to canonical X length",
+    "mapped negative imported Y image height to canonical Z up",
+    "normalized snout-to-tail extent to 12.3 meters",
+    "centered horizontal axes and placed lowest point at Z=0",
+    "assigned neutral non-evidentiary audit material"
+  ],
+  "uniformScale": 12.300726581814443,
+  "outputVertices": 218309,
+  "outputFaces": 440778,
+  "blendFile": "trex-candidate-v2.blend",
+  "glbFile": "mesh.glb",
+  "glbSha256": "17f952a0eddb1a027b874161c6725a3baaff80b151e42480b79438f03a48e061"
+}

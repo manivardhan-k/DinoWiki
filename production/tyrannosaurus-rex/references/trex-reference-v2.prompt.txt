@@ -1,0 +1,11 @@
+Use case: scientific-educational
+Asset type: controlled image-to-3D reconstruction input for a paleontology atlas
+Primary request: Generate a single scientifically conservative adult Tyrannosaurus rex in a neutral standing pose, shown from a front-left three-quarter orthographic-like view so body depth and bilateral anatomy are visible.
+Scene/backdrop: perfectly flat uniform solid #ff00ff chroma-key background, with no floor, horizon, shadow, gradient, texture, reflections, or lighting variation.
+Subject: one full-body robust adult T. rex, entire snout through tail tip and both feet inside frame; torso approximately horizontal; long elevated muscular tail extending rearward and slightly sideways without covering either foot; deep broad skull; closed mouth with lips covering all teeth; deep muscular neck; compact torso; short muscular arms with exactly two functional clawed digits on each hand; both arms clearly separated from the torso; digitigrade hindlimbs; both feet fully visible and separated, each with three forward weight-bearing toes and a small elevated hallux; no elephantine feet; small scales in sampled neck, pelvic, and tail regions; no dense body-wide feather coat.
+Style/medium: high-quality neutral 3D scientific life-reconstruction render, realistic anatomy, moderate surface detail, matte natural skin, not cinematic and not a movie-monster design.
+Composition/framing: camera around 25 degrees left of frontal, near-orthographic with minimal perspective distortion; both eyes, both shoulders, both arms, both hindlimbs, and both feet visible; generous padding; no body-part overlap that prevents counting fingers or toes.
+Lighting/mood: soft even studio illumination on the animal only, sufficient to read volume, but absolutely no cast or contact shadow on the background.
+Color palette: restrained charcoal-brown and muted umber countershading; do not use #ff00ff anywhere in the animal.
+Constraints: one animal only; anatomically neutral stance; no text; no labels; no watermark; no scenery; no pedestal; no open mouth; no exposed teeth; no pronated palms; no third finger; no tail drag.
+Avoid: Jurassic Park styling, roaring pose, extreme perspective, motion, aggressive expression, oversized crocodile scutes, spikes, osteoderms, elephant feet, merged limbs, cropped tail or claws.

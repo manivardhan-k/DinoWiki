@@ -1,0 +1,20 @@
+Generator: TRELLIS.2 Apple MLX geometry-only fork
+Code revision: 17347247c91c36c8cdc1896234983e878a457bba
+Official TRELLIS.2 model revision: af44b45f2e35a493886929c6d786e563ec68364d
+Input reference: trex-reference-v2
+Seed: 42
+Shape resolution: 512
+Sparse-structure resolution: 32
+Diffusion steps: 8
+Texture and 1024 cascade: omitted for the bounded 16 GB test
+
+DINOv3 conditioning: 0.7 seconds; 2.40 GiB peak MLX memory
+Sparse structure: 79.0 seconds; 788 tokens; 5.12 GiB peak
+Shape latent: 16.1 seconds; 7.57 GiB peak
+Shape decode: 2.6 seconds; 8.26 GiB peak
+Output: 218,469 vertices; 440,782 triangles; 7,911,788 bytes
+Topology audit: not watertight; Trimesh reports 2,718 face components after GLB
+vertex splitting, while Blender identifies three edge-connected components. The
+largest Blender component contains all but two vertices and four faces.
+Decision: completed benchmark, not selected; bilateral hand, foot, pose,
+integument, color, and web-budget gates remain unresolved or failed.

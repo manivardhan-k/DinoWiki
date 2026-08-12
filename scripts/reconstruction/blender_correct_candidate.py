@@ -159,7 +159,15 @@ def main() -> None:
         "sourceFaces": source_face_count,
         "sourceConnectedComponents": component_count,
         "operations": [
-            "evaluated edge-connected topology and retained the unified imported surface",
+            (
+                "evaluated edge-connected topology and retained the unified imported surface"
+                if component_count == 1
+                else (
+                    f"evaluated {component_count} edge-connected components and retained the largest surface; "
+                    f"discarded {source_vertex_count - len(vertices)} vertices and "
+                    f"{source_face_count - len(faces)} faces from minor components"
+                )
+            ),
             "mapped imported Z length to canonical X length",
             "mapped negative imported Y image height to canonical Z up",
             f"normalized snout-to-tail extent to {TARGET_LENGTH_METERS} meters",

@@ -1,0 +1,48 @@
+{
+  "kind": "generator_benchmark",
+  "speciesSlug": "tyrannosaurus-rex",
+  "id": "trellis2-mlx-shape-512-reference-v2",
+  "inputReferenceId": "trex-reference-v2",
+  "generator": "TRELLIS.2 Apple MLX geometry-only",
+  "modelId": "microsoft/TRELLIS.2-4B",
+  "modelRevision": "af44b45f2e35a493886929c6d786e563ec68364d",
+  "codeRevision": "17347247c91c36c8cdc1896234983e878a457bba",
+  "seed": 42,
+  "status": "completed",
+  "license": {
+    "name": "MIT (TRELLIS.2); DINOv3 License for local conditioning encoder",
+    "url": "https://github.com/microsoft/TRELLIS.2/blob/main/LICENSE",
+    "publicDisplay": "compatible",
+    "notes": "The generated geometry uses MIT-licensed TRELLIS.2 weights. DINOv3 was used locally as the required image-conditioning encoder and is not redistributed; its official license permits use and does not impose an output-display restriction."
+  },
+  "startedAt": "2026-08-12T08:24:13-04:00",
+  "completedAt": "2026-08-12T08:25:53-04:00",
+  "elapsedSeconds": 100,
+  "peakMemoryMb": 8458,
+  "config": {
+    "pipeline": "shape-only",
+    "shapeResolution": 512,
+    "sparseStructureResolution": 32,
+    "steps": 8,
+    "texture": false,
+    "cascade1024": false,
+    "sparseConvBackend": "pytorch-cpu",
+    "attentionBackend": "sdpa",
+    "computeBackend": "mlx-metal",
+    "derivedInputFile": "candidates/trellis2-mlx-shape-reference-v2/input-rgba.png",
+    "derivedInputSha256": "24ca98e0e57b1c6b8d74e8eb1cd5919c5338ebd9e38590f9403332208497fe5f",
+    "inputPreprocessing": "border-sampled chroma key, soft matte, transparent threshold 12, opaque threshold 220, despill",
+    "dinoModel": "facebook/dinov3-vitl16-pretrain-lvd1689m",
+    "dinoLicenseUrl": "https://github.com/facebookresearch/dinov3/blob/main/LICENSE.md",
+    "dinoWeightMirror": "Aero-Ex/Trellis2-GGUF/Vision/dinov3-vitl16-pretrain-lvd1689m.safetensors",
+    "dinoWeightSha256": "dcb2e45127cccbf1601e5f42fef165eea275c8e5213197e8dcf3f48822718179"
+  },
+  "output": {
+    "candidateId": "trellis2-mlx-shape-reference-v2",
+    "file": "candidates/trellis2-mlx-shape-reference-v2/mesh.glb",
+    "format": "glb",
+    "sha256": "a4755b79b913785bcd1db67852e65abdd5efb8384c68b18a94939368fe45164c",
+    "fileSizeBytes": 7911788
+  },
+  "logPath": "benchmarks/trellis2-mlx-shape-512-reference-v2.log"
+}
