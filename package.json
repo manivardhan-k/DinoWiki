@@ -17,6 +17,8 @@
     "assets:validate": "tsx scripts/validate-assets.ts",
     "production:validate": "tsx scripts/validate-production.ts",
     "glb:inspect": "tsx scripts/reconstruction/inspect-glb.ts",
+    "tripo:doctor": "tripo doctor --json --yes --no-open",
+    "reconstruct:tripo": "tsx scripts/reconstruction/run-tripo-pilot.ts",
     "check": "npm run lint && npm run test && npm run content:validate && npm run assets:validate && npm run production:validate && npm run build"
   },
   "dependencies": {
@@ -43,6 +45,7 @@
     "eslint-config-next": "^16.3.0",
     "jsdom": "^29.1.1",
     "tailwindcss": "^4.3.3",
+    "tripo-cli": "0.2.0",
     "tsx": "^4.23.12",
     "typescript": "^6.0.3",
     "vitest": "^4.1.10"

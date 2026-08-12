@@ -1,5 +1,6 @@
 .worktrees/
 .local-tools/
+tripo-out/
 *.blend1
 node_modules/
 .next/

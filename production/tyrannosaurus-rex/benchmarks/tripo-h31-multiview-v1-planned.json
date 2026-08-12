@@ -1,0 +1,45 @@
+{
+  "kind": "generator_benchmark",
+  "speciesSlug": "tyrannosaurus-rex",
+  "id": "tripo-h31-multiview-v1-planned",
+  "inputReferenceId": "trex-reference-v2",
+  "generator": "Tripo H Series via official tripo-cli",
+  "modelId": "v3.1-20260211",
+  "modelRevision": "v3.1-20260211",
+  "codeRevision": "tripo-cli@0.2.0",
+  "seed": 260812,
+  "status": "planned",
+  "license": {
+    "name": "Tripo Terms of Service and account-plan grant (verification pending)",
+    "url": "https://www.tripo3d.ai/terms",
+    "publicDisplay": "unknown",
+    "notes": "The API and Studio use separate billing systems, and output rights depend on the account and plan. Archive the applicable terms and confirm public-display and intended-use rights for the authenticated API account before selecting any output. Generated references are project-owned inputs, but that alone does not settle output licensing."
+  },
+  "startedAt": null,
+  "completedAt": null,
+  "elapsedSeconds": null,
+  "peakMemoryMb": null,
+  "config": {
+    "pipeline": [
+      "image-to-multiview",
+      "multiview-to-model"
+    ],
+    "source": "references/trex-reference-v2-chroma.png",
+    "canonicalViewOrder": [
+      "front",
+      "left",
+      "back",
+      "right"
+    ],
+    "texture": false,
+    "pbr": false,
+    "geometryQuality": "detailed",
+    "faceLimit": 250000,
+    "estimatedCreditsAtPlanning": 50,
+    "pricingCheckedAt": "2026-08-12",
+    "host": "Remote Tripo generation; local orchestration and audit on Apple Silicon"
+  },
+  "output": null,
+  "logPath": null,
+  "failureReason": "Awaiting interactive Tripo account authentication and account-specific license confirmation. No remote task was submitted and no credits were spent."
+}
