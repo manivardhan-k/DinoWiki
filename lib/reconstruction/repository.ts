@@ -6,6 +6,7 @@ import {
   type AnatomyReview,
   type CandidateTransformation,
   type GeneratorBenchmark,
+  type ManualCandidateManifest,
   type ProductionDocument,
   type PublicationDecision,
   type ReconstructionBrief,
@@ -33,6 +34,7 @@ function duplicates(values: string[]) {
 function documentId(document: ProductionDocument) {
   if (document.kind === "reconstruction_brief") return `brief:${document.version}`;
   if (document.kind === "publication_decision") return `decision:${document.decidedAt}`;
+  if (document.kind === "manual_candidate_manifest") return `manual:${document.candidateId}`;
   return `${document.kind}:${document.id}`;
 }
 
@@ -89,6 +91,10 @@ export function validateProductionDocuments(documents: ProductionDocument[]): Pr
     const transformations = speciesDocuments.filter(
       (document): document is CandidateTransformation => document.kind === "candidate_transformation",
     );
+    const manualCandidates = speciesDocuments.filter(
+      (document): document is ManualCandidateManifest =>
+        document.kind === "manual_candidate_manifest",
+    );
     const transformationsByOutput = new Map(
       transformations.map((transformation) => [transformation.output.candidateId, transformation]),
     );
@@ -123,6 +129,7 @@ export function validateProductionDocuments(documents: ProductionDocument[]): Pr
         benchmark.output ? [benchmark.output.candidateId] : [],
       ),
       ...transformations.map((transformation) => transformation.output.candidateId),
+      ...manualCandidates.map((candidate) => candidate.candidateId),
     ]);
     for (const transformation of transformations) {
       if (!knownCandidateIds.has(transformation.sourceCandidateId)) {
@@ -379,6 +386,27 @@ export async function validateProductionRoot(root = process.cwd()): Promise<Prod
           )),
         );
       }
+    }
+
+    if (document.kind === "manual_candidate_manifest") {
+      issues.push(
+        ...(await validateFile(
+          root,
+          document.speciesSlug,
+          document.output.file,
+          document.output.sha256,
+          `${document.speciesSlug}/manual/${document.candidateId}/output`,
+        )),
+      );
+      issues.push(
+        ...(await validateFile(
+          root,
+          document.speciesSlug,
+          document.workingFile.file,
+          document.workingFile.sha256,
+          `${document.speciesSlug}/manual/${document.candidateId}/working-file`,
+        )),
+      );
     }
 
     if (document.kind === "publication_decision" && document.status === "publishable" && document.finalArtifact) {

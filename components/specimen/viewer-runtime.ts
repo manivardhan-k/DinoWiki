@@ -1,6 +1,7 @@
 import * as THREE from "three";
 import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader.js";
 import { OrbitControls } from "three/examples/jsm/controls/OrbitControls.js";
+import { fitDistanceForSphere } from "../../lib/specimen/camera";
 import type { ViewerRuntime, ViewerRuntimeOptions } from "../../lib/specimen/types";
 
 function disposeMaterial(material: THREE.Material) {
@@ -32,8 +33,8 @@ export function createViewerRuntime(
 
   const scene = new THREE.Scene();
   const camera = new THREE.PerspectiveCamera(35, 1, 0.01, 1_000);
-  const initialPosition = new THREE.Vector3(4.8, 2.1, 7.4);
-  camera.position.copy(initialPosition);
+  const homePosition = new THREE.Vector3(4.8, 2.1, 7.4);
+  camera.position.copy(homePosition);
 
   scene.add(new THREE.HemisphereLight(0xeee9dd, 0x252821, 2.1));
   const keyLight = new THREE.DirectionalLight(0xfff1d5, 3.5);
@@ -86,6 +87,29 @@ export function createViewerRuntime(
     return gltf.scene;
   }
 
+  function frameObject(object: THREE.Object3D) {
+    const bounds = new THREE.Box3().setFromObject(object);
+    const center = bounds.getCenter(new THREE.Vector3());
+    const sphere = bounds.getBoundingSphere(new THREE.Sphere());
+    object.position.sub(center);
+
+    const distance = fitDistanceForSphere(
+      sphere.radius,
+      camera.fov,
+      Math.max(canvas.clientWidth, 1) / Math.max(canvas.clientHeight, 1),
+    );
+    const viewDirection = new THREE.Vector3(0.55, 0.22, 0.85).normalize();
+    camera.position.copy(viewDirection.multiplyScalar(distance));
+    homePosition.copy(camera.position);
+    camera.near = Math.max(sphere.radius / 100, 0.01);
+    camera.far = Math.max(distance + sphere.radius * 20, 100);
+    camera.updateProjectionMatrix();
+    controls.target.set(0, 0, 0);
+    controls.minDistance = Math.max(sphere.radius * 0.4, 0.1);
+    controls.maxDistance = distance * 4;
+    controls.update();
+  }
+
   return {
     async loadExterior(url) {
       const nextExterior = await loadScene(url);
@@ -96,16 +120,18 @@ export function createViewerRuntime(
       exterior = nextExterior;
       scene.add(exterior);
 
-      const bounds = new THREE.Box3().setFromObject(exterior);
-      const center = bounds.getCenter(new THREE.Vector3());
-      const size = bounds.getSize(new THREE.Vector3()).length();
-      exterior.position.sub(center);
-      controls.target.set(0, 0, 0);
-      camera.position.set(size * 0.55, size * 0.2, size * 0.85);
-      camera.near = Math.max(size / 1_000, 0.01);
-      camera.far = Math.max(size * 20, 100);
-      camera.updateProjectionMatrix();
-      controls.update();
+      frameObject(exterior);
+    },
+    async loadEvidenceSkeleton(url) {
+      const nextSkeleton = await loadScene(url);
+      if (skeleton) {
+        scene.remove(skeleton);
+        disposeObject(skeleton);
+      }
+      skeleton = nextSkeleton;
+      scene.add(skeleton);
+
+      frameObject(skeleton);
     },
     setAutoRotate(enabled) {
       controls.autoRotate = enabled && !options.reducedMotion;
@@ -145,7 +171,7 @@ export function createViewerRuntime(
       if (skeleton) skeleton.visible = visible;
     },
     resetCamera() {
-      camera.position.copy(initialPosition);
+      camera.position.copy(homePosition);
       controls.target.set(0, 0, 0);
       controls.update();
     },

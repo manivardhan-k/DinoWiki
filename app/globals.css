@@ -390,6 +390,81 @@ kbd {
   text-transform: none;
 }
 
+.specimen-viewer--evidence {
+  background:
+    radial-gradient(circle at 54% 42%, rgba(188, 148, 85, 0.1), transparent 34%),
+    linear-gradient(145deg, rgba(13, 16, 14, 0.98), rgba(29, 28, 23, 0.96));
+}
+
+.viewer-evidence-intro {
+  align-items: flex-start;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  left: clamp(1.5rem, 5vw, 4rem);
+  max-width: 35rem;
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 2;
+}
+
+.viewer-evidence-intro h2,
+.viewer-evidence-intro p {
+  margin: 0;
+}
+
+.viewer-evidence-intro h2 {
+  color: var(--paper);
+  font-family: var(--font-display), Georgia, serif;
+  font-size: clamp(2rem, 4vw, 4rem);
+  font-weight: 500;
+  line-height: 0.96;
+  max-width: 12ch;
+}
+
+.viewer-evidence-intro > p:not(.eyebrow) {
+  color: color-mix(in srgb, var(--bone) 72%, transparent);
+  line-height: 1.65;
+  max-width: 58ch;
+}
+
+.viewer-evidence-intro button {
+  background: var(--ochre);
+  border: 1px solid var(--ochre);
+  border-radius: 999px;
+  color: #17120d;
+  cursor: pointer;
+  font: inherit;
+  font-weight: 700;
+  padding: 0.8rem 1.15rem;
+}
+
+.viewer-evidence-intro button:hover {
+  background: var(--paper);
+  border-color: var(--paper);
+}
+
+.viewer-evidence-attribution {
+  align-items: center;
+  bottom: 1rem;
+  color: color-mix(in srgb, var(--bone) 62%, transparent);
+  display: flex;
+  flex-wrap: wrap;
+  font-size: 0.7rem;
+  gap: 0.45rem 0.9rem;
+  left: clamp(1.5rem, 5vw, 4rem);
+  margin: 0;
+  position: absolute;
+  max-width: 56%;
+  text-transform: uppercase;
+  z-index: 3;
+}
+
+.viewer-evidence-attribution a {
+  color: var(--paper);
+}
+
 .viewer-controls {
   position: absolute;
   right: 2rem;

@@ -47,6 +47,29 @@ describe("GLB inspection", () => {
     });
   });
 
+  it("applies node hierarchy transforms when combining world-space bounds", () => {
+    const glb = createGlb({
+      asset: { version: "2.0" },
+      accessors: [{ count: 8, type: "VEC3", min: [-1, -1, -1], max: [1, 1, 1] }],
+      meshes: [{ primitives: [{ attributes: { POSITION: 0 }, mode: 4 }] }],
+      scenes: [{ nodes: [0] }],
+      scene: 0,
+      nodes: [
+        { translation: [10, 0, 0], rotation: [0, 0, Math.SQRT1_2, Math.SQRT1_2], children: [1] },
+        { mesh: 0, translation: [0, 3, 0], scale: [2, 1, 0.5] },
+      ],
+    });
+
+    const bounds = inspectGlbBuffer(glb).bounds;
+    expect(bounds).not.toBeNull();
+    expect(bounds!.minimum[0]).toBeCloseTo(6);
+    expect(bounds!.minimum[1]).toBeCloseTo(-2);
+    expect(bounds!.minimum[2]).toBeCloseTo(-0.5);
+    expect(bounds!.maximum[0]).toBeCloseTo(8);
+    expect(bounds!.maximum[1]).toBeCloseTo(2);
+    expect(bounds!.maximum[2]).toBeCloseTo(0.5);
+  });
+
   it("rejects a payload without the GLB magic header", () => {
     expect(() => inspectGlbBuffer(Buffer.from("not-a-glb"))).toThrow("Invalid GLB header");
   });

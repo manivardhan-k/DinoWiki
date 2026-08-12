@@ -1,0 +1,16 @@
+{
+  "kind": "reference_input",
+  "speciesSlug": "tyrannosaurus-rex",
+  "id": "trex-reference-v3-rear",
+  "file": "references/trex-reference-v3-rear.png",
+  "sha256": "521adf58df9afa6474df6d369141ad3f8eeaf676e2afcfecb4599f33f8441ec8",
+  "createdAt": "2026-08-12",
+  "role": "generator_input",
+  "evidenceRole": "not_evidence",
+  "source": {
+    "type": "ai_generated",
+    "tool": "OpenAI built-in image generation edit",
+    "promptFile": "references/trex-reference-v3-rear.prompt.txt"
+  },
+  "notes": "Opposite rear three-quarter companion to trex-reference-v2 for an experimental two-view reconstruction. The transparent PNG was produced from the retained chroma source references/trex-reference-v3-rear-chroma.png (SHA-256 37b1e89b010efd207e1d4099ad565e061f73b4fdb285b4b9918921c574843866) using the same border-key, soft-matte, threshold, and despill workflow. The view exposes hidden-side mass but still has AI-authored distal anatomy. It is not evidence and not an approved reconstruction."
+}

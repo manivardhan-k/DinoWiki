@@ -1,4 +1,5 @@
-import { access } from "node:fs/promises";
+import { createHash } from "node:crypto";
+import { readFile } from "node:fs/promises";
 import path from "node:path";
 import { getTaxon, listTaxa } from "../lib/content/repository";
 
@@ -13,7 +14,7 @@ for (const record of records) {
     issues.push(`${record.slug}: published exterior has not been reviewed against its brief`);
   }
 
-  const localAssets = [assets.exterior, assets.skeleton].filter(Boolean);
+  const localAssets = [assets.exterior, assets.skeleton, assets.evidenceSkeleton].filter(Boolean);
   for (const asset of localAssets) {
     if (!asset) continue;
     if (!asset.license || !asset.sourceUrl) {
@@ -29,7 +30,11 @@ for (const record of records) {
       continue;
     }
     try {
-      await access(path.join(process.cwd(), "public", relativePath));
+      const contents = await readFile(path.join(process.cwd(), "public", relativePath));
+      const digest = createHash("sha256").update(contents).digest("hex");
+      if (digest !== asset.sha256.toLowerCase()) {
+        issues.push(`${record.slug}/${asset.id}: SHA-256 does not match the asset manifest`);
+      }
     } catch {
       issues.push(`${record.slug}/${asset.id}: missing public/${relativePath}`);
     }

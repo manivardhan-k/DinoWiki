@@ -12,10 +12,15 @@ export function SpecimenViewer({ taxon }: { taxon: TaxonRecord }) {
   const runtimeRef = useRef<ViewerRuntime | null>(null);
   const [rotating, setRotating] = useState(true);
   const [skeletonVisible, setSkeletonVisible] = useState(false);
-  const [loadState, setLoadState] = useState<"loading" | "ready" | "error">("loading");
+  const [evidenceRequested, setEvidenceRequested] = useState(false);
+  const [loadState, setLoadState] = useState<"idle" | "loading" | "ready" | "error">(
+    capabilities.hasReviewedExterior ? "loading" : "idle",
+  );
 
   useEffect(() => {
-    if (!capabilities.hasReviewedExterior || !taxon.assets.exterior || !canvasRef.current) {
+    const exterior = capabilities.hasReviewedExterior ? taxon.assets.exterior : null;
+    const evidenceSkeleton = evidenceRequested ? taxon.assets.evidenceSkeleton : null;
+    if ((!exterior && !evidenceSkeleton) || !canvasRef.current) {
       return;
     }
 
@@ -24,18 +29,27 @@ export function SpecimenViewer({ taxon }: { taxon: TaxonRecord }) {
 
     async function startViewer() {
       try {
+        setLoadState("loading");
         const { createViewerRuntime } = await import("./viewer-runtime");
-        if (cancelled || !canvasRef.current || !taxon.assets.exterior) return;
+        if (cancelled || !canvasRef.current) return;
 
         runtime = createViewerRuntime(canvasRef.current, {
-          reducedMotion: window.matchMedia("(prefers-reduced-motion: reduce)").matches,
-          skeletonUrl: taxon.assets.skeleton?.url ?? null,
-          variants: Object.fromEntries(
-            taxon.assets.colorVariants.map((variant) => [variant.id, variant.textureUrl]),
-          ),
+          reducedMotion:
+            typeof window.matchMedia === "function" &&
+            window.matchMedia("(prefers-reduced-motion: reduce)").matches,
+          skeletonUrl: exterior ? (taxon.assets.skeleton?.url ?? null) : null,
+          variants: exterior
+            ? Object.fromEntries(
+                taxon.assets.colorVariants.map((variant) => [variant.id, variant.textureUrl]),
+              )
+            : {},
         });
         runtimeRef.current = runtime;
-        await runtime.loadExterior(taxon.assets.exterior.url);
+        if (exterior) {
+          await runtime.loadExterior(exterior.url);
+        } else if (evidenceSkeleton) {
+          await runtime.loadEvidenceSkeleton(evidenceSkeleton.url);
+        }
         if (!cancelled) setLoadState("ready");
       } catch {
         if (!cancelled) setLoadState("error");
@@ -48,9 +62,69 @@ export function SpecimenViewer({ taxon }: { taxon: TaxonRecord }) {
       runtime?.dispose();
       if (runtimeRef.current === runtime) runtimeRef.current = null;
     };
-  }, [capabilities.hasReviewedExterior, taxon.assets]);
+  }, [capabilities.hasReviewedExterior, evidenceRequested, taxon.assets]);
 
   if (!capabilities.hasReviewedExterior) {
+    const evidenceSkeleton = taxon.assets.evidenceSkeleton;
+    if (capabilities.canExploreEvidenceSkeleton && evidenceSkeleton) {
+      const isSue = /sue/i.test(evidenceSkeleton.id);
+      return (
+        <div className="specimen-viewer specimen-viewer--evidence">
+          {evidenceRequested ? (
+            <>
+              <canvas
+                aria-label={`Interactive fossil evidence model of ${taxon.scientificName}`}
+                className="specimen-viewer__canvas"
+                ref={canvasRef}
+              />
+              {loadState === "loading" ? (
+                <p className="viewer-message" role="status">Loading mounted fossil evidence…</p>
+              ) : null}
+              {loadState === "error" ? (
+                <p className="viewer-message viewer-message--error" role="alert">
+                  The fossil evidence model could not be displayed. The scientific record remains
+                  available.
+                </p>
+              ) : null}
+              <ViewerControls
+                capabilities={capabilities}
+                colorVariants={[]}
+                onReset={() => runtimeRef.current?.resetCamera()}
+                onRotationChange={(enabled) => {
+                  runtimeRef.current?.setAutoRotate(enabled);
+                  setRotating(enabled);
+                }}
+                onSkeletonChange={() => undefined}
+                onVariantChange={() => undefined}
+                rotating={rotating}
+                skeletonVisible={false}
+              />
+            </>
+          ) : (
+            <div className="viewer-evidence-intro">
+              <p className="eyebrow">Fossil evidence available</p>
+              <h2>Reviewed life reconstruction is in production.</h2>
+              <p>
+                Explore an official mounted fossil/cast scan while the exterior model is reviewed.
+                It shows skeletal evidence—not living-animal appearance, soft tissue, or a canonical
+                life pose.
+              </p>
+              <button onClick={() => setEvidenceRequested(true)} type="button">
+                Explore {isSue ? "SUE " : ""}fossil evidence
+              </button>
+            </div>
+          )}
+          <p className="viewer-evidence-attribution">
+            <span>{evidenceSkeleton.attribution}</span>
+            <span>{evidenceSkeleton.license}</span>
+            <a href={evidenceSkeleton.sourceUrl} rel="noreferrer" target="_blank">
+              Source record
+            </a>
+          </p>
+        </div>
+      );
+    }
+
     return (
       <div className="viewer-pending" role="status">
         <div aria-hidden="true" className="viewer-pending__graphic">

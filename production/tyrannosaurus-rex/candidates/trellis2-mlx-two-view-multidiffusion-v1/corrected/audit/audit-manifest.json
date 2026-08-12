@@ -1,0 +1,29 @@
+{
+  "source": "production/tyrannosaurus-rex/candidates/trellis2-mlx-two-view-multidiffusion-v1/corrected/mesh.glb",
+  "meshObjects": 1,
+  "bounds": {
+    "minimum": [
+      -6.150000095367432,
+      -3.56681489944458,
+      0.0
+    ],
+    "maximum": [
+      6.150000095367432,
+      3.56681489944458,
+      8.70424747467041
+    ]
+  },
+  "extents": [
+    12.300000190734863,
+    7.13362979888916,
+    8.70424747467041
+  ],
+  "views": [
+    "x-positive.png",
+    "x-negative.png",
+    "y-positive.png",
+    "y-negative.png",
+    "z-positive.png",
+    "z-negative.png"
+  ]
+}

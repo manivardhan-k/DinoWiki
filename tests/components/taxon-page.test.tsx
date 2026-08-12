@@ -32,7 +32,7 @@ describe("taxon route", () => {
       screen.getByRole("region", { name: "Tyrannosaurus rex" }),
     ).toBeVisible();
     expect(
-      screen.getByText(/reviewed 3D reconstruction is in production/i),
+      screen.getByText(/reviewed life reconstruction is in production/i),
     ).toBeVisible();
     expect(
       screen.getByRole("heading", { name: /reconstruction evidence/i }),

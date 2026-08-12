@@ -2,9 +2,15 @@
   "kind": "reconstruction_brief",
   "speciesSlug": "tyrannosaurus-rex",
   "version": "1.0.0",
-  "dossierVersion": "1.2.0",
+  "dossierVersion": "1.3.0",
   "preparedAt": "2026-08-12",
   "specimenBasis": [
+    {
+      "id": "field-museum-sue-pr-2081",
+      "label": "SUE mounted full cast (PR 2081) public 3D scan",
+      "sourceUrl": "https://mm.fieldmuseum.org/b363f2cf-2958-4229-88fa-6b9e7a2e8bc7",
+      "role": "interactive skeletal evidence and a mounted-cast comparison layer; not a life-surface or canonical-pose reference"
+    },
     {
       "id": "usnm-pal-555000",
       "label": "USNM PAL 555000 (Nation's T. rex)",

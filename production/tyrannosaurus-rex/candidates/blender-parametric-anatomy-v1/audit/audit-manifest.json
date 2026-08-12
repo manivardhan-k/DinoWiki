@@ -1,0 +1,29 @@
+{
+  "source": "production/tyrannosaurus-rex/candidates/blender-parametric-anatomy-v1/mesh.glb",
+  "meshObjects": 33,
+  "bounds": {
+    "minimum": [
+      -6.150000095367432,
+      -1.2176454067230225,
+      0.0
+    ],
+    "maximum": [
+      6.149999618530273,
+      1.2176454067230225,
+      5.033687114715576
+    ]
+  },
+  "extents": [
+    12.299999237060547,
+    2.435290813446045,
+    5.033687114715576
+  ],
+  "views": [
+    "x-positive.png",
+    "x-negative.png",
+    "y-positive.png",
+    "y-negative.png",
+    "z-positive.png",
+    "z-negative.png"
+  ]
+}

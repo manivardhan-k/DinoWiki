@@ -51,6 +51,7 @@ export function makeValidTaxonRecord(): TaxonRecord {
     assets: {
       exterior: makeAssetFile(),
       skeleton: null,
+      evidenceSkeleton: null,
       colorVariants: [],
       hotspots: [],
       reviewedAgainstBrief: true,
@@ -64,6 +65,7 @@ export const trexResearchOnlyFixture: TaxonRecord = {
   assets: {
     exterior: null,
     skeleton: null,
+    evidenceSkeleton: null,
     colorVariants: [],
     hotspots: [],
     reviewedAgainstBrief: false,

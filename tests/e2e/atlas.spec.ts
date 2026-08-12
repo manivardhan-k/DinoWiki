@@ -58,6 +58,25 @@ test("shows claim-level evidence, citation destinations, and methodology", async
   await expect(page.getByRole("heading", { name: /five evidence classes/i })).toBeVisible();
 });
 
+test("loads the official SUE scan as evidence without presenting it as a life reconstruction", async ({ page }) => {
+  await page.goto("/taxa/tyrannosaurus-rex");
+
+  await expect(page.getByText(/reviewed life reconstruction is in production/i)).toBeVisible();
+  await expect(page.getByText(/mounted fossil\/cast scan/i)).toBeVisible();
+  await page.getByRole("button", { name: /explore sue fossil evidence/i }).click();
+
+  await expect(page.getByLabel(/interactive fossil evidence model of tyrannosaurus rex/i)).toBeVisible();
+  await expect(page.getByRole("button", { name: /reset view/i })).toBeVisible();
+  await expect(page.getByRole("button", { name: /pause rotation/i })).toBeVisible();
+  await expect(page.getByText(/loading mounted fossil evidence/i)).toHaveCount(0, {
+    timeout: 15_000,
+  });
+  await expect(page.getByLabel(/interactive reviewed reconstruction/i)).toHaveCount(0);
+  await expect(page.getByText(/fossil evidence model could not be displayed/i)).toHaveCount(0);
+  await expect(page.getByText("© Field Museum of Natural History · PR 2081")).toBeVisible();
+  await expect(page.getByText("CC BY-NC 4.0")).toBeVisible();
+});
+
 test("uses a desktop gate without removing the underlying document", async ({ page }) => {
   await page.setViewportSize({ width: 900, height: 900 });
   await page.goto("/taxa/tyrannosaurus-rex");

@@ -1,0 +1,29 @@
+{
+  "source": "production/tyrannosaurus-rex/references/field-museum-sue-full-cast.glb",
+  "meshObjects": 11,
+  "bounds": {
+    "minimum": [
+      -524.9320068359375,
+      106.54885864257812,
+      -1.2140343189239502
+    ],
+    "maximum": [
+      -512.4684448242188,
+      114.97916412353516,
+      2.620327949523926
+    ]
+  },
+  "extents": [
+    12.46356201171875,
+    8.430305480957031,
+    3.834362268447876
+  ],
+  "views": [
+    "x-positive.png",
+    "x-negative.png",
+    "y-positive.png",
+    "y-negative.png",
+    "z-positive.png",
+    "z-negative.png"
+  ]
+}

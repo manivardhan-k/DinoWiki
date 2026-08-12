@@ -18,6 +18,7 @@ const statusLabel = {
 
 export function AtlasShell({ taxon, taxa, references }: AtlasShellProps) {
   const hasResearch = "summary" in taxon;
+  const hasEvidenceSkeleton = hasResearch && Boolean(taxon.assets.evidenceSkeleton);
   const taxonPosition = taxa.findIndex((item) => item.slug === taxon.slug) + 1;
   const registerPosition = `${String(taxonPosition).padStart(2, "0")} / ${String(taxa.length).padStart(2, "0")}`;
 
@@ -29,7 +30,11 @@ export function AtlasShell({ taxon, taxa, references }: AtlasShellProps) {
           <section aria-labelledby="specimen-heading" className="specimen-stage">
             <div className="specimen-stage__meta">
               <div>
-                <p className="eyebrow">Specimen workspace · exterior</p>
+                <p className="eyebrow">
+                  Specimen workspace · {hasEvidenceSkeleton && taxon.status !== "reconstruction_available"
+                    ? "skeletal evidence"
+                    : "exterior"}
+                </p>
                 <h1 className="stage-taxon-name" id="specimen-heading"><em>{taxon.scientificName}</em></h1>
               </div>
               <p className={`status-line status-line--${taxon.status}`}>{statusLabel[taxon.status]}</p>

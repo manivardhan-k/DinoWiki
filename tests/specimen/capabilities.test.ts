@@ -6,6 +6,7 @@ import { makeAssetFile } from "../fixtures/taxa";
 const emptyManifest: SpecimenAssetManifest = {
   exterior: null,
   skeleton: null,
+  evidenceSkeleton: null,
   colorVariants: [],
   hotspots: [],
   reviewedAgainstBrief: false,
@@ -33,6 +34,7 @@ describe("viewer capabilities", () => {
         id: "trex-skeleton-v1",
         alignedToExterior: true,
       }),
+      evidenceSkeleton: null,
       colorVariants: [
         {
           id: "earth-umber",
@@ -55,8 +57,20 @@ describe("viewer capabilities", () => {
     expect(capabilities).toEqual({
       hasReviewedExterior: true,
       canShowSkeleton: true,
+      canExploreEvidenceSkeleton: false,
       canChangeColor: true,
       hasHotspots: true,
     });
+  });
+
+  it("exposes a standalone evidence skeleton without opening the life-reconstruction gate", () => {
+    const capabilities = deriveViewerCapabilities({
+      ...emptyManifest,
+      evidenceSkeleton: makeAssetFile({ id: "sue-full-cast-scan" }),
+    });
+
+    expect(capabilities.hasReviewedExterior).toBe(false);
+    expect(capabilities.canExploreEvidenceSkeleton).toBe(true);
+    expect(capabilities.canShowSkeleton).toBe(false);
   });
 });

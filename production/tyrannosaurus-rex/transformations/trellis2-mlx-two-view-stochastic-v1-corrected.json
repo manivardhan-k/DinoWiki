@@ -1,0 +1,32 @@
+{
+  "kind": "candidate_transformation",
+  "speciesSlug": "tyrannosaurus-rex",
+  "id": "trellis2-mlx-two-view-stochastic-v1-corrected",
+  "sourceCandidateId": "trellis2-mlx-two-view-stochastic-v1",
+  "createdAt": "2026-08-12T08:41:52-04:00",
+  "tool": {
+    "name": "Blender",
+    "version": "5.2.0 LTS",
+    "script": "scripts/reconstruction/blender_correct_candidate.py"
+  },
+  "operations": [
+    { "id": "topology-assessment", "description": "Confirmed one edge-connected imported surface with 222,084 Blender vertices and 447,956 faces." },
+    { "id": "canonical-orientation", "description": "Mapped generator axes to X length, Y depth, and Z up." },
+    { "id": "adult-length-normalization", "description": "Applied uniform scale 12.30006378326113 for a 12.3 m head-to-tail extent." },
+    { "id": "ground-and-center", "description": "Centered the horizontal axes and placed the lowest point at Z=0." },
+    { "id": "audit-material", "description": "Assigned neutral non-evidentiary clay for six-view auditing." }
+  ],
+  "workingFile": {
+    "file": "candidates/trellis2-mlx-two-view-stochastic-v1/corrected/trex-multiview-stochastic-v1.blend",
+    "format": "blend",
+    "sha256": "be2e33f970520f4259e2305f0a18b49e989de4b9a0489a9c2bb02a2f44d40da2",
+    "fileSizeBytes": 10652691
+  },
+  "output": {
+    "candidateId": "trellis2-mlx-two-view-stochastic-v1-corrected",
+    "file": "candidates/trellis2-mlx-two-view-stochastic-v1/corrected/mesh.glb",
+    "format": "glb",
+    "sha256": "e248ae09b88db9e8f918d05fc038169d4c384fb5b5b89c3ad0620f264d93a71d",
+    "fileSizeBytes": 10706624
+  }
+}

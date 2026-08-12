@@ -76,5 +76,13 @@
     "year": 2026,
     "url": "https://doi.org/10.1098/rsos.252139",
     "doi": "10.1098/rsos.252139"
+  },
+  {
+    "id": "field-museum-sue-3d",
+    "type": "institutional",
+    "title": "Tyrannosaurus Rex full cast 3D scan (PR 2081)",
+    "authors": ["Field Museum of Natural History"],
+    "year": 2026,
+    "url": "https://mm.fieldmuseum.org/b363f2cf-2958-4229-88fa-6b9e7a2e8bc7"
   }
 ]

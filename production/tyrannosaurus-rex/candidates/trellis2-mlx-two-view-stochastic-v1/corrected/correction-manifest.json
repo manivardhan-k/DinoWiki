@@ -1,0 +1,22 @@
+{
+  "kind": "candidate_correction_manifest",
+  "source": "production/tyrannosaurus-rex/candidates/trellis2-mlx-two-view-stochastic-v1/mesh.glb",
+  "sourceSha256": "ddac4ab4679c64f9c08f5d7f7d91445aa95e2a1968b67af74f4f2f881f47e693",
+  "sourceVertices": 222084,
+  "sourceFaces": 447956,
+  "sourceConnectedComponents": 1,
+  "operations": [
+    "evaluated edge-connected topology and retained the unified imported surface",
+    "mapped imported Z length to canonical X length",
+    "mapped negative imported Y image height to canonical Z up",
+    "normalized snout-to-tail extent to 12.3 meters",
+    "centered horizontal axes and placed lowest point at Z=0",
+    "assigned neutral non-evidentiary audit material"
+  ],
+  "uniformScale": 12.30006378326113,
+  "outputVertices": 222084,
+  "outputFaces": 447956,
+  "blendFile": "trex-multiview-stochastic-v1.blend",
+  "glbFile": "mesh.glb",
+  "glbSha256": "e248ae09b88db9e8f918d05fc038169d4c384fb5b5b89c3ad0620f264d93a71d"
+}

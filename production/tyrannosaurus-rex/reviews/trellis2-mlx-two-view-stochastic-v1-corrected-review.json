@@ -1,0 +1,31 @@
+{
+  "kind": "anatomy_review",
+  "speciesSlug": "tyrannosaurus-rex",
+  "id": "trellis2-mlx-two-view-stochastic-v1-corrected-review",
+  "briefVersion": "1.0.0",
+  "candidateId": "trellis2-mlx-two-view-stochastic-v1-corrected",
+  "reviewedAt": "2026-08-12",
+  "reviewer": {
+    "type": "automated",
+    "name": "DinoWiki corrected six-view multiview audit",
+    "qualification": "Topology inspection plus visual constraint screening; not a scientific approval"
+  },
+  "results": [
+    { "constraintId": "adult-proportion-envelope", "result": "needs_review", "notes": "Length is normalized to 12.3 m, while generated body volume remains uncalibrated." },
+    { "constraintId": "horizontal-torso", "result": "pass", "notes": "The torso is approximately horizontal." },
+    { "constraintId": "tail-counterbalance", "result": "pass", "notes": "A long elevated tail is present." },
+    { "constraintId": "deep-robust-skull", "result": "needs_review", "notes": "The head reads as deep but lacks specimen-verified geometry." },
+    { "constraintId": "covered-teeth-when-closed", "result": "pass", "notes": "The mouth is closed without an exposed marginal tooth row." },
+    { "constraintId": "non-shrinkwrapped-face", "result": "needs_review", "notes": "Soft-tissue volume is present but AI-inferred." },
+    { "constraintId": "muscular-neck", "result": "pass", "notes": "The neck is deep and continuous with the torso." },
+    { "constraintId": "short-muscular-forelimbs", "result": "needs_review", "notes": "Short arms exist, but distal geometry is poorly separated." },
+    { "constraintId": "two-manual-digits", "result": "fail", "notes": "Exactly two functional digits cannot be reliably counted on both hands." },
+    { "constraintId": "digitigrade-hindlimbs", "result": "needs_review", "notes": "The stance suggests raised heels but distal limb geometry is fused." },
+    { "constraintId": "pedal-digit-layout", "result": "fail", "notes": "Feet are fused into broad shapes; three forward digits, digit III, and halluces are not verifiable bilaterally." },
+    { "constraintId": "sampled-scaled-regions", "result": "needs_review", "notes": "Generated microdetail is not mapped to fossil skin samples." },
+    { "constraintId": "integument-uncertainty", "result": "needs_review", "notes": "No reviewed integument layer exists." },
+    { "constraintId": "color-is-plausible", "result": "needs_review", "notes": "Only neutral audit clay is present." },
+    { "constraintId": "neutral-audit-pose", "result": "fail", "notes": "The silhouette is neutral, but bilateral hands and feet are not anatomy-auditable." }
+  ],
+  "status": "fail"
+}

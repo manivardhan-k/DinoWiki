@@ -109,6 +109,16 @@
       "referenceIds": ["boeye-2026-tyrannosaurus-foot", "smithsonian-usnm-pal555000"],
       "competingInterpretation": "The 2026 model evaluates foot-strike consequences and broader tyrannosaur trackways; exact soft-tissue pad thickness in T. rex remains incompletely constrained.",
       "reviewedAt": "2026-08-12"
+    },
+    {
+      "id": "trex-sue-mounted-skeleton-scan",
+      "topic": "Fossil evidence model",
+      "claim": "The Field Museum's public 3D asset records the museum's mounted full cast of SUE (PR 2081) and can be explored as skeletal evidence.",
+      "evidenceClass": "direct",
+      "confidence": "high",
+      "referenceIds": ["field-museum-sue-3d"],
+      "competingInterpretation": "A mounted cast records bones and their museum arrangement; it does not preserve the living animal's soft-tissue outline, color, or a uniquely correct life pose, and specimen-specific pathology must not be generalized to the species.",
+      "reviewedAt": "2026-08-12"
     }
   ],
   "referenceIds": [
@@ -120,13 +130,23 @@
     "smithsonian-nations-trex",
     "johnson-ransom-2026-cranial-biomechanics",
     "snively-russell-2007-neck-muscles",
-    "boeye-2026-tyrannosaurus-foot"
+    "boeye-2026-tyrannosaurus-foot",
+    "field-museum-sue-3d"
   ],
   "reviewedAt": "2026-08-12",
-  "recordVersion": "1.2.0",
+  "recordVersion": "1.3.0",
   "assets": {
     "exterior": null,
     "skeleton": null,
+    "evidenceSkeleton": {
+      "id": "field-museum-sue-full-cast",
+      "url": "/specimens/tyrannosaurus-rex/sue-full-cast.glb",
+      "format": "glb",
+      "sha256": "6e69df36171d6d5adc301415017c1ff7a31ab06886f12026d362e361576e5a1e",
+      "sourceUrl": "https://mm.fieldmuseum.org/b363f2cf-2958-4229-88fa-6b9e7a2e8bc7",
+      "license": "CC BY-NC 4.0",
+      "attribution": "© Field Museum of Natural History · PR 2081"
+    },
     "colorVariants": [],
     "hotspots": [],
     "reviewedAgainstBrief": false

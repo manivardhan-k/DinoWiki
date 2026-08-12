@@ -1,0 +1,22 @@
+{
+  "kind": "candidate_correction_manifest",
+  "source": "production/tyrannosaurus-rex/candidates/trellis2-mlx-two-view-multidiffusion-v1/mesh.glb",
+  "sourceSha256": "5e6ccb30a5076279fdc997e9f8102315770927a6ee51c37f952cd886b12f1f97",
+  "sourceVertices": 395872,
+  "sourceFaces": 797796,
+  "sourceConnectedComponents": 4,
+  "operations": [
+    "evaluated 4 edge-connected components and retained the largest surface; discarded 8515 vertices and 17008 faces from minor components",
+    "mapped imported Z length to canonical X length",
+    "mapped negative imported Y image height to canonical Z up",
+    "normalized snout-to-tail extent to 12.3 meters",
+    "centered horizontal axes and placed lowest point at Z=0",
+    "assigned neutral non-evidentiary audit material"
+  ],
+  "uniformScale": 12.304379120333643,
+  "outputVertices": 387357,
+  "outputFaces": 780788,
+  "blendFile": "trex-multiview-multidiffusion-v1.blend",
+  "glbFile": "mesh.glb",
+  "glbSha256": "d4f60bd6f68e483c11c1ff4b9bb16f1e56c74fa94b129b2c4d76fe5c6c87d57c"
+}

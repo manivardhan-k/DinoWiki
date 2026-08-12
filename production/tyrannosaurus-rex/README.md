@@ -13,8 +13,10 @@ The generated reference image and all generator outputs are production aids, not
 
 ## Pilot result
 
-The 2026-08-12 local benchmark proved that Apple-native TRELLIS.2 shape generation is feasible on this 16 GB machine: two bounded 512 geometry runs peaked at 8.38 and 8.26 GiB MLX memory. TripoSR also ran on Metal. Neither single-image TRELLIS.2 candidate passed the anatomy gate. A second three-quarter input improved front and head readability but did not recover countable bilateral manual digits, reliable feet, or a clean canonical stance. None of these candidates appears in `public/specimens/` or replaces DinoWiki's explicitly non-reconstruction visualizer.
+The 2026-08-12 local benchmark proved that Apple-native TRELLIS.2 shape generation is feasible on this 16 GB machine. TripoSR, two single-image TRELLIS.2 trials, and two experimental two-view trials all completed. The two-view work tested both stochastic and multidiffusion fusion ported from upstream TRELLIS.2 pull request 104. Neither mode recovered countable bilateral hands and feet; multidiffusion also warped the tail and hindquarters. These life-model candidates remain internal and rejected.
 
-The next asset phase is multi-view or manually controlled Blender reconstruction, beginning with correct bilateral feet, hands, tail volume, and hidden-side anatomy. Texture and plausible color come only after the silhouette and topology pass, followed by qualified human scientific review.
+A deterministic Blender scaffold now supplies correct, countable bilateral hands and feet, an elevated counterbalancing tail, closed mouth, raised heels, and a neutral pose at 84,636 triangles. It is a sculpting base, not a reviewed reconstruction: its skull, facial surfaces, body transitions, scale layer, and color still fail or await review. Texture and plausible color come only after anatomy-guided sculpt refinement, followed by qualified human scientific review.
+
+The official Field Museum SUE mounted full-cast scan is available in the atlas as a separate, clearly labeled skeletal-evidence model under CC BY-NC 4.0. It is not a life-surface model, does not establish soft tissue or color, and must be replaced or separately licensed before a commercial release.
 
 A whole-mesh bilateral mirror was tested and rejected: mirroring the stronger inferred side duplicated the off-center tail into a fork, while mirroring the weaker side truncated the tail and retained columnar feet. That experiment remained temporary and is not part of the candidate chain.

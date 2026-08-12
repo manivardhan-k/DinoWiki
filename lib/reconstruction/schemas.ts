@@ -119,6 +119,62 @@ export const candidateTransformationSchema = z.object({
   output: generatorOutputSchema,
 });
 
+export const manualCandidateManifestSchema = z
+  .object({
+    kind: z.literal("manual_candidate_manifest"),
+    speciesSlug: slug,
+    candidateId: z.string().min(1),
+    sourceBriefVersion: semver,
+    createdAt: isoTimestamp,
+    tool: z.object({
+      name: z.string().min(1),
+      version: z.string().min(1),
+      script: z.string().min(1),
+    }),
+    dimensions: z.object({
+      targetLengthMeters: z.number().positive(),
+      actualLengthMeters: z.number().positive(),
+      tailMinimumClearanceMeters: z.number().positive(),
+      heelClearanceMeters: z.tuple([z.number().positive(), z.number().positive()]),
+    }),
+    anatomy: z.object({
+      functionalDigitsPerHand: z.tuple([z.literal(2), z.literal(2)]),
+      forwardWeightBearingDigitsPerFoot: z.tuple([z.literal(3), z.literal(3)]),
+      hallucesPerFoot: z.tuple([z.literal(1), z.literal(1)]),
+      mouth: z.literal("closed"),
+      exposedTeeth: z.literal(false),
+      palms: z.literal("non_pronated"),
+    }),
+    topology: z.object({
+      meshObjects: z.number().int().positive(),
+      vertexCount: z.number().int().positive(),
+      triangleCount: z.number().int().positive(),
+    }),
+    workingFile: z.object({
+      file: z.string().min(1),
+      format: z.literal("blend"),
+      sha256,
+      fileSizeBytes: z.number().int().positive(),
+    }),
+    output: generatorOutputSchema,
+  })
+  .superRefine((manifest, context) => {
+    if (Math.abs(manifest.dimensions.actualLengthMeters - manifest.dimensions.targetLengthMeters) > 0.01) {
+      context.addIssue({
+        code: "custom",
+        message: "Manual candidate length must be within 0.01 m of its declared target",
+        path: ["dimensions", "actualLengthMeters"],
+      });
+    }
+    if (manifest.output.candidateId !== manifest.candidateId) {
+      context.addIssue({
+        code: "custom",
+        message: "Manual candidate output must preserve the manifest candidate ID",
+        path: ["output", "candidateId"],
+      });
+    }
+  });
+
 export const generatorBenchmarkSchema = z
   .object({
     kind: z.literal("generator_benchmark"),
@@ -286,6 +342,7 @@ export const productionDocumentSchema = z.discriminatedUnion("kind", [
   referenceInputSchema,
   generatorBenchmarkSchema,
   candidateTransformationSchema,
+  manualCandidateManifestSchema,
   anatomyReviewSchema,
   publicationDecisionSchema,
 ]);
@@ -294,6 +351,7 @@ export type ReconstructionBrief = z.infer<typeof reconstructionBriefSchema>;
 export type ReferenceInput = z.infer<typeof referenceInputSchema>;
 export type GeneratorBenchmark = z.infer<typeof generatorBenchmarkSchema>;
 export type CandidateTransformation = z.infer<typeof candidateTransformationSchema>;
+export type ManualCandidateManifest = z.infer<typeof manualCandidateManifestSchema>;
 export type AnatomyReview = z.infer<typeof anatomyReviewSchema>;
 export type PublicationDecision = z.infer<typeof publicationDecisionSchema>;
 export type ProductionDocument = z.infer<typeof productionDocumentSchema>;

@@ -85,6 +85,7 @@ export const assetManifestSchema = z
   .object({
     exterior: assetFileSchema.nullable(),
     skeleton: assetFileSchema.nullable(),
+    evidenceSkeleton: assetFileSchema.nullable().default(null),
     colorVariants: z.array(colorVariantSchema),
     hotspots: z.array(hotspotSchema),
     reviewedAgainstBrief: z.boolean(),
