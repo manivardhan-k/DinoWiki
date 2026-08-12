@@ -1,0 +1,53 @@
+[
+  {
+    "id": "pbdb-tyrannosaurus-rex",
+    "type": "database",
+    "title": "Paleobiology Database taxon record: Tyrannosaurus rex",
+    "authors": ["Paleobiology Database contributors"],
+    "year": 2026,
+    "url": "https://paleobiodb.org/data1.2/taxa/list.json?name=Tyrannosaurus%20rex&show=attr,parent"
+  },
+  {
+    "id": "cullen-2023-theropod-lips",
+    "type": "paper",
+    "title": "Theropod dinosaur facial reconstruction and the importance of soft tissues in paleobiology",
+    "authors": ["Thomas M. Cullen", "Derek W. Larson", "Mark P. Witton", "Diane Scott", "Tea Maho", "Kirstin S. Brink", "David C. Evans", "Robert R. Reisz"],
+    "year": 2023,
+    "url": "https://pubmed.ncbi.nlm.nih.gov/36996202/",
+    "doi": "10.1126/science.abo7877"
+  },
+  {
+    "id": "hutchinson-2011-trex-mass",
+    "type": "paper",
+    "title": "A Computational Analysis of Limb and Body Dimensions in Tyrannosaurus rex with Implications for Locomotion, Ontogeny, and Growth",
+    "authors": ["John R. Hutchinson", "Karl T. Bates", "Julia Molnar", "Vivian Allen", "Peter J. Makovicky"],
+    "year": 2011,
+    "url": "https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0026037",
+    "doi": "10.1371/journal.pone.0026037"
+  },
+  {
+    "id": "bell-2017-tyrannosauroid-integument",
+    "type": "paper",
+    "title": "Tyrannosauroid integument reveals conflicting patterns of gigantism and feather evolution",
+    "authors": ["Phil R. Bell", "Nicolás E. Campione", "W. Scott Persons IV", "Philip J. Currie", "Peter L. Larson", "Darren H. Tanke", "Robert T. Bakker"],
+    "year": 2017,
+    "url": "https://pubmed.ncbi.nlm.nih.gov/28592520/",
+    "doi": "10.1098/rsbl.2017.0092"
+  },
+  {
+    "id": "smithsonian-usnm-pal555000",
+    "type": "museum",
+    "title": "Tyrannosaurus rex Osborn, 1905 (USNM PAL 555000)",
+    "authors": ["Smithsonian National Museum of Natural History"],
+    "year": 2026,
+    "url": "https://naturalhistory.si.edu/object/nmnhpaleobiology_10250729"
+  },
+  {
+    "id": "smithsonian-nations-trex",
+    "type": "institutional",
+    "title": "The Nation's T. rex",
+    "authors": ["Smithsonian National Museum of Natural History"],
+    "year": 2026,
+    "url": "https://naturalhistory.si.edu/explore/dinosaurs-fossils/nations-t-rex"
+  }
+]

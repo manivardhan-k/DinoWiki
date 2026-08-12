@@ -1,0 +1,101 @@
+{
+  "slug": "tyrannosaurus-rex",
+  "scientificName": "Tyrannosaurus rex",
+  "commonName": "T. rex",
+  "aliases": ["Tyrannosaurus", "T-Rex", "T rex", "Tyranosaurus rex"],
+  "status": "research_available",
+  "taxonomicStatus": "valid",
+  "acceptedSlug": null,
+  "summary": "A giant, deep-skulled tyrannosaurid from the latest Cretaceous of western North America, known from multiple partial skeletons and several unusually complete individuals.",
+  "classification": ["Dinosauria", "Saurischia", "Theropoda", "Coelurosauria", "Tyrannosauridae", "Tyrannosaurinae"],
+  "temporalRange": {
+    "minMa": 66,
+    "maxMa": 68,
+    "label": "Late Cretaceous · late Maastrichtian"
+  },
+  "localities": ["Western North America", "Hell Creek Formation", "Lance Formation", "Frenchman Formation", "Scollard Formation"],
+  "diet": "Carnivore",
+  "measurements": [
+    { "label": "Adult length", "value": "Approximately 12–13 m", "confidence": "medium" },
+    { "label": "Adult mass", "value": "Commonly reconstructed around 6,000–8,000 kg; the largest individuals may have exceeded this", "confidence": "medium" },
+    { "label": "Geological age", "value": "Approximately 68–66 million years ago", "confidence": "high" }
+  ],
+  "discovery": "Barnum Brown discovered the material used to establish Tyrannosaurus rex in eastern Montana. Henry Fairfield Osborn named the species in 1905. The comparatively complete Wankel specimen, now USNM PAL 555000, was discovered by Kathy Wankel in 1988.",
+  "fossilBasis": "The reconstruction basis includes multiple partial skeletons and skulls. USNM PAL 555000 preserves a comparatively complete skeleton and the first complete T. rex forelimb, while other major specimens constrain body proportions and individual variation.",
+  "claims": [
+    {
+      "id": "trex-horizontal-posture",
+      "topic": "Posture",
+      "claim": "The torso was balanced approximately horizontally over the hips, with the large tail counterbalancing the head and trunk.",
+      "evidenceClass": "biomechanical_inference",
+      "confidence": "high",
+      "referenceIds": ["smithsonian-nations-trex", "hutchinson-2011-trex-mass"],
+      "reviewedAt": "2026-08-11"
+    },
+    {
+      "id": "trex-adult-mass",
+      "topic": "Body size",
+      "claim": "Specimen-based volumetric models place many large adults near 6,000–8,000 kg, with larger estimates for the biggest known individuals and meaningful uncertainty from soft-tissue reconstruction.",
+      "evidenceClass": "biomechanical_inference",
+      "confidence": "medium",
+      "referenceIds": ["hutchinson-2011-trex-mass"],
+      "reviewedAt": "2026-08-11"
+    },
+    {
+      "id": "trex-oral-tissues",
+      "topic": "Oral tissues",
+      "claim": "When the mouth was closed, extraoral tissues likely covered the marginal teeth rather than leaving them permanently exposed.",
+      "evidenceClass": "phylogenetic_inference",
+      "confidence": "medium",
+      "referenceIds": ["cullen-2023-theropod-lips"],
+      "competingInterpretation": "The exact thickness, mobility, and external appearance of these tissues are not directly fossilized in T. rex.",
+      "reviewedAt": "2026-08-11"
+    },
+    {
+      "id": "trex-scaled-skin",
+      "topic": "Integument",
+      "claim": "Preserved patches from the neck, pelvic region, and tail directly support small scales in those sampled areas.",
+      "evidenceClass": "direct",
+      "confidence": "high",
+      "referenceIds": ["bell-2017-tyrannosauroid-integument"],
+      "competingInterpretation": "The fossils do not sample the whole animal, so they cannot by themselves rule out localized filamentous covering elsewhere.",
+      "reviewedAt": "2026-08-11"
+    },
+    {
+      "id": "trex-color-unknown",
+      "topic": "Color",
+      "claim": "Known skin impressions constrain surface texture but not the animal's original pigment; displayed palettes must therefore be labeled plausible rather than known.",
+      "evidenceClass": "plausible",
+      "confidence": "low",
+      "referenceIds": ["bell-2017-tyrannosauroid-integument"],
+      "reviewedAt": "2026-08-11"
+    },
+    {
+      "id": "trex-short-forelimbs",
+      "topic": "Forelimbs",
+      "claim": "The forelimbs were proportionally short but had substantial muscle attachment areas; their specific behavior remains uncertain.",
+      "evidenceClass": "direct",
+      "confidence": "high",
+      "referenceIds": ["smithsonian-usnm-pal555000", "smithsonian-nations-trex"],
+      "competingInterpretation": "Proposed uses such as rising from rest or clasping a mate remain speculative.",
+      "reviewedAt": "2026-08-11"
+    }
+  ],
+  "referenceIds": [
+    "pbdb-tyrannosaurus-rex",
+    "cullen-2023-theropod-lips",
+    "hutchinson-2011-trex-mass",
+    "bell-2017-tyrannosauroid-integument",
+    "smithsonian-usnm-pal555000",
+    "smithsonian-nations-trex"
+  ],
+  "reviewedAt": "2026-08-11",
+  "recordVersion": "1.0.0",
+  "assets": {
+    "exterior": null,
+    "skeleton": null,
+    "colorVariants": [],
+    "hotspots": [],
+    "reviewedAgainstBrief": false
+  }
+}
