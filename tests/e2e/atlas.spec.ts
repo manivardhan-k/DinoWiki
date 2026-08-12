@@ -100,6 +100,8 @@ test("honors the operating system reduced-motion preference", async ({ browser }
   await expect.poll(() =>
     page.evaluate(() => window.matchMedia("(prefers-reduced-motion: reduce)").matches),
   ).toBe(true);
+  await page.getByRole("button", { name: /explore sue fossil evidence/i }).click();
+  await expect(page.getByRole("button", { name: /resume rotation/i })).toBeVisible();
   const animationDurationMs = await page.locator("body").evaluate((body) => {
     const duration = getComputedStyle(body).animationDuration;
     const numeric = Number.parseFloat(duration);

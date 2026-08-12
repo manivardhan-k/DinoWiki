@@ -33,10 +33,11 @@ export function SpecimenViewer({ taxon }: { taxon: TaxonRecord }) {
         const { createViewerRuntime } = await import("./viewer-runtime");
         if (cancelled || !canvasRef.current) return;
 
+        const reducedMotion =
+          typeof window.matchMedia === "function" &&
+          window.matchMedia("(prefers-reduced-motion: reduce)").matches;
         runtime = createViewerRuntime(canvasRef.current, {
-          reducedMotion:
-            typeof window.matchMedia === "function" &&
-            window.matchMedia("(prefers-reduced-motion: reduce)").matches,
+          reducedMotion,
           skeletonUrl: exterior ? (taxon.assets.skeleton?.url ?? null) : null,
           variants: exterior
             ? Object.fromEntries(
@@ -45,6 +46,7 @@ export function SpecimenViewer({ taxon }: { taxon: TaxonRecord }) {
             : {},
         });
         runtimeRef.current = runtime;
+        setRotating(!reducedMotion);
         if (exterior) {
           await runtime.loadExterior(exterior.url);
         } else if (evidenceSkeleton) {
