@@ -19,7 +19,9 @@ const statusText: Record<PublicationStatus, string> = {
 
 export function SearchDialog({ taxa, open, onOpenChange }: SearchDialogProps) {
   const router = useRouter();
+  const dialogRef = useRef<HTMLDialogElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
+  const previousFocusRef = useRef<HTMLElement | null>(null);
   const [query, setQuery] = useState("");
   const [activeIndex, setActiveIndex] = useState(0);
   const titleId = useId();
@@ -30,8 +32,15 @@ export function SearchDialog({ taxa, open, onOpenChange }: SearchDialogProps) {
 
   useEffect(() => {
     if (!open) return;
+    previousFocusRef.current = document.activeElement instanceof HTMLElement
+      ? document.activeElement
+      : null;
     const frame = requestAnimationFrame(() => inputRef.current?.focus());
-    return () => cancelAnimationFrame(frame);
+    return () => {
+      cancelAnimationFrame(frame);
+      const previousFocus = previousFocusRef.current;
+      if (previousFocus?.isConnected) previousFocus.focus();
+    };
   }, [open]);
 
   if (!open) return null;
@@ -48,6 +57,7 @@ export function SearchDialog({ taxa, open, onOpenChange }: SearchDialogProps) {
   return (
     <div className="search-overlay" data-testid="search-overlay">
       <dialog
+        aria-modal="true"
         aria-describedby={helpId}
         aria-labelledby={titleId}
         className="search-dialog"
@@ -55,7 +65,25 @@ export function SearchDialog({ taxa, open, onOpenChange }: SearchDialogProps) {
           event.preventDefault();
           close();
         }}
+        onKeyDown={(event) => {
+          if (event.key !== "Tab" || !dialogRef.current) return;
+          const focusable = Array.from(
+            dialogRef.current.querySelectorAll<HTMLElement>(
+              'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), [tabindex]:not([tabindex="-1"])',
+            ),
+          );
+          const first = focusable[0];
+          const last = focusable.at(-1);
+          if (event.shiftKey && document.activeElement === first) {
+            event.preventDefault();
+            last?.focus();
+          } else if (!event.shiftKey && document.activeElement === last) {
+            event.preventDefault();
+            first?.focus();
+          }
+        }}
         open
+        ref={dialogRef}
       >
         <div className="search-dialog__heading">
           <div>

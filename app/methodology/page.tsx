@@ -31,14 +31,15 @@ const evidenceClasses = [
 
 export default function MethodologyPage() {
   return (
-    <main className="methodology-page">
+    <main className="methodology-page" id="main-content" tabIndex={-1}>
       <header className="methodology-hero">
         <Link href="/taxa/tyrannosaurus-rex">← Return to atlas</Link>
         <p className="eyebrow">Scientific protocol · version 1.0</p>
         <h1>A reconstruction is an argument, not a photograph.</h1>
         <p>
-          DinoWiki publishes what the evidence supports, identifies what must be inferred, and leaves
-          a specimen model unpublished until its scientific brief, asset provenance, and implementation agree.
+          DinoWiki is a working name for this atlas. The project publishes what the evidence supports,
+          identifies what must be inferred, and leaves a specimen model unpublished until its scientific
+          brief, asset provenance, and implementation agree.
         </p>
       </header>
 
@@ -92,6 +93,43 @@ export default function MethodologyPage() {
           <p>
             Each claim carries a review date; each taxon record carries a semantic version. New research can
             change a claim, its confidence, a visible feature, or the publication status without rewriting the past silently.
+          </p>
+        </div>
+      </section>
+
+      <section aria-labelledby="mesh-limits" className="methodology-section methodology-section--split">
+        <div>
+          <p className="section-number">05</p>
+          <h2 id="mesh-limits">Generated meshes begin as drafts</h2>
+        </div>
+        <div>
+          <p>
+            A generated mesh is a draft—not scientific evidence. Its silhouette, joints, proportions,
+            integument, claws, teeth, and soft tissues must be corrected against the taxon brief before
+            publication. Automatic geometry can invent or omit anatomy even when an image looks convincing.
+          </p>
+          <p>
+            Color variants remain plausible unless pigment evidence is available for the relevant tissue.
+            Texture detail, cinematic lighting, and visual polish do not convert inference into fact.
+          </p>
+        </div>
+      </section>
+
+      <section aria-labelledby="corrections" className="methodology-section methodology-section--split">
+        <div>
+          <p className="section-number">06</p>
+          <h2 id="corrections">Corrections remain visible</h2>
+        </div>
+        <div>
+          <p>
+            A correction updates the source-backed claim or asset manifest, advances the record version,
+            and records a new review date. A model can return to research-only status when new evidence makes
+            its current anatomy misleading.
+          </p>
+          <p>
+            The correction path is the same whether an issue comes from a paper, museum record, curator,
+            paleontologist, or careful reader: identify the affected claim, attach the stronger source,
+            revise the brief, and re-run the publication gates.
           </p>
         </div>
       </section>

@@ -21,14 +21,14 @@ export function AtlasShell({ taxon, taxa, references }: AtlasShellProps) {
 
   return (
     <DesktopGate>
-      <main className="atlas-screen">
+      <main className="atlas-screen" id="main-content" tabIndex={-1}>
         <TopBar taxa={taxa} />
         <div className="atlas-grid">
           <section aria-labelledby="specimen-heading" className="specimen-stage">
             <div className="specimen-stage__meta">
               <div>
                 <p className="eyebrow">Specimen workspace · exterior</p>
-                <h1 className="stage-taxon-name"><em>{taxon.scientificName}</em></h1>
+                <h1 className="stage-taxon-name" id="specimen-heading"><em>{taxon.scientificName}</em></h1>
               </div>
               <p className={`status-line status-line--${taxon.status}`}>{statusLabel[taxon.status]}</p>
             </div>
@@ -48,7 +48,7 @@ export function AtlasShell({ taxon, taxa, references }: AtlasShellProps) {
                 </div>
                 <div className="specimen-title">
                   <span className="specimen-title__index">INDEX / {taxa.findIndex((item) => item.slug === taxon.slug) + 1}</span>
-                  <h2 id="specimen-heading">{taxon.commonName ?? taxon.scientificName}</h2>
+                  <h2>{taxon.commonName ?? taxon.scientificName}</h2>
                   {taxon.commonName ? <p><em>{taxon.scientificName}</em></p> : null}
                 </div>
                 <p className="stage-note">

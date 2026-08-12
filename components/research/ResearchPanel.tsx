@@ -41,8 +41,10 @@ export function ResearchPanel({ taxon, references }: ResearchPanelProps) {
             {taxon.measurements.map((measurement) => (
               <div key={measurement.label}>
                 <dt>{measurement.label}</dt>
-                <dd>{measurement.value}</dd>
-                <span>{measurement.confidence} confidence</span>
+                <dd>
+                  <span className="measurement-value">{measurement.value}</span>
+                  <small>{measurement.confidence} confidence</small>
+                </dd>
               </div>
             ))}
           </dl>
@@ -54,8 +56,10 @@ export function ResearchPanel({ taxon, references }: ResearchPanelProps) {
           <dl className="time-place-grid">
             <div>
               <dt>Geological range</dt>
-              <dd>{taxon.temporalRange.label}</dd>
-              <small>{taxon.temporalRange.maxMa}–{taxon.temporalRange.minMa} million years ago</small>
+              <dd>
+                {taxon.temporalRange.label}
+                <small>{taxon.temporalRange.maxMa}–{taxon.temporalRange.minMa} million years ago</small>
+              </dd>
             </div>
             <div>
               <dt>Diet</dt>
