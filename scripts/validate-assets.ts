@@ -1,0 +1,62 @@
+import { access } from "node:fs/promises";
+import path from "node:path";
+import { getTaxon, listTaxa } from "../lib/content/repository";
+
+const issues: string[] = [];
+const records = listTaxa().map((taxon) => getTaxon(taxon.slug)).filter(Boolean);
+
+for (const record of records) {
+  if (!record) continue;
+  const { assets } = record;
+
+  if (record.status === "reconstruction_available" && !assets.reviewedAgainstBrief) {
+    issues.push(`${record.slug}: published exterior has not been reviewed against its brief`);
+  }
+
+  const localAssets = [assets.exterior, assets.skeleton].filter(Boolean);
+  for (const asset of localAssets) {
+    if (!asset) continue;
+    if (!asset.license || !asset.sourceUrl) {
+      issues.push(`${record.slug}/${asset.id}: source URL and license are required`);
+    }
+    if (asset === assets.skeleton && asset.alignedToExterior !== true) {
+      issues.push(`${record.slug}/${asset.id}: skeleton is not aligned to the exterior`);
+    }
+
+    const relativePath = asset.url.replace(/^\/+/, "");
+    if (!relativePath.startsWith("specimens/")) {
+      issues.push(`${record.slug}/${asset.id}: asset must live under public/specimens`);
+      continue;
+    }
+    try {
+      await access(path.join(process.cwd(), "public", relativePath));
+    } catch {
+      issues.push(`${record.slug}/${asset.id}: missing public/${relativePath}`);
+    }
+  }
+
+  const variantIds = new Set<string>();
+  for (const variant of assets.colorVariants) {
+    if (variantIds.has(variant.id)) {
+      issues.push(`${record.slug}: duplicate color variant ${variant.id}`);
+    }
+    variantIds.add(variant.id);
+  }
+
+  const claimIds = new Set(record.claims.map((claim) => claim.id));
+  for (const hotspot of assets.hotspots) {
+    if (!claimIds.has(hotspot.claimId)) {
+      issues.push(`${record.slug}/${hotspot.id}: hotspot references unknown claim ${hotspot.claimId}`);
+    }
+    if (!hotspot.nodeName && !hotspot.position) {
+      issues.push(`${record.slug}/${hotspot.id}: hotspot requires a node or normalized position`);
+    }
+  }
+}
+
+if (issues.length > 0) {
+  issues.forEach((issue) => console.error(issue));
+  process.exitCode = 1;
+} else {
+  console.log("Asset validation passed");
+}

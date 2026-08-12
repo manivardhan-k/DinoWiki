@@ -325,6 +325,143 @@ kbd {
   transform: translate(-50%, -50%) rotate(45deg);
 }
 
+.specimen-viewer,
+.viewer-pending {
+  position: absolute;
+  inset: 0;
+}
+
+.specimen-viewer__canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  touch-action: none;
+}
+
+.viewer-message {
+  position: absolute;
+  top: 5.75rem;
+  left: 50%;
+  margin: 0;
+  border: 1px solid color-mix(in srgb, var(--bone) 18%, transparent);
+  background: color-mix(in srgb, var(--stage) 86%, transparent);
+  padding: 0.55rem 0.75rem;
+  color: color-mix(in srgb, var(--bone) 74%, transparent);
+  font-size: 0.59rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  transform: translateX(-50%);
+}
+
+.viewer-message--error {
+  border-color: color-mix(in srgb, var(--oxide) 68%, transparent);
+  color: var(--bone);
+  text-transform: none;
+}
+
+.viewer-controls {
+  position: absolute;
+  right: 2rem;
+  bottom: 2rem;
+  display: flex;
+  align-items: end;
+  gap: 0.45rem;
+}
+
+.viewer-controls button,
+.viewer-controls select {
+  min-height: 2.25rem;
+  border: 1px solid color-mix(in srgb, var(--bone) 24%, transparent);
+  border-radius: 0;
+  background: color-mix(in srgb, var(--stage) 88%, transparent);
+  color: var(--bone);
+  padding: 0.52rem 0.7rem;
+  font-size: 0.55rem;
+  letter-spacing: 0.055em;
+  text-transform: uppercase;
+}
+
+.viewer-controls button:hover,
+.viewer-controls select:hover {
+  border-color: var(--ochre);
+}
+
+.viewer-controls button:active {
+  transform: translateY(1px);
+}
+
+.viewer-controls label span {
+  display: block;
+  margin-bottom: 0.3rem;
+  color: color-mix(in srgb, var(--bone) 56%, transparent);
+  font-size: 0.48rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.viewer-pending {
+  display: grid;
+  place-items: center;
+}
+
+.viewer-pending__graphic {
+  position: absolute;
+  top: 50%;
+  left: 56%;
+  width: min(48vw, 680px);
+  color: color-mix(in srgb, var(--bone) 20%, transparent);
+  transform: translate(-50%, -55%) rotate(-4deg);
+}
+
+.viewer-pending__graphic svg {
+  display: block;
+  width: 100%;
+  overflow: visible;
+  fill: color-mix(in srgb, var(--ochre) 72%, transparent);
+  stroke: currentColor;
+  stroke-dasharray: 2 6;
+  stroke-width: 1;
+  vector-effect: non-scaling-stroke;
+}
+
+.viewer-pending__graphic circle {
+  stroke: var(--ochre);
+  stroke-dasharray: none;
+}
+
+.viewer-pending__copy {
+  position: absolute;
+  z-index: 1;
+  bottom: clamp(4.5rem, 8vh, 7rem);
+  left: clamp(3.5rem, 7vw, 7.5rem);
+  max-width: min(510px, 56%);
+}
+
+.viewer-pending__copy .eyebrow {
+  margin-bottom: 0.9rem;
+  color: var(--ochre);
+}
+
+.viewer-pending__copy h2 {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: clamp(2.2rem, 4.2vw, 4.9rem);
+  font-style: italic;
+  font-weight: 400;
+  letter-spacing: -0.06em;
+  line-height: 0.92;
+}
+
+.viewer-pending__copy > p:last-child {
+  max-width: 52ch;
+  margin: 1.25rem 0 0;
+  border-top: 1px solid color-mix(in srgb, var(--bone) 19%, transparent);
+  padding-top: 0.85rem;
+  color: color-mix(in srgb, var(--bone) 56%, transparent);
+  font-size: 0.67rem;
+  line-height: 1.55;
+}
+
 .specimen-title {
   position: absolute;
   bottom: clamp(4.5rem, 8vh, 7rem);
