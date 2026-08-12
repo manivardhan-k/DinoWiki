@@ -11,3 +11,10 @@ This directory is the auditable source for DinoWiki's flagship life-reconstructi
 
 The generated reference image and all generator outputs are production aids, not paleontological evidence. `publication.json` must remain `draft` or `blocked` until the final GLB, compatible license, web budget, and qualified human scientific review all pass together.
 
+## Pilot result
+
+The 2026-08-12 local benchmark proved that Apple-native TRELLIS.2 shape generation is feasible on this 16 GB machine: the bounded 512 geometry path peaked at 8.38 GiB MLX memory. TripoSR also ran on Metal. Neither single-image output passed the anatomy gate, so neither appears in `public/specimens/` or replaces DinoWiki's explicitly non-reconstruction visualizer.
+
+The next asset phase is multi-view or manually controlled Blender reconstruction, beginning with correct bilateral feet, hands, tail volume, and hidden-side anatomy. Texture and plausible color come only after the silhouette and topology pass, followed by qualified human scientific review.
+
+A whole-mesh bilateral mirror was tested and rejected: mirroring the stronger inferred side duplicated the off-center tail into a fork, while mirroring the weaker side truncated the tail and retained columnar feet. That experiment remained temporary and is not part of the candidate chain.

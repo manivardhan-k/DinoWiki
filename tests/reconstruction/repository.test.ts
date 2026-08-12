@@ -1,7 +1,11 @@
+import { mkdtemp, mkdir, rm, writeFile } from "node:fs/promises";
+import { tmpdir } from "node:os";
+import path from "node:path";
 import { describe, expect, it } from "vitest";
-import { validateProductionDocuments } from "../../lib/reconstruction/repository";
+import { loadProductionDocuments, validateProductionDocuments } from "../../lib/reconstruction/repository";
 import type {
   AnatomyReview,
+  CandidateTransformation,
   GeneratorBenchmark,
   ProductionDocument,
   PublicationDecision,
@@ -115,6 +119,29 @@ const review: AnatomyReview = {
   status: "pass",
 };
 
+const transformation: CandidateTransformation = {
+  kind: "candidate_transformation",
+  speciesSlug: "tyrannosaurus-rex",
+  id: "trex-correction-v1",
+  sourceCandidateId: "trex-candidate-v1",
+  createdAt: "2026-08-12T12:00:00Z",
+  tool: {
+    name: "Blender",
+    version: "5.2.0",
+    script: "scripts/reconstruction/blender_correct_candidate.py",
+  },
+  operations: [
+    { id: "canonical-orientation", description: "Mapped the raw axes to X length, Y depth, and Z up." },
+  ],
+  output: {
+    candidateId: "trex-corrected-v1",
+    file: "candidates/trex-corrected-v1.glb",
+    format: "glb",
+    sha256: digest,
+    fileSizeBytes: 2_000_000,
+  },
+};
+
 const decision: PublicationDecision = {
   kind: "publication_decision",
   speciesSlug: "tyrannosaurus-rex",
@@ -153,6 +180,19 @@ const decision: PublicationDecision = {
 };
 
 describe("production document relationships", () => {
+  it("ignores auxiliary JSON generated inside candidate directories", async () => {
+    const root = await mkdtemp(path.join(tmpdir(), "dinowiki-production-"));
+    const auditDirectory = path.join(root, "production", "tyrannosaurus-rex", "candidates", "run-v1", "audit");
+    await mkdir(auditDirectory, { recursive: true });
+    await writeFile(path.join(auditDirectory, "audit-manifest.json"), JSON.stringify({ views: ["side.png"] }));
+
+    try {
+      expect(await loadProductionDocuments(root)).toEqual({ documents: [], issues: [] });
+    } finally {
+      await rm(root, { recursive: true, force: true });
+    }
+  });
+
   it("accepts one internally consistent publication packet", () => {
     const issues = validateProductionDocuments([brief, reference, benchmark, review, decision]);
 
@@ -179,5 +219,29 @@ describe("production document relationships", () => {
     expect(validateProductionDocuments([brief, reference, benchmark, review, mismatchedDecision])).toContainEqual(
       expect.objectContaining({ code: "candidate_mismatch" }),
     );
+  });
+
+  it("accepts a reviewed final artifact descended from the selected benchmark through a transformation", () => {
+    const correctedReview: AnatomyReview = {
+      ...review,
+      candidateId: "trex-corrected-v1",
+    };
+    const correctedDecision: PublicationDecision = {
+      ...decision,
+      finalArtifact: decision.finalArtifact
+        ? { ...decision.finalArtifact, candidateId: "trex-corrected-v1" }
+        : null,
+    };
+
+    expect(
+      validateProductionDocuments([
+        brief,
+        reference,
+        benchmark,
+        transformation,
+        correctedReview,
+        correctedDecision,
+      ]),
+    ).toEqual([]);
   });
 });

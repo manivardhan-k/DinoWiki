@@ -16,6 +16,7 @@
     "content:validate": "tsx scripts/validate-content.ts",
     "assets:validate": "tsx scripts/validate-assets.ts",
     "production:validate": "tsx scripts/validate-production.ts",
+    "glb:inspect": "tsx scripts/reconstruction/inspect-glb.ts",
     "check": "npm run lint && npm run test && npm run content:validate && npm run assets:validate && npm run production:validate && npm run build"
   },
   "dependencies": {

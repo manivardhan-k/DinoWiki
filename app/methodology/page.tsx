@@ -135,7 +135,7 @@ export default function MethodologyPage() {
       </section>
 
       <footer className="methodology-footer">
-        <p>Current protocol reviewed 2026-08-11.</p>
+        <p>Current protocol reviewed 2026-08-12.</p>
         <Link href="/taxa/tyrannosaurus-rex">Examine the first evidence record</Link>
       </footer>
     </main>

@@ -89,6 +89,36 @@ export const generatorOutputSchema = z.object({
   fileSizeBytes: z.number().int().positive(),
 });
 
+export const candidateTransformationSchema = z.object({
+  kind: z.literal("candidate_transformation"),
+  speciesSlug: slug,
+  id: z.string().min(1),
+  sourceCandidateId: z.string().min(1),
+  createdAt: isoTimestamp,
+  tool: z.object({
+    name: z.string().min(1),
+    version: z.string().min(1),
+    script: z.string().min(1),
+  }),
+  operations: z
+    .array(
+      z.object({
+        id: z.string().min(1),
+        description: z.string().min(1),
+      }),
+    )
+    .min(1),
+  workingFile: z
+    .object({
+      file: z.string().min(1),
+      format: z.literal("blend"),
+      sha256,
+      fileSizeBytes: z.number().int().positive(),
+    })
+    .optional(),
+  output: generatorOutputSchema,
+});
+
 export const generatorBenchmarkSchema = z
   .object({
     kind: z.literal("generator_benchmark"),
@@ -255,6 +285,7 @@ export const productionDocumentSchema = z.discriminatedUnion("kind", [
   reconstructionBriefSchema,
   referenceInputSchema,
   generatorBenchmarkSchema,
+  candidateTransformationSchema,
   anatomyReviewSchema,
   publicationDecisionSchema,
 ]);
@@ -262,6 +293,7 @@ export const productionDocumentSchema = z.discriminatedUnion("kind", [
 export type ReconstructionBrief = z.infer<typeof reconstructionBriefSchema>;
 export type ReferenceInput = z.infer<typeof referenceInputSchema>;
 export type GeneratorBenchmark = z.infer<typeof generatorBenchmarkSchema>;
+export type CandidateTransformation = z.infer<typeof candidateTransformationSchema>;
 export type AnatomyReview = z.infer<typeof anatomyReviewSchema>;
 export type PublicationDecision = z.infer<typeof publicationDecisionSchema>;
 export type ProductionDocument = z.infer<typeof productionDocumentSchema>;

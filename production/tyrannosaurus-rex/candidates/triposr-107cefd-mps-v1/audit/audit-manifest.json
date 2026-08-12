@@ -1,0 +1,29 @@
+{
+  "source": "production/tyrannosaurus-rex/candidates/triposr-107cefd-mps-v1/0/mesh.glb",
+  "meshObjects": 1,
+  "bounds": {
+    "minimum": [
+      -0.20547890663146973,
+      -0.30143165588378906,
+      -0.5102540254592896
+    ],
+    "maximum": [
+      0.18485426902770996,
+      0.31081318855285645,
+      0.5643922090530396
+    ]
+  },
+  "extents": [
+    0.3903331756591797,
+    0.6122448444366455,
+    1.074646234512329
+  ],
+  "views": [
+    "x-positive.png",
+    "x-negative.png",
+    "y-positive.png",
+    "y-negative.png",
+    "z-positive.png",
+    "z-negative.png"
+  ]
+}

@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import {
   anatomyReviewSchema,
+  candidateTransformationSchema,
   generatorBenchmarkSchema,
   publicationDecisionSchema,
   reconstructionBriefSchema,
@@ -47,6 +48,54 @@ function makeBrief() {
 }
 
 describe("reconstruction production schemas", () => {
+  it("requires a corrected candidate to record its source, tool, operations, and artifact", () => {
+    const transformation = {
+      kind: "candidate_transformation",
+      speciesSlug: "tyrannosaurus-rex",
+      id: "trex-correction-v1",
+      sourceCandidateId: "trex-raw-v1",
+      createdAt: "2026-08-12T12:00:00Z",
+      tool: { name: "Blender", version: "5.2.0", script: "scripts/reconstruction/correct.py" },
+      operations: [],
+      output: {
+        candidateId: "trex-corrected-v1",
+        file: "candidates/trex-corrected-v1.glb",
+        format: "glb",
+        sha256: digest,
+        fileSizeBytes: 1_000,
+      },
+    };
+
+    expect(candidateTransformationSchema.safeParse(transformation).success).toBe(false);
+  });
+
+  it("validates the digest of an optional Blender working file", () => {
+    const transformation = {
+      kind: "candidate_transformation",
+      speciesSlug: "tyrannosaurus-rex",
+      id: "trex-correction-v1",
+      sourceCandidateId: "trex-raw-v1",
+      createdAt: "2026-08-12T12:00:00Z",
+      tool: { name: "Blender", version: "5.2.0", script: "scripts/reconstruction/correct.py" },
+      operations: [{ id: "orient", description: "Set canonical axes." }],
+      workingFile: {
+        file: "candidates/trex-corrected-v1.blend",
+        format: "blend",
+        sha256: "not-a-digest",
+        fileSizeBytes: 1_000,
+      },
+      output: {
+        candidateId: "trex-corrected-v1",
+        file: "candidates/trex-corrected-v1.glb",
+        format: "glb",
+        sha256: digest,
+        fileSizeBytes: 1_000,
+      },
+    };
+
+    expect(candidateTransformationSchema.safeParse(transformation).success).toBe(false);
+  });
+
   it("requires every visual constraint to name a scientific source", () => {
     const brief = makeBrief();
     brief.constraints[0].sourceUrls = [];

@@ -1,5 +1,7 @@
-import path from "node:path";
+import { createRequire } from "node:module";
 import { expect, test } from "@playwright/test";
+
+const axeScriptPath = createRequire(import.meta.url).resolve("axe-core/axe.min.js");
 
 interface AxeResult {
   violations: Array<{ id: string; impact: string | null; help: string }>;
@@ -19,7 +21,7 @@ test("offers a keyboard bypass to the main atlas content", async ({ page }) => {
 test("has no serious or critical automated accessibility violations", async ({ page }) => {
   await page.goto("/taxa/tyrannosaurus-rex");
   await page.addScriptTag({
-    path: path.resolve("node_modules/axe-core/axe.min.js"),
+    path: axeScriptPath,
   });
 
   const results = await page.evaluate(async () => {

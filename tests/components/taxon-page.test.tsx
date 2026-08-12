@@ -47,6 +47,7 @@ describe("taxon route", () => {
     );
 
     expect(screen.getByRole("heading", { name: "Apatosaurus ajax", level: 1 })).toBeVisible();
+    expect(screen.getByText("17 / 50")).toBeVisible();
     expect(screen.getByText(/research record pending/i)).toBeVisible();
     expect(screen.getByText(/no reviewed 3D reconstruction/i)).toBeVisible();
   });

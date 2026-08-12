@@ -18,6 +18,8 @@ const statusLabel = {
 
 export function AtlasShell({ taxon, taxa, references }: AtlasShellProps) {
   const hasResearch = "summary" in taxon;
+  const taxonPosition = taxa.findIndex((item) => item.slug === taxon.slug) + 1;
+  const registerPosition = `${String(taxonPosition).padStart(2, "0")} / ${String(taxa.length).padStart(2, "0")}`;
 
   return (
     <DesktopGate>
@@ -33,9 +35,9 @@ export function AtlasShell({ taxon, taxa, references }: AtlasShellProps) {
               <p className={`status-line status-line--${taxon.status}`}>{statusLabel[taxon.status]}</p>
             </div>
             <div className="stage-register" aria-hidden="true">
-              <span>68°</span>
-              <span>66°</span>
-              <span>01 / 50</span>
+              <span>{hasResearch ? `${taxon.temporalRange.maxMa} Ma` : "INDEX"}</span>
+              <span>{hasResearch ? `${taxon.temporalRange.minMa} Ma` : "PENDING"}</span>
+              <span>{registerPosition}</span>
             </div>
             {hasResearch ? (
               <SpecimenViewer taxon={taxon} />
@@ -47,7 +49,7 @@ export function AtlasShell({ taxon, taxa, references }: AtlasShellProps) {
                   <span className="archival-orbit__core" />
                 </div>
                 <div className="specimen-title">
-                  <span className="specimen-title__index">INDEX / {taxa.findIndex((item) => item.slug === taxon.slug) + 1}</span>
+                  <span className="specimen-title__index">INDEX / {taxonPosition}</span>
                   <h2>{taxon.commonName ?? taxon.scientificName}</h2>
                   {taxon.commonName ? <p><em>{taxon.scientificName}</em></p> : null}
                 </div>

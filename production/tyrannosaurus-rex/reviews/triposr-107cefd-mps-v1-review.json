@@ -1,0 +1,91 @@
+{
+  "kind": "anatomy_review",
+  "speciesSlug": "tyrannosaurus-rex",
+  "id": "triposr-107cefd-mps-v1-review",
+  "briefVersion": "1.0.0",
+  "candidateId": "triposr-107cefd-mps-v1",
+  "reviewedAt": "2026-08-12",
+  "reviewer": {
+    "type": "automated",
+    "name": "DinoWiki six-view production audit",
+    "qualification": "Automated topology inspection plus visual constraint screening; not a scientific approval"
+  },
+  "results": [
+    {
+      "constraintId": "adult-proportion-envelope",
+      "result": "fail",
+      "notes": "The body is overinflated and the generated hidden side does not preserve a usable specimen-based volume envelope."
+    },
+    {
+      "constraintId": "horizontal-torso",
+      "result": "fail",
+      "notes": "The torso and appendages collapse out of the controlled neutral silhouette in orthographic views."
+    },
+    {
+      "constraintId": "tail-counterbalance",
+      "result": "fail",
+      "notes": "The tail is misoriented and collapses into the body rather than forming a continuous elevated counterbalance."
+    },
+    {
+      "constraintId": "deep-robust-skull",
+      "result": "needs_review",
+      "notes": "A head mass is present, but the low-resolution hidden geometry does not preserve reliable cranial width or depth."
+    },
+    {
+      "constraintId": "covered-teeth-when-closed",
+      "result": "needs_review",
+      "notes": "The mouth region is too poorly resolved to verify closed-mouth marginal coverage from both sides."
+    },
+    {
+      "constraintId": "non-shrinkwrapped-face",
+      "result": "fail",
+      "notes": "Facial volume and boundaries are reconstruction artifacts rather than a controllable soft-tissue envelope."
+    },
+    {
+      "constraintId": "muscular-neck",
+      "result": "fail",
+      "notes": "The neck-to-skull and neck-to-torso transitions are malformed in the hidden-side audit."
+    },
+    {
+      "constraintId": "short-muscular-forelimbs",
+      "result": "fail",
+      "notes": "Forelimb forms merge into surrounding surfaces and are not preserved bilaterally."
+    },
+    {
+      "constraintId": "two-manual-digits",
+      "result": "fail",
+      "notes": "The output does not preserve two countable functional digits on both hands."
+    },
+    {
+      "constraintId": "digitigrade-hindlimbs",
+      "result": "fail",
+      "notes": "Hindlimb and ankle geometry does not support a verifiable digitigrade stance."
+    },
+    {
+      "constraintId": "pedal-digit-layout",
+      "result": "fail",
+      "notes": "Mandatory toe separation, digit proportions, and elevated hallux are lost."
+    },
+    {
+      "constraintId": "sampled-scaled-regions",
+      "result": "fail",
+      "notes": "The geometry-only mesh has no material or texture and does not represent the required integument detail."
+    },
+    {
+      "constraintId": "integument-uncertainty",
+      "result": "needs_review",
+      "notes": "The untextured output cannot encode or communicate the required sampled-scale and localized-filament uncertainty."
+    },
+    {
+      "constraintId": "color-is-plausible",
+      "result": "fail",
+      "notes": "The GLB has no materials, textures, or images, so the color policy cannot be applied."
+    },
+    {
+      "constraintId": "neutral-audit-pose",
+      "result": "fail",
+      "notes": "The output does not expose both hands, both feet, tail clearance, and bilateral anatomy in a stable neutral pose."
+    }
+  ],
+  "status": "fail"
+}

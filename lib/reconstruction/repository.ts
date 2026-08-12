@@ -4,6 +4,7 @@ import path from "node:path";
 import {
   productionDocumentSchema,
   type AnatomyReview,
+  type CandidateTransformation,
   type GeneratorBenchmark,
   type ProductionDocument,
   type PublicationDecision,
@@ -33,6 +34,23 @@ function documentId(document: ProductionDocument) {
   if (document.kind === "reconstruction_brief") return `brief:${document.version}`;
   if (document.kind === "publication_decision") return `decision:${document.decidedAt}`;
   return `${document.kind}:${document.id}`;
+}
+
+function descendsFrom(
+  candidateId: string,
+  sourceCandidateId: string,
+  transformationsByOutput: Map<string, CandidateTransformation>,
+) {
+  let current = candidateId;
+  const visited = new Set<string>();
+  while (!visited.has(current)) {
+    if (current === sourceCandidateId) return true;
+    visited.add(current);
+    const transformation = transformationsByOutput.get(current);
+    if (!transformation) return false;
+    current = transformation.sourceCandidateId;
+  }
+  return false;
 }
 
 export function validateProductionDocuments(documents: ProductionDocument[]): ProductionIssue[] {
@@ -68,6 +86,12 @@ export function validateProductionDocuments(documents: ProductionDocument[]): Pr
         .filter((document): document is GeneratorBenchmark => document.kind === "generator_benchmark")
         .map((benchmark) => [benchmark.id, benchmark]),
     );
+    const transformations = speciesDocuments.filter(
+      (document): document is CandidateTransformation => document.kind === "candidate_transformation",
+    );
+    const transformationsByOutput = new Map(
+      transformations.map((transformation) => [transformation.output.candidateId, transformation]),
+    );
     const reviews = new Map(
       speciesDocuments
         .filter((document): document is AnatomyReview => document.kind === "anatomy_review")
@@ -90,6 +114,22 @@ export function validateProductionDocuments(documents: ProductionDocument[]): Pr
           code: "missing_reference_input",
           path: `${speciesSlug}/benchmarks/${benchmark.id}`,
           message: `Unknown reference input ${benchmark.inputReferenceId}`,
+        });
+      }
+    }
+
+    const knownCandidateIds = new Set([
+      ...[...benchmarks.values()].flatMap((benchmark) =>
+        benchmark.output ? [benchmark.output.candidateId] : [],
+      ),
+      ...transformations.map((transformation) => transformation.output.candidateId),
+    ]);
+    for (const transformation of transformations) {
+      if (!knownCandidateIds.has(transformation.sourceCandidateId)) {
+        issues.push({
+          code: "missing_source_candidate",
+          path: `${speciesSlug}/transformations/${transformation.id}`,
+          message: `Unknown source candidate ${transformation.sourceCandidateId}`,
         });
       }
     }
@@ -164,17 +204,20 @@ export function validateProductionDocuments(documents: ProductionDocument[]): Pr
         });
       }
 
-      const candidateIds = [
-        benchmark?.output?.candidateId,
-        review?.candidateId,
-        decision.finalArtifact?.candidateId,
-      ].filter((candidateId): candidateId is string => Boolean(candidateId));
-
-      if (new Set(candidateIds).size > 1) {
+      const reviewedCandidate = review?.candidateId;
+      const finalCandidate = decision.finalArtifact?.candidateId;
+      const benchmarkCandidate = benchmark?.output?.candidateId;
+      if (
+        !reviewedCandidate ||
+        !finalCandidate ||
+        reviewedCandidate !== finalCandidate ||
+        !benchmarkCandidate ||
+        !descendsFrom(finalCandidate, benchmarkCandidate, transformationsByOutput)
+      ) {
         issues.push({
           code: "candidate_mismatch",
           path: `${speciesSlug}/publication/${decision.decidedAt}`,
-          message: "Benchmark, anatomy review, and final artifact do not identify the same candidate",
+          message: "The reviewed final artifact must descend from the selected benchmark candidate",
         });
       }
     }
@@ -194,7 +237,9 @@ async function findJsonFiles(directory: string): Promise<string[]> {
   const files = await Promise.all(
     entries.map(async (entry) => {
       const entryPath = path.join(directory, entry.name);
-      if (entry.isDirectory()) return findJsonFiles(entryPath);
+      if (entry.isDirectory()) {
+        return entry.name === "candidates" ? [] : findJsonFiles(entryPath);
+      }
       return entry.isFile() && entry.name.endsWith(".json") ? [entryPath] : [];
     }),
   );
@@ -310,6 +355,30 @@ export async function validateProductionRoot(root = process.cwd()): Promise<Prod
           `${document.speciesSlug}/benchmarks/${document.id}/output`,
         )),
       );
+    }
+
+
+    if (document.kind === "candidate_transformation") {
+      issues.push(
+        ...(await validateFile(
+          root,
+          document.speciesSlug,
+          document.output.file,
+          document.output.sha256,
+          `${document.speciesSlug}/transformations/${document.id}/output`,
+        )),
+      );
+      if (document.workingFile) {
+        issues.push(
+          ...(await validateFile(
+            root,
+            document.speciesSlug,
+            document.workingFile.file,
+            document.workingFile.sha256,
+            `${document.speciesSlug}/transformations/${document.id}/working-file`,
+          )),
+        );
+      }
     }
 
     if (document.kind === "publication_decision" && document.status === "publishable" && document.finalArtifact) {

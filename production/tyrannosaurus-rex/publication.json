@@ -4,22 +4,22 @@
   "briefVersion": "1.0.0",
   "dossierVersion": "1.2.0",
   "decidedAt": "2026-08-12",
-  "status": "draft",
+  "status": "blocked",
   "selectedBenchmarkId": null,
-  "anatomyReviewId": null,
+  "anatomyReviewId": "trellis2-mlx-shape-corrected-v1-review",
   "licenseReview": {
-    "status": "unknown",
-    "license": "Pending candidate selection",
+    "status": "compatible",
+    "license": "TRELLIS.2 MIT; DINOv3 custom license for non-redistributed local conditioning",
     "sourceUrl": "https://github.com/microsoft/TRELLIS.2/blob/main/LICENSE",
     "reviewedAt": "2026-08-12"
   },
   "performanceReview": {
-    "status": "pending",
-    "fileSizeBytes": null,
-    "triangleCount": null,
-    "reviewedAt": null
+    "status": "fail",
+    "fileSizeBytes": 11512136,
+    "triangleCount": 482146,
+    "reviewedAt": "2026-08-12"
   },
   "humanScientificReview": null,
   "finalArtifact": null,
-  "notes": "Research and controlled reference work are present. No generated candidate, Blender correction, qualified human scientific review, or web artifact has passed yet; keep the atlas record research_available."
+  "notes": "The local feasibility pilot completed: TripoSR and Apple-native TRELLIS.2 both generated GLBs, and TRELLIS.2 fit within 8.38 GiB peak MLX memory. Blender correction established canonical orientation and 12.3 m scale, but the single-image candidate still fails bilateral hand, foot, and neutral-pose constraints. The corrected GLB is non-watertight and exceeds the unoptimized web budget at 482,146 triangles and 11,512,136 bytes. No benchmark is selected, no public artifact is copied, and the atlas record must remain research_available. The next reconstruction phase requires multi-view or manually controlled Blender anatomy followed by qualified human scientific review."
 }

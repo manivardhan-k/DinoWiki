@@ -1,4 +1,6 @@
 .worktrees/
+.local-tools/
+*.blend1
 node_modules/
 .next/
 coverage/
