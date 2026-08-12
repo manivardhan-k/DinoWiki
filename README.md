@@ -5,9 +5,9 @@ DinoWiki is the working name for an evidence-based dinosaur reconstruction atlas
 The current foundation includes:
 
 - 50 searchable dinosaur taxa, including common-name and misspelling aliases.
-- An evidence-backed *Tyrannosaurus rex* dossier with six classified reconstruction claims and six primary or institutional references.
+- An evidence-backed *Tyrannosaurus rex* dossier with ten classified reconstruction claims and ten primary or institutional references.
 - Honest `index_only`, `research_available`, and `reconstruction_available` publication states.
-- A lazy Three.js viewer boundary with manifest-derived controls and an explicit non-model placeholder.
+- A lazy Three.js viewer with an official Field Museum SUE mounted full-cast evidence layer, manifest-derived controls, and an explicit non-model placeholder for the unapproved life exterior.
 - 50 statically generated taxon routes, a methodology page, keyboard-tested search, reduced-motion support, and automated accessibility checks.
 
 > The atlas foundation is functional; reviewed life-reconstruction assets are produced and approved in a separate pipeline.
@@ -20,7 +20,7 @@ No current page claims that a generated mesh is scientifically approved. The T. 
 - npm.
 - Chromium installed through Playwright for browser verification.
 
-Blender, an NVIDIA GPU, and a 3D generation model are **not** required to run or develop the atlas. Those belong to the separate asset-production workflow.
+Blender, an NVIDIA GPU, and a 3D generation model are **not** required to run or develop the atlas. Those belong to the separate asset-production workflow. The optional remote fallback uses a user-authenticated Tripo account; no provider credential belongs in this repository.
 
 ## Start the atlas
 
@@ -61,6 +61,7 @@ lib/content/                 Zod contracts and typed repository
 lib/search/                  Normalization and deterministic ranking
 lib/specimen/                Viewer capability gates
 scripts/                     Content and asset release validators
+production/                  Auditable briefs, inputs, candidates, reviews, and publication gates
 tests/                       Unit, component, and Playwright suites
 docs/superpowers/            Approved design and implementation plan
 ```
@@ -110,9 +111,11 @@ Generated geometry is treated as a draft. It must be corrected for silhouette, p
 
 ## Current boundary and next phases
 
-This foundation deliberately stops before manufacturing or approving a dinosaur mesh. The next work should be planned separately:
+The atlas now includes the completed local feasibility portion of the flagship pilot: controlled reference inputs, audited TripoSR and Apple-native TRELLIS.2 attempts, a deterministic Blender anatomy scaffold, the separate SUE evidence scan, and a fail-closed publication decision. None of those drafts has passed the scientific life-reconstruction gate.
 
-1. **Flagship reconstruction pilot** — complete a T. rex reconstruction brief, benchmark Apple-compatible generation options, correct the winning draft in Blender, record provenance and license, obtain scientific visual review, optimize the GLB, and publish it through the manifest gates.
+The next phases are:
+
+1. **Flagship reconstruction completion** — authenticate the pinned remote multiview fallback or sculpt the deterministic scaffold, audit and correct the strongest result, confirm output licensing, obtain qualified scientific visual review, optimize the GLB, and publish it through the manifest gates.
 2. **Launch collection expansion** — repeat the proven workflow for the other 15 priority species and add compatible aligned skeleton assets when licensing permits.
 3. **Later interaction phase** — add full behavior animation only after static anatomy, rigging, and motion claims have their own evidence review.
 

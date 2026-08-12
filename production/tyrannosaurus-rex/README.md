@@ -23,7 +23,7 @@ A whole-mesh bilateral mirror was tested and rejected: mirroring the stronger in
 
 ## Remote-generation fallback
 
-The selected fallback is Tripo H Series multiview-to-model through the pinned official `tripo-cli@0.2.0`. The adapter is deliberately outside the web application: it uploads a controlled project reference, generates a consistent four-view turnaround, submits a fixed-seed geometry-only H3.1 task, downloads the expiring result immediately, and leaves all output under ignored `.local-tools/` storage for internal audit. It does not publish or bless the result.
+The selected fallback is Tripo H Series multiview-to-model through the pinned official `tripo-cli@0.2.0`. The adapter is deliberately outside the web application: it uploads the registered transparent `trex-reference-v2.png`, generates a consistent four-view turnaround, submits a fixed-seed geometry-only H3.1 task, downloads the expiring result immediately, and leaves all output under ignored `.local-tools/` storage for internal audit. It does not publish or bless the result.
 
 The planned run is recorded in `benchmarks/tripo-h31-multiview-v1-planned.json`. At the 2026-08-12 API rates, the planned two-stage run is estimated at 50 credits: 10 for the turnaround, 20 for untextured H-series multiview geometry, and 20 for detailed geometry. Treat that as a dated estimate and inspect the provider's current task record for actual cost.
 
@@ -34,6 +34,7 @@ Authentication requires a user-owned account and browser approval. Never paste o
 3. Review the account's current output license. API and Studio billing are separate, so Studio's free-plan label is not assumed to govern API output.
 4. Inspect the no-spend execution plan with `npm run reconstruct:tripo -- --dry-run`.
 5. Run `npm run reconstruct:tripo` once. The script stops if the four canonical views are incomplete and emits the local candidate path only after the geometry task succeeds.
-6. Inspect the downloaded preview and GLB, create an immutable benchmark record with its task IDs, cost, digest, and applicable license, then run the existing anatomy and publication gates.
+6. Inspect the downloaded preview, GLB, and generated `dinowiki-candidate-receipt.json`. The receipt records input/output digests, task IDs, actual credits, geometry statistics, and an explicit unreviewed/non-publishable state.
+7. Promote the receipt into an immutable benchmark record only after confirming the applicable license, then run the existing anatomy and publication gates.
 
 Tripo output is never scientific evidence. It remains an unreviewed production aid until the same constraint review, license review, web-budget checks, and qualified human scientific review required of every other candidate pass.

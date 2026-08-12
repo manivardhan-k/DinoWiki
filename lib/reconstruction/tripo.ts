@@ -1,4 +1,5 @@
 import path from "node:path";
+import type { GlbInspection } from "./glb";
 
 export const TRIPO_MODEL_ALIAS = "tripo-v3.1";
 export const TRIPO_MODEL_REVISION = "v3.1-20260211";
@@ -32,6 +33,54 @@ export type TripoResult = {
   files?: string[];
 };
 
+type CandidateReceiptInput = {
+  createdAt: string;
+  source: { file: string; sha256: string };
+  seed: number;
+  turnaround: { taskId: string; creditsConsumed?: number };
+  geometry: { taskId: string; creditsConsumed?: number };
+  output: { file: string; sha256: string; inspection: GlbInspection };
+};
+
+export function buildTripoCandidateReceipt(input: CandidateReceiptInput) {
+  return {
+    kind: "tripo_candidate_receipt" as const,
+    speciesSlug: "tyrannosaurus-rex",
+    createdAt: input.createdAt,
+    reviewStatus: "unreviewed" as const,
+    publishable: false,
+    warning:
+      "This provider output is an internal production candidate, not paleontological evidence or a reviewed life reconstruction.",
+    source: input.source,
+    provider: {
+      name: "Tripo H Series via official tripo-cli",
+      cliVersion: TRIPO_CLI_VERSION,
+      modelRevision: TRIPO_MODEL_REVISION,
+      seed: input.seed,
+      turnaroundTaskId: input.turnaround.taskId,
+      geometryTaskId: input.geometry.taskId,
+    },
+    costs: {
+      creditsConsumed:
+        (input.turnaround.creditsConsumed ?? 0) + (input.geometry.creditsConsumed ?? 0),
+    },
+    output: {
+      file: input.output.file,
+      sha256: input.output.sha256,
+      fileSizeBytes: input.output.inspection.fileSizeBytes,
+      meshCount: input.output.inspection.meshCount,
+      primitiveCount: input.output.inspection.primitiveCount,
+      vertexCount: input.output.inspection.vertexCount,
+      triangleCount: input.output.inspection.triangleCount,
+      materialCount: input.output.inspection.materialCount,
+      textureCount: input.output.inspection.textureCount,
+      imageCount: input.output.inspection.imageCount,
+      animationCount: input.output.inspection.animationCount,
+      bounds: input.output.inspection.bounds,
+    },
+  };
+}
+
 export function buildTripoTurnaroundArgs({ source, outputDirectory }: TurnaroundOptions) {
   return [
     "generate",
@@ -45,6 +94,14 @@ export function buildTripoTurnaroundArgs({ source, outputDirectory }: Turnaround
     "--yes",
     "--no-open",
   ];
+}
+
+export function verifyReferenceDigest(actual: string, expected: string) {
+  if (actual.toLowerCase() !== expected.toLowerCase()) {
+    throw new Error(
+      `Registered reconstruction reference digest mismatch: expected ${expected.toLowerCase()}, received ${actual.toLowerCase()}`,
+    );
+  }
 }
 
 export function buildTripoGeometryArgs({ views, outputDirectory, seed }: GeometryOptions) {

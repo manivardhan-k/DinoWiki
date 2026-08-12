@@ -24,7 +24,7 @@
       "image-to-multiview",
       "multiview-to-model"
     ],
-    "source": "references/trex-reference-v2-chroma.png",
+    "source": "references/trex-reference-v2.png",
     "canonicalViewOrder": [
       "front",
       "left",
