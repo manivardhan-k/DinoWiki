@@ -70,8 +70,27 @@ jobs:
           DINOWIKI_LIVE_TEST: "1"
         run: |
           ./node_modules/.bin/playwright install --with-deps --only-shell chromium
+          # The live two-part anatomy answer uses the reader's pinned local model.
+          export OLLAMA_HOST=127.0.0.1:11434 OLLAMA_NO_CLOUD=1
+          runtime="$RUNNER_TEMP/ollama"
+          mkdir -p "$runtime"
+          curl -fsSL --retry 3 -o "$runtime/package.tar.zst" \
+            https://github.com/ollama/ollama/releases/download/v0.34.4/ollama-linux-amd64.tar.zst
+          echo "c238986e61d40c0cc5f4a9b9e40b9eea104350b77efa34741fc134e105cb9533  $runtime/package.tar.zst" | sha256sum --check
+          tar --zstd -xf "$runtime/package.tar.zst" -C "$runtime"
+          "$runtime/bin/ollama" serve > "$runtime/server.log" 2>&1 &
+          ollama_pid=$!
+          trap 'kill "$ollama_pid" 2>/dev/null || true' EXIT
+          curl -fsS --retry-connrefused --retry 10 --retry-delay 2 "http://$OLLAMA_HOST/api/version"
+          "$runtime/bin/ollama" pull qwen3:4b
+          PYTHONPATH=services/ml services/ml/.venv/bin/python -c \
+            'import sys; from dinowiki_ml.reader_model import probe_model; probe_model() or sys.exit("Pinned reader model missing or mismatched")'
+          # Load the weights without sending a question or changing the reader deadline.
+          curl -fsS "http://$OLLAMA_HOST/api/generate" \
+            -d '{"model":"qwen3:4b","keep_alive":"20m","options":{"num_ctx":4096},"stream":false}'
+
           services/ml/.venv/bin/python -m uvicorn dinowiki_ml.main:app --app-dir services/ml --host 127.0.0.1 --port 8765 &
           reader_pid=$!
-          trap 'kill "$reader_pid" 2>/dev/null || true' EXIT
+          trap 'kill "$reader_pid" "$ollama_pid" 2>/dev/null || true' EXIT
           curl --fail --silent --show-error --retry-connrefused --retry 10 --retry-delay 2 http://127.0.0.1:8765/health >/dev/null
           npm run test:e2e -- --reporter=list
