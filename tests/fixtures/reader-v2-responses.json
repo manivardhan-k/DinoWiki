@@ -224,7 +224,7 @@
       "versions": {
         "atlas": "2dfebd93c997c6ffb9808116e6f4b3b82049c28c841365a055b75618d9d4f511",
         "facts": null,
-        "literature": "54b9207b3e1cc5643229874abb5a62b0fd15865621a88a2fe7f323a133ee05bb"
+        "literature": "ea1cdfce9f40e02eb0046b40f8e493c734a931bf5c848379c7b1db8691d96d59"
       },
       "outcome": "complete",
       "generation_used": false,
@@ -242,7 +242,7 @@
             {
               "type": "measurement",
               "answer": {
-                "corpus_version": "54b9207b3e1cc5643229874abb5a62b0fd15865621a88a2fe7f323a133ee05bb",
+                "corpus_version": "ea1cdfce9f40e02eb0046b40f8e493c734a931bf5c848379c7b1db8691d96d59",
                 "insufficient_evidence": false,
                 "generation_used": false,
                 "answer_mode": "extractive",
@@ -263,7 +263,7 @@
                     "text": "all four large tyrannosaurs had femur lengths around 1.3 m, body lengths 11–12 m and limb lengths 3–3.3 m",
                     "href": "/taxa/tyrannosaurus-rex",
                     "review_layer": "supplementary",
-                    "record_version": "7686cb973bf0de31ecd2a92b0797435ef305a3ce353f6fdd33990816f918a740",
+                    "record_version": "053020e97e082b47c3456f88d089dec4540177c6ef5454d5269d90ea1f449955",
                     "locator": "s2a/p[2]@90:195",
                     "evidence_class": null,
                     "confidence": null,
@@ -279,11 +279,11 @@
                     ],
                     "provenance": {
                       "source_id": "hutchinson-2011-trex-mass",
-                      "source_url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC3192160/fullTextXML",
+                      "source_url": "https://pmc.ncbi.nlm.nih.gov/api/oai/v1/mh/?verb=GetRecord&identifier=oai:pubmedcentral.nih.gov:3192160&metadataPrefix=pmc",
                       "attribution": "John R. Hutchinson, Karl T. Bates, Julia Molnar, Vivian Allen, Peter J. Makovicky",
                       "license": "CC BY 4.0",
                       "license_url": "https://creativecommons.org/licenses/by/4.0/",
-                      "accessed_at": "2026-12-05T14:34:58+00:00",
+                      "accessed_at": "2026-12-18T21:44:15+00:00",
                       "content_hash": "4b40ad8d13c9fc7dcfae2b1d5ad7482bb1f9f107fef176565db719f421f1f3c7"
                     },
                     "passage_location": {
@@ -330,7 +330,7 @@
       "versions": {
         "atlas": "2dfebd93c997c6ffb9808116e6f4b3b82049c28c841365a055b75618d9d4f511",
         "facts": null,
-        "literature": "54b9207b3e1cc5643229874abb5a62b0fd15865621a88a2fe7f323a133ee05bb"
+        "literature": "ea1cdfce9f40e02eb0046b40f8e493c734a931bf5c848379c7b1db8691d96d59"
       },
       "outcome": "complete",
       "generation_used": false,
@@ -348,7 +348,7 @@
             {
               "type": "measurement",
               "answer": {
-                "corpus_version": "54b9207b3e1cc5643229874abb5a62b0fd15865621a88a2fe7f323a133ee05bb",
+                "corpus_version": "ea1cdfce9f40e02eb0046b40f8e493c734a931bf5c848379c7b1db8691d96d59",
                 "insufficient_evidence": false,
                 "generation_used": false,
                 "answer_mode": "extractive",
@@ -374,7 +374,7 @@
                     "text": "Tyrannosaurus rex — specimen Stan (BHI 3033): Femoral Length 1.278 m.",
                     "href": "/taxa/tyrannosaurus-rex",
                     "review_layer": "supplementary",
-                    "record_version": "7686cb973bf0de31ecd2a92b0797435ef305a3ce353f6fdd33990816f918a740",
+                    "record_version": "053020e97e082b47c3456f88d089dec4540177c6ef5454d5269d90ea1f449955",
                     "locator": "pone-0026037-t003/p[302]@0:69",
                     "evidence_class": null,
                     "confidence": null,
@@ -390,11 +390,11 @@
                     ],
                     "provenance": {
                       "source_id": "hutchinson-2011-trex-mass",
-                      "source_url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC3192160/fullTextXML",
+                      "source_url": "https://pmc.ncbi.nlm.nih.gov/api/oai/v1/mh/?verb=GetRecord&identifier=oai:pubmedcentral.nih.gov:3192160&metadataPrefix=pmc",
                       "attribution": "John R. Hutchinson, Karl T. Bates, Julia Molnar, Vivian Allen, Peter J. Makovicky",
                       "license": "CC BY 4.0",
                       "license_url": "https://creativecommons.org/licenses/by/4.0/",
-                      "accessed_at": "2026-12-05T14:34:58+00:00",
+                      "accessed_at": "2026-12-18T21:44:15+00:00",
                       "content_hash": "85615bf70b134e7d269e83d3a46f7d54dcc57671d7eb182e86d791a4448f971e"
                     },
                     "passage_location": {
@@ -413,7 +413,7 @@
                     "text": "Tyrannosaurus rex — specimen Sue (FMNH PR 2081): Femoral Length 1.312 m.",
                     "href": "/taxa/tyrannosaurus-rex",
                     "review_layer": "supplementary",
-                    "record_version": "7686cb973bf0de31ecd2a92b0797435ef305a3ce353f6fdd33990816f918a740",
+                    "record_version": "053020e97e082b47c3456f88d089dec4540177c6ef5454d5269d90ea1f449955",
                     "locator": "pone-0026037-t003/p[202]@0:72",
                     "evidence_class": null,
                     "confidence": null,
@@ -429,11 +429,11 @@
                     ],
                     "provenance": {
                       "source_id": "hutchinson-2011-trex-mass",
-                      "source_url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC3192160/fullTextXML",
+                      "source_url": "https://pmc.ncbi.nlm.nih.gov/api/oai/v1/mh/?verb=GetRecord&identifier=oai:pubmedcentral.nih.gov:3192160&metadataPrefix=pmc",
                       "attribution": "John R. Hutchinson, Karl T. Bates, Julia Molnar, Vivian Allen, Peter J. Makovicky",
                       "license": "CC BY 4.0",
                       "license_url": "https://creativecommons.org/licenses/by/4.0/",
-                      "accessed_at": "2026-12-05T14:34:58+00:00",
+                      "accessed_at": "2026-12-18T21:44:15+00:00",
                       "content_hash": "b24bffa5fae97683414fbc2e6efb93dc5af9f7812ff761a6c86f729cb13347c0"
                     },
                     "passage_location": {

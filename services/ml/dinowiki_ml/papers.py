@@ -1,9 +1,10 @@
-"""Fetch and verify the approved Europe PMC articles for local passage research."""
+"""Fetch and verify the approved PubMed Central articles for local passage research."""
 
 import argparse
 import fcntl
 import json
 import re
+import time
 from datetime import datetime, timezone
 from pathlib import Path
 from urllib.request import Request, urlopen
@@ -12,7 +13,7 @@ from xml.etree import ElementTree as ET
 from .corpus import INDEX, ROOT, CorpusError, digest, load_sources, unique_by
 from .embeddings import atomic_output
 
-CACHE = INDEX.parent.parent / ".cache" / "papers"
+CACHE = INDEX.parent.parent / ".cache" / "papers-oai"
 MAX_BYTES = 20 * 1024 * 1024
 XLINK = "{http://www.w3.org/1999/xlink}href"
 PAPERS = {
@@ -33,9 +34,14 @@ PAPERS = {
     "PMC5712211": ("brown-2017-borealopelta-coverings", "10.7717/peerj.4066", "by"),
 }
 OAI = "http://www.openarchives.org/OAI/2.0/"
-# OAI-PMH includes a new server timestamp on every download. These are the
-# header values in the two sets of responses pinned by paper-passages.json.
+# Only this server timestamp may vary from the response pinned in paper-passages.json.
 OAI_RESPONSE_DATES = {
+    "PMC3192160": b"2026-12-18T21:44:15Z",
+    "PMC2617760": b"2026-12-18T21:44:16Z",
+    "PMC9374759": b"2026-12-18T21:44:17Z",
+    "PMC13644910": b"2026-12-18T21:44:18Z",
+    "PMC4640618": b"2026-12-18T21:44:19Z",
+    "PMC2762616": b"2026-12-18T21:44:19Z",
     "PMC5385829": b"2026-12-12T16:10:59Z", "PMC4528471": b"2026-12-12T16:10:59Z",
     "PMC9711522": b"2026-12-12T16:10:59Z", "PMC4605687": b"2026-12-12T16:10:59Z",
     "PMC3290593": b"2026-12-12T16:10:59Z", "PMC3061882": b"2026-12-12T16:10:59Z",
@@ -58,10 +64,8 @@ def matches_frozen_envelope(pmcid: str, raw: bytes, expected_hash: str) -> bool:
 
 
 def source_url(pmcid):
-    if pmcid in OAI_RESPONSE_DATES:
-        return ("https://pmc.ncbi.nlm.nih.gov/api/oai/v1/mh/?verb=GetRecord"
-                f"&identifier=oai:pubmedcentral.nih.gov:{pmcid.removeprefix('PMC')}&metadataPrefix=pmc")
-    return f"https://www.ebi.ac.uk/europepmc/webservices/rest/{pmcid}/fullTextXML"
+    return ("https://pmc.ncbi.nlm.nih.gov/api/oai/v1/mh/?verb=GetRecord"
+            f"&identifier=oai:pubmedcentral.nih.gov:{pmcid.removeprefix('PMC')}&metadataPrefix=pmc")
 
 
 def inspect_xml(raw, pmcid, bibliography):
@@ -113,6 +117,9 @@ def fetch_missing(cache: Path, receipts: dict, pmcid: str, bibliography):
     path = cache / f"{pmcid}.xml"
     if path.exists() and pmcid in receipts:
         return
+    # PMC permits at most three OAI requests per second. Cache hits do not wait.
+    time.sleep(0.4)
+    print(f"Fetching {pmcid} from PubMed Central", flush=True)
     request = Request(source_url(pmcid), headers={"User-Agent": "DinoWiki-local-research/1"})
     with urlopen(request, timeout=40) as response:
         raw = response.read(MAX_BYTES + 1)

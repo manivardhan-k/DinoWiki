@@ -3,6 +3,7 @@
 import argparse
 import json
 import re
+from copy import deepcopy
 from datetime import datetime
 from pathlib import Path
 
@@ -74,6 +75,16 @@ def child_sections(section):
 
 
 def allowed_paragraphs(article, pmcid):
+    # Keep the parsed source intact for the other evidence readers.
+    trailing = {"PMC9374759": "fig", "PMC4640618": "disp-formula"}.get(pmcid)
+    if trailing:
+        article = deepcopy(article)
+    # PMC omits the section IDs in Erickson et al. Preserve the original
+    # section locators by numbering body sections in document order.
+    if pmcid == "PMC4640618":
+        for index, section in enumerate(article.findall("./body//sec"), 1):
+            section.attrib.setdefault("id", f"sec{index}")
+
     sections = {sec.get("id") or re.sub(r"[^a-z0-9]+", "-", (sec.findtext("title") or "").casefold()):
                 sec for sec in article.findall("./body/sec")}
     for section_id in TOP_SECTIONS[pmcid]:
@@ -90,6 +101,10 @@ def allowed_paragraphs(article, pmcid):
             for position, paragraph in enumerate(section.findall("p"), 1):
                 if pmcid == "PMC3192160" and (section is not top or position > 2):
                     continue
+                # PMC nests some display blocks after the last word. Keep the
+                # original prose offsets and never strip a block followed by text.
+                while len(paragraph) and paragraph[-1].tag == trailing and not (paragraph[-1].tail or "").strip():
+                    paragraph.remove(paragraph[-1])
                 if any(node.tag in EXCLUDED for node in paragraph.iter()):
                     continue
                 text = paragraph_text(paragraph)

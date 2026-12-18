@@ -44,3 +44,9 @@ The December 13, 2026 freeze contains 624 passages from 16 papers and supplies t
 
 - The Mussaurus growth study includes selected text and central mass estimates from Table 1. The extracted values retain the life stage, estimation method and unit. The study models mass and walking posture in hatchlings and older animals. The table provides no measurement for a whole egg. [Otero et al. 2019](https://pmc.ncbi.nlm.nih.gov/articles/PMC6527699/)
 - The Borealopelta paper documents fossil skin and horn sheaths around armor on the back of specimen TMP 2011.033.0001. The dossier bounds that observation to the preserved surface. [Brown 2017](https://pmc.ncbi.nlm.nih.gov/articles/PMC5712211/)
+
+## December 18, 2026 · PubMed Central downloads
+
+The December 4 table records the historical Europe PMC audit. Current downloads use the [PubMed Central OAI-PMH API](https://pmc.ncbi.nlm.nih.gov/tools/oai/) for all 15 XML records. The six migrated records are PMC3192160, PMC2617760, PMC9374759, PMC13644910, PMC4640618 and PMC2762616. The downloader checks article identity, DOI, license and access receipts. The build verifies the complete pinned XML after accounting for the OAI response timestamp.
+
+The PMC edition of Erickson et al. omits section IDs, so the reader preserves the original section numbers in document order. In Bell et al. and Erickson et al., the extractor omits trailing figures and a displayed equation that the prior XML placed outside paragraphs. The migration reproduced the same 624 passages, including the same text, section and paragraph locators, offsets and content hashes. The workbook remains a separate source. See [setup and cache locations](../services/ml/README.md).

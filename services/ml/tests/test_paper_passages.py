@@ -133,6 +133,43 @@ def test_correction_excludes_later_introduction_results_and_nested_material():
         ("s1", "Introduction", 1, "First sentence."), ("s1", "Introduction", 2, "Second paragraph.")]
 
 
+def test_pmc_layout_preserves_original_locators_and_excludes_display_blocks():
+    article = ET.fromstring("""<article><body>
+        <sec><title>Introduction</title><p>Start.</p></sec>
+        <sec><title>Results</title><p>Result.<disp-formula>Equation</disp-formula></p></sec>
+        <sec><title>Discussion</title></sec>
+        <sec><title>Methods</title><sec><title>Detail</title><p>Method.</p></sec></sec>
+        </body></article>""")
+    original = ET.tostring(article)
+    assert list(allowed_paragraphs(article, "PMC4640618")) == [
+        ("sec1", "Introduction", 1, "Start."), ("sec2", "Results", 1, "Result."),
+        ("sec5", "Detail", 1, "Method."),
+    ]
+    assert ET.tostring(article) == original
+
+    bell = ET.fromstring("""<article><body>
+        <sec id="Sec1"><title>Introduction</title>
+          <p>Observation.<fig>Caption</fig><fig>Another caption</fig></p>
+          <p>Before<fig>Illustration</fig>After</p>
+        </sec><sec id="Sec2"/><sec id="Sec14"/><sec id="Sec15"/>
+        </body></article>""")
+    assert list(allowed_paragraphs(bell, "PMC9374759")) == [
+        ("Sec1", "Introduction", 1, "Observation."),
+    ]
+
+
+def test_modified_paper_fails_even_with_a_matching_local_receipt(tmp_path, reader_data):
+    receipts = json.loads((CACHE / "access.json").read_bytes())
+    first = next(row for row in receipts if row["pmcid"] == "PMC3192160")
+    # Even a valid XML comment outside the extracted paragraphs changes the pinned file.
+    raw = (CACHE / "PMC3192160.xml").read_bytes() + b"<!-- changed -->"
+    (tmp_path / "PMC3192160.xml").write_bytes(raw)
+    first.update(sha256=digest(raw), byte_count=len(raw))
+    write_json(tmp_path / "access.json", receipts)
+    with pytest.raises(CorpusError, match="PMC3192160 differs from the frozen XML"):
+        collect(cache=tmp_path)
+
+
 def test_published_passages_round_trip_to_the_cached_papers_and_detect_changes(tmp_path):
     if not all((CACHE / f"{pmcid}.xml").is_file() for pmcid in PAPERS):
         pytest.skip("The optional paper files have not been fetched")

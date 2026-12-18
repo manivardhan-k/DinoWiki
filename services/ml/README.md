@@ -4,7 +4,9 @@
 
 Use CPython 3.12 and uv. From the repository root, first run `npm ci && npm run check` to install the frontend and prepare its verified reader facts. The atlas can run independently. After intentional changes to facts, run `npm run facts:export` at the root. Run `npm run facts:validate` to check freshness without writing.
 
-For the full Python suite, start in `services/ml`. The two pinned encoders and the original XML with access receipts are external inputs. A first download contacts Hugging Face, Europe PMC and PMC. If a paper request times out, rerun the fetch command to resume from the local receipts. For offline reproduction with the original inputs, copy the verified `.models/minilm`, `.models/bge` and `.cache/papers` directories from a provisioned checkout into the same locations here before running the commands. The commands verify those inputs and rebuild the indexes locally. PMC supplies a new OAI response timestamp on each download. The build keeps the actual access receipt and checks the complete frozen XML hash after substituting just the original timestamp in memory. Any other byte change requires the matching cached input. Never use `freeze` to bypass a mismatch.
+The full Python suite needs two pinned encoders from Hugging Face and 15 public XML records from [PubMed Central’s OAI-PMH API](https://pmc.ncbi.nlm.nih.gov/tools/oai/). The sixteenth source is the tracked Dataset S1 selection. Start in `services/ml`. If a paper request times out, rerun `.venv/bin/python -m dinowiki_ml.papers fetch` to resume from verified receipts.
+
+The downloader uses `.cache/papers-oai` so older Europe PMC receipts in `.cache/papers` remain untouched. For offline reproduction, use verified `.models/minilm`, `.models/bge` and `.cache/papers-oai` from a provisioned checkout of this version. Keep these directories local. The build checks each raw file against its receipt and reproduces the full pinned XML hash, allowing only the server’s changing OAI response timestamp. Any other difference requires investigation. Never run `freeze` to bypass a mismatch.
 
 ```sh
 set -e
