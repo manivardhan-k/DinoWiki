@@ -43,18 +43,37 @@ The optional [local reader](services/ml/README.md) downloads paper inputs and en
 
 ## Verification commands
 
+Run these commands from the repository root in a Bash or Zsh shell.
+
 ```bash
 npm ci && npm run check
 ./node_modules/.bin/tsc --noEmit
-(cd services/ml && uv sync --locked)
-npx playwright install chromium
-npm run test:e2e
 npm audit
 ```
 
 From a fresh checkout, `npm run check` creates the missing local `services/ml/.artifacts/reader-facts.json` and verifies it against the tracked version. It then runs ESLint, Vitest, the content, asset, provenance ledger and production validators, and a production build. Run `npm run facts:validate` for a read-only freshness check. After intentional source changes, regenerate with `npm run facts:export` and review the version diff.
 
-Follow the [reader setup](services/ml/README.md#prepare-and-test-the-reader) to run the Python suite and start the local service. Playwright is separate because it requires a local browser runtime and loopback server.
+### Run all 57 Playwright tests
+
+By default, `npm run test:e2e` skips the 15 cases that need the live reader. For the full suite, finish the production build above and leave port `4173` free. Playwright starts and stops the atlas on that port.
+
+**Terminal 1 — prepare and start the reader.** With uv and CPython 3.12 installed, run `cd services/ml` from the repository root. Run the first [reader setup block](services/ml/README.md#prepare-and-test-the-reader) through `uv run --locked pytest`. The first run downloads the encoders and papers and builds the indexes. Then start the service in that same directory and leave it running.
+
+```bash
+uv run --locked uvicorn dinowiki_ml.main:app --host 127.0.0.1 --port 8765
+```
+
+**Terminal 2 — run Chromium.** From the repository root, check the reader first. Look for `ready` in `index_status` and `literature_status`, and `true` in `reader_v2.facts_ready`. Then install the headless browser and run the tests.
+
+```bash
+curl -fsS http://127.0.0.1:8765/health
+./node_modules/.bin/playwright install --only-shell chromium
+CI=true DINOWIKI_LIVE_TEST=1 npm run test:e2e -- --reporter=list --retries=0
+```
+
+Expect **57 passed** with no skips. `DINOWIKI_LIVE_TEST=1` enables the reader cases. Together with `CI=true`, it selects the production server and one worker. The command disables retries so failures are visible on the first attempt. Stop the reader with Ctrl+C in terminal 1 when finished.
+
+On Linux, add `--with-deps` to the browser install command if system libraries are missing. To match the [hosted workflow](.github/workflows/verify.yml) more closely, start Ollama on `127.0.0.1:11434` and run `ollama pull qwen3:4b` before starting the reader. CI also verifies the model digest and warms both prompts.
 
 [Local release checks and remaining review](docs/local-release.md) · [Asset provenance and distribution review](docs/asset-provenance.md)
 
