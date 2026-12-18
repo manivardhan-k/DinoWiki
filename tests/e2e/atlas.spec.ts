@@ -240,6 +240,7 @@ test("switches between the credited Carnotaurus illustration and skeleton", asyn
 });
 
 test("snaps and drags the model with the 3D orientation gizmo", async ({ page }) => {
+  if (process.env.GITHUB_ACTIONS) test.setTimeout(120_000); // Software WebGL on the hosted runner.
   await page.goto("/taxa/carnotaurus-sastrei");
   await page.getByRole("button", { name: "Skeletal reconstruction" }).click();
   await page.locator("figure.atlas-model summary").filter({ hasText: "View angles" }).click();
@@ -288,6 +289,7 @@ test("snaps and drags the model with the 3D orientation gizmo", async ({ page })
 });
 
 test("rolls around the line of sight without orbiting away from a snapped view", async ({ page }) => {
+  if (process.env.GITHUB_ACTIONS) test.setTimeout(120_000); // Software WebGL on the hosted runner.
   await page.goto("/taxa/carnotaurus-sastrei");
   await page.getByRole("button", { name: "Skeletal reconstruction" }).click();
   await page.locator("figure.atlas-model summary").filter({ hasText: "View angles" }).click();
