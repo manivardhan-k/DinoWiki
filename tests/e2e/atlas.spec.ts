@@ -131,18 +131,28 @@ test("shows claim-level evidence, citation destinations, and methodology", async
   const research = page.getByRole("complementary", { name: "Tyrannosaurus rex research record" });
   const skinEvidence = page.getByRole("link", { name: "Skin evidence", exact: true });
   const skinClaim = research.locator("#claim-trex-scaled-skin");
-  await skinEvidence.press("Enter");
+  // Watch the rendered frames during navigation. On a software renderer the
+  // 1.5s outline can fade before the click or viewport check returns.
+  async function expectHighlight(id: string, navigate: () => Promise<void>) {
+    await Promise.all([
+      page.waitForFunction((id) => {
+        const target = document.getElementById(id);
+        return target?.matches(":target") && getComputedStyle(target).outlineColor !== "rgba(0, 0, 0, 0)";
+      }, id, { polling: "raf", timeout: 5_000 }),
+      navigate(),
+    ]);
+  }
+
+  await expectHighlight("claim-trex-scaled-skin", () => skinEvidence.press("Enter"));
   await expect(page).toHaveURL(/#claim-trex-scaled-skin$/);
   await expect(skinClaim).toBeInViewport();
-  await expect(skinClaim).not.toHaveCSS("outline-color", "rgba(0, 0, 0, 0)");
   await expect(skinClaim).toHaveCSS("outline-color", "rgba(0, 0, 0, 0)");
-  await skinEvidence.click();
-  await expect(skinClaim).not.toHaveCSS("outline-color", "rgba(0, 0, 0, 0)");
+  await expectHighlight("claim-trex-scaled-skin", () => skinEvidence.click());
 
   await expect(research.locator('a[href="#references"]')).toHaveCount(1);
-  await research.getByRole("link", { name: "Sources", exact: true }).click();
+  await expectHighlight("references", () => research.getByRole("link", { name: "Sources", exact: true }).click());
+  await expect(research.locator("#references")).toBeInViewport();
   await expect(research.getByRole("heading", { name: "References" })).toBeInViewport();
-  await expect(research.locator("#references")).not.toHaveCSS("outline-color", "rgba(0, 0, 0, 0)");
   await expect(page.getByRole("heading", { name: "Reconstruction evidence" })).toBeVisible();
   await expect(page.getByText("Direct fossil evidence").first()).toBeVisible();
   await expect(page.getByText("Medium confidence").first()).toBeVisible();
