@@ -106,10 +106,16 @@ This inventory records the evidence found for the files in this export.
   its taxonomic data as [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/).
   The two catalog snapshots and generated descriptions in [the source directory](services/ml/sources)
   include provider details, recorded query URLs and field selections.
-- [Benson and colleagues, supplementary dataset](https://doi.org/10.1371/journal.pbio.1001853.s011).
-  The [mass data](services/ml/sources/benson-2014-body-mass.json) records
-  [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) for selected
-  values from 43 workbook rows.
+- [Dataset S1, *Complete dataset and mass estimates*](https://doi.org/10.1371/journal.pbio.1001853.s011)
+  by Roger B. J. Benson, Nicolás E. Campione, Matthew T. Carrano, Philip D. Mannion,
+  Corwin Sullivan, Paul Upchurch and David C. Evans (2014).
+  The [PLOS Figshare collection](https://plos.figshare.com/articles/dataset/_Rates_of_Dinosaur_Body_Mass_Evolution_Indicate_170_Million_Years_of_Sustained_Ecological_Innovation_on_the_Avian_Stem_Lineage_/1017672)
+  lists `Dataset_S1.xls` under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+  DinoWiki [selected 43 rows](services/ml/sources/benson-2014-body-mass.json),
+  normalized taxon names and summarized both mass estimates for 35 taxa,
+  rounding the displayed values to three significant digits.
+- The [accompanying article](https://doi.org/10.1371/journal.pbio.1001853)
+  carries a separate [CC0 1.0 statement](https://creativecommons.org/publicdomain/zero/1.0/).
 - Article references and passage locators identify the underlying publications.
   Full article files, locally generated passage indexes and downloaded encoder
   weights are external inputs. See the [source notes](docs/ml-paper-access.md).

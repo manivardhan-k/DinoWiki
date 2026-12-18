@@ -1,5 +1,5 @@
 {
-  "version": "58c58963aa51e9a9e15ec4df65ca1ce97e47f6f2f66f6cd00c01664675c06f83",
+  "version": "54b9207b3e1cc5643229874abb5a62b0fd15865621a88a2fe7f323a133ee05bb",
   "format": 1,
   "articles": {
     "PMC3192160": {
@@ -260,7 +260,7 @@
         "Paul Upchurch",
         "David C. Evans"
       ],
-      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/"
+      "license_url": "https://creativecommons.org/licenses/by/4.0/"
     }
   },
   "passages": [

@@ -224,7 +224,7 @@
       "versions": {
         "atlas": "2dfebd93c997c6ffb9808116e6f4b3b82049c28c841365a055b75618d9d4f511",
         "facts": null,
-        "literature": "58c58963aa51e9a9e15ec4df65ca1ce97e47f6f2f66f6cd00c01664675c06f83"
+        "literature": "54b9207b3e1cc5643229874abb5a62b0fd15865621a88a2fe7f323a133ee05bb"
       },
       "outcome": "complete",
       "generation_used": false,
@@ -242,7 +242,7 @@
             {
               "type": "measurement",
               "answer": {
-                "corpus_version": "58c58963aa51e9a9e15ec4df65ca1ce97e47f6f2f66f6cd00c01664675c06f83",
+                "corpus_version": "54b9207b3e1cc5643229874abb5a62b0fd15865621a88a2fe7f323a133ee05bb",
                 "insufficient_evidence": false,
                 "generation_used": false,
                 "answer_mode": "extractive",
@@ -330,7 +330,7 @@
       "versions": {
         "atlas": "2dfebd93c997c6ffb9808116e6f4b3b82049c28c841365a055b75618d9d4f511",
         "facts": null,
-        "literature": "58c58963aa51e9a9e15ec4df65ca1ce97e47f6f2f66f6cd00c01664675c06f83"
+        "literature": "54b9207b3e1cc5643229874abb5a62b0fd15865621a88a2fe7f323a133ee05bb"
       },
       "outcome": "complete",
       "generation_used": false,
@@ -348,7 +348,7 @@
             {
               "type": "measurement",
               "answer": {
-                "corpus_version": "58c58963aa51e9a9e15ec4df65ca1ce97e47f6f2f66f6cd00c01664675c06f83",
+                "corpus_version": "54b9207b3e1cc5643229874abb5a62b0fd15865621a88a2fe7f323a133ee05bb",
                 "insufficient_evidence": false,
                 "generation_used": false,
                 "answer_mode": "extractive",

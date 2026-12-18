@@ -94,6 +94,17 @@ def test_article_identity_and_license_must_be_in_the_article_metadata():
             inspect_xml(invalid, ident, refs)
 
 
+def test_workbook_passages_credit_the_dataset_license(reader_data):
+    records = literature_manifest()["records"]
+    estimates = [row for row in records if row["pmcid"] == MASS_PMCID]
+    assert len(estimates) == 35
+    for row in estimates:
+        source = row["provenance"]
+        assert source["source_url"] == "https://doi.org/10.1371/journal.pbio.1001853.s011"
+        assert source["license"] == "CC BY 4.0"
+        assert source["license_url"] == "https://creativecommons.org/licenses/by/4.0/"
+
+
 def test_paper_answers_ground_the_finding_in_the_named_species():
     sources = load_sources(catalog=True)
     manifest = literature_manifest(sources=sources)
