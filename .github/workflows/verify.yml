@@ -72,6 +72,10 @@ jobs:
           ./node_modules/.bin/playwright install --with-deps --only-shell chromium
           # The live two-part anatomy answer uses the reader's pinned local model.
           export OLLAMA_HOST=127.0.0.1:11434 OLLAMA_NO_CLOUD=1
+          # Keep both fixed system prompts resident between reader calls.
+          export OLLAMA_NUM_PARALLEL=2
+          LLAMA_ARG_THREADS=$(nproc)
+          export LLAMA_ARG_THREADS
           runtime="$RUNNER_TEMP/ollama"
           mkdir -p "$runtime"
           curl -fsSL --retry 3 -o "$runtime/package.tar.zst" \
@@ -83,14 +87,31 @@ jobs:
           trap 'kill "$ollama_pid" 2>/dev/null || true' EXIT
           curl -fsS --retry-connrefused --retry 10 --retry-delay 2 "http://$OLLAMA_HOST/api/version"
           "$runtime/bin/ollama" pull qwen3:4b
-          PYTHONPATH=services/ml services/ml/.venv/bin/python -c \
-            'import sys; from dinowiki_ml.reader_model import probe_model; probe_model() or sys.exit("Pinned reader model missing or mismatched")'
-          # Load the weights without sending a question or changing the reader deadline.
-          curl -fsS "http://$OLLAMA_HOST/api/generate" \
-            -d '{"model":"qwen3:4b","keep_alive":"20m","options":{"num_ctx":4096},"stream":false}'
+          # Prime only the shared instructions. No test question or evidence is supplied.
+          PYTHONPATH=services/ml services/ml/.venv/bin/python - <<'PY'
+          import json
+          from urllib.request import urlopen
+          from dinowiki_ml.reader_model import MODEL, CONTEXT_TOKENS, probe_model
+          from dinowiki_ml.reader_relevance import SELECT_PROMPT, REVIEW_PROMPT
+
+          if not probe_model():
+              raise SystemExit("Pinned reader model missing or mismatched")
+          for prompt in (SELECT_PROMPT, REVIEW_PROMPT):
+              data = {"model": MODEL, "stream": False, "think": False, "keep_alive": "20m",
+                      "messages": [{"role": "system", "content": prompt}, {"role": "user", "content": "{}"}],
+                      "options": {"num_ctx": CONTEXT_TOKENS, "num_predict": 1, "temperature": 0}}
+              with urlopen("http://127.0.0.1:11434/api/chat", json.dumps(data).encode(), timeout=120) as reply:
+                  if not json.load(reply).get("done"):
+                      raise SystemExit("Reader warm-up failed")
+          print("Both reader instruction prompts ready")
+          PY
 
           services/ml/.venv/bin/python -m uvicorn dinowiki_ml.main:app --app-dir services/ml --host 127.0.0.1 --port 8765 &
           reader_pid=$!
-          trap 'kill "$reader_pid" "$ollama_pid" 2>/dev/null || true' EXIT
+          stop_services() {
+            kill "$reader_pid" "$ollama_pid" 2>/dev/null || true
+            awk -F '[|]' '/POST .*"\/api\/chat"/ {print "Model HTTP", $2, "duration", $3}' "$runtime/server.log"
+          }
+          trap stop_services EXIT
           curl --fail --silent --show-error --retry-connrefused --retry 10 --retry-delay 2 http://127.0.0.1:8765/health >/dev/null
           npm run test:e2e -- --reporter=list
