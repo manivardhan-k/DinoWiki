@@ -26,6 +26,29 @@ def ask(client, query):
     return body
 
 
+@pytest.mark.parametrize(("species", "locator"), [
+    ("the Oviraptor", "oviraptor-skull"),
+    ("Gallimimus", "gallimimus-beak"),
+])
+def test_jaw_description_and_dentition_share_one_direct_source_without_model(reader, species, locator):
+    result = ask(reader, f"What did {species} jaws look like? Did they have teeth?")
+    assert result["outcome"] == "complete"
+    assert [part["status"] for part in result["parts"]] == ["answered", "answered"]
+    source, = result["evidence"]
+    assert source["locator"] == locator
+    assert source["href"].endswith(f"#claim-{locator}")
+    for part in result["parts"]:
+        assert {block["citation"]["field"] for block in part["blocks"]} == {"text", "competing_interpretation"}
+        assert all(block["citation"]["evidence_id"] == source["id"] for block in part["blocks"])
+
+
+@pytest.mark.parametrize("subject", ["Oviraptor upper jaw", "Oviraptor hatchling jaws", "Triceratops jaws"])
+def test_jaw_description_respects_specific_scope_without_model(reader, subject):
+    result = ask(reader, f"What did the {subject} look like?")
+    assert result["outcome"] == "insufficient"
+    assert not result["evidence"]
+
+
 def test_catalog_distinguishes_country_union_alias_and_unknown(reader):
     union = ask(reader, "Which dinosaurs are from America?")
     assert len(union["parts"][0]["blocks"][0]["rows"]) == 32

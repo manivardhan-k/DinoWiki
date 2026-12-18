@@ -161,7 +161,7 @@ def mount_origin(text, sentence):
 
 
 def named_observation(scope, sparse, sources):
-    """Resolve a count or position only when a direct statement binds the requested nouns."""
+    """Require a unique direct claim for the named species and requested detail."""
     text = scope.without_subject
     if len(scope.named_subjects) != 1 or UNSUPPORTED_OPERATORS.search(text):
         return None
@@ -173,7 +173,8 @@ def named_observation(scope, sparse, sources):
         r"(?:of|for|identifies) (?:the )?(?:name bearing (?:specimen|fossil)(?: of)?|(?:fossil|specimen) that defines)", text,
     )
     dentition = DENTITION.fullmatch(text)
-    if not (count or position or origin or identifier or dentition):
+    jaw_description = re.fullmatch(r"what did (?:the |its |their )?jaws? look like", text)
+    if not (count or position or origin or identifier or dentition or jaw_description):
         return None
     nouns = anatomy_terms((count or position)[1]) if count or position else ()
     location = anatomy_terms(count[2]) if count and count[2] else ()
@@ -191,9 +192,9 @@ def named_observation(scope, sparse, sources):
         if identifier:
             supported = any(not QUALIFIED_SOURCE.search(s) and len(ACCESSION.findall(s)) == 1
                             and re.search(r"\bname[ -]bearing (?:specimen|fossil)\b", s, re.I) for s in sentences)
-        elif dentition:
-            # An explicit absence answers a yes/no question. It cannot serve
-            # as a positive trait match in a catalog list or a tooth count.
+        elif dentition or jaw_description:
+            # "Toothless jaws" describes the jaws directly. A mention of the
+            # skull alone cannot answer either question.
             supported = any(not QUALIFIED_SOURCE.search(s) and re.search(r"\btoothless jaws?\b", s, re.I)
                             for s in sentences)
         elif origin:
