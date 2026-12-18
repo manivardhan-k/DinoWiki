@@ -36,7 +36,29 @@ jobs:
             .venv/bin/python -m dinowiki_ml.embeddings build "$model"
             .venv/bin/python -m dinowiki_ml.embeddings build "$model" --catalog
           done
-          .venv/bin/python -m dinowiki_ml.papers fetch
+      - name: Fetch papers with bounded retries
+        working-directory: services/ml
+        run: |
+          # The existing fetch command resumes from verified local receipts.
+          .venv/bin/python -u - fetch <<'PY'
+          from time import sleep
+          from urllib.error import HTTPError
+          from dinowiki_ml import papers
+
+          for delay in (10, 30, 60, 120, None):
+              try:
+                  papers.main()
+                  break
+              except (HTTPError, TimeoutError, ConnectionError) as error:
+                  status = getattr(error, "code", None)
+                  if delay is None or status not in (None, 408, 429, 500, 502, 503, 504):
+                      raise
+                  print(f"Paper request failed ({status or type(error).__name__}). Resuming in {delay}s.")
+                  sleep(delay)
+          PY
+      - name: Verify frozen papers, build reader indexes and run pytest
+        working-directory: services/ml
+        run: |
           .venv/bin/python -m dinowiki_ml.papers verify
           .venv/bin/python -m dinowiki_ml.paper_passages build
           .venv/bin/python -m dinowiki_ml.embeddings build minilm --literature
