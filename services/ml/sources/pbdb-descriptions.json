@@ -1,0 +1,630 @@
+{
+  "version": "67b0b8c2539a904e3a41b3a4b3300380322a3fa92b97f758c57fdc8dac834c34",
+  "source_sha256": "2f85767ede3312509717443f39906e49c7c43efa6cc032e251f39ab08ebcacdf",
+  "records": [
+    {
+      "taxon_slug": "acrocanthosaurus-atokensis",
+      "text": "Acrocanthosaurus atokensis is assigned to the family Carcharodontosauridae. PBDB lists the earliest occurrence interval as Aptian and the latest as Cenomanian. The type specimen is OMNH 10146 (= MUO 8-0-S9) (partial skeleton). PBDB assigns the diet category “carnivore” on the basis of Theropoda.",
+      "provenance": {
+        "source_id": "pbdb:55482",
+        "source_url": "https://paleobiodb.org/data1.2/taxa/single.json?id=55482&vocab=pbdb&show=attr,class,app,ecospace,etbasis,refattr,type,entname",
+        "attribution": "The Paleobiology Database",
+        "license": "CC0 1.0",
+        "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "accessed_at": "Sat 2026-12-05 14:36:05 GMT",
+        "content_hash": "851bd31b117641065c4fd73a70090b6ebed183559cf715e5a7f4a91d2231f5ce"
+      }
+    },
+    {
+      "taxon_slug": "albertosaurus-sarcophagus",
+      "text": "Albertosaurus sarcophagus is assigned to the family Tyrannosauridae. PBDB lists the earliest occurrence interval as Campanian and the latest as Maastrichtian. The type specimen is NMC 5600 (partial skeleton). PBDB assigns the diet category “carnivore” on the basis of Coelurosauria.",
+      "provenance": {
+        "source_id": "pbdb:56319",
+        "source_url": "https://paleobiodb.org/data1.2/taxa/single.json?id=56319&vocab=pbdb&show=attr,class,app,ecospace,etbasis,refattr,type,entname",
+        "attribution": "The Paleobiology Database",
+        "license": "CC0 1.0",
+        "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "accessed_at": "Sat 2026-12-05 14:36:05 GMT",
+        "content_hash": "db2f104fbc7d9e32c0dde1a68de903f3e7cefc422827cf6360c20c65c8ce1cd2"
+      }
+    },
+    {
+      "taxon_slug": "allosaurus-fragilis",
+      "text": "PBDB lists the earliest occurrence interval as Kimmeridgian and the latest as Tithonian. The type specimen is USNM 4834 (formerly YPM 1930) (partial skeleton). PBDB assigns the diet category “carnivore” on the basis of Theropoda.",
+      "provenance": {
+        "source_id": "pbdb:52962",
+        "source_url": "https://paleobiodb.org/data1.2/taxa/single.json?id=52962&vocab=pbdb&show=attr,class,app,ecospace,etbasis,refattr,type,entname",
+        "attribution": "The Paleobiology Database",
+        "license": "CC0 1.0",
+        "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "accessed_at": "Sat 2026-12-05 14:36:05 GMT",
+        "content_hash": "2d822699a8c5f3dfee5f63e90390333ec2706cf5dee78a19f96d9878413d6e4a"
+      }
+    },
+    {
+      "taxon_slug": "amargasaurus-cazaui",
+      "text": "Amargasaurus cazaui is assigned to the family Dicraeosauridae. PBDB lists Barremian as the earliest occurrence interval. The type specimen is MACN-N 15 (skeleton). PBDB assigns the diet category “herbivore” on the basis of Sauropoda.",
+      "provenance": {
+        "source_id": "pbdb:53962",
+        "source_url": "https://paleobiodb.org/data1.2/taxa/single.json?id=53962&vocab=pbdb&show=attr,class,app,ecospace,etbasis,refattr,type,entname",
+        "attribution": "The Paleobiology Database",
+        "license": "CC0 1.0",
+        "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "accessed_at": "Sat 2026-12-05 14:36:05 GMT",
+        "content_hash": "d0cdef508429b187447ed9a221609b1802767acc7d36a7c6f47421b690775aaf"
+      }
+    },
+    {
+      "taxon_slug": "ankylosaurus-magniventris",
+      "text": "Ankylosaurus magniventris is assigned to the family Ankylosauridae. PBDB lists Maastrichtian as the earliest occurrence interval. The type specimen is AMNH 5895 (partial skeleton). PBDB assigns the diet category “herbivore” on the basis of Ornithischia.",
+      "provenance": {
+        "source_id": "pbdb:52793",
+        "source_url": "https://paleobiodb.org/data1.2/taxa/single.json?id=52793&vocab=pbdb&show=attr,class,app,ecospace,etbasis,refattr,type,entname",
+        "attribution": "The Paleobiology Database",
+        "license": "CC0 1.0",
+        "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "accessed_at": "Sat 2026-12-05 14:36:05 GMT",
+        "content_hash": "7f2f15e3aa0fbad90c3204f65687a2cdfca87c26441e77ddb5453624d59f56aa"
+      }
+    },
+    {
+      "taxon_slug": "apatosaurus-ajax",
+      "text": "Apatosaurus ajax is assigned to the family Diplodocidae. PBDB lists the earliest occurrence interval as Kimmeridgian and the latest as Tithonian. The type specimen is YPM 1860 (partial skeleton). PBDB assigns the diet category “herbivore” on the basis of Sauropoda.",
+      "provenance": {
+        "source_id": "pbdb:52958",
+        "source_url": "https://paleobiodb.org/data1.2/taxa/single.json?id=52958&vocab=pbdb&show=attr,class,app,ecospace,etbasis,refattr,type,entname",
+        "attribution": "The Paleobiology Database",
+        "license": "CC0 1.0",
+        "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "accessed_at": "Sat 2026-12-05 14:36:05 GMT",
+        "content_hash": "041bbe91a582161a648b630249896de48dc364645a0cb4224e6e8de29421087a"
+      }
+    },
+    {
+      "taxon_slug": "archaeopteryx-lithographica",
+      "text": "PBDB lists Tithonian as the earliest occurrence interval. The type specimen is feather. PBDB assigns the diet category “piscivore, insectivore” on the basis of Archaeopteryx.",
+      "provenance": {
+        "source_id": "pbdb:55487",
+        "source_url": "https://paleobiodb.org/data1.2/taxa/single.json?id=55487&vocab=pbdb&show=attr,class,app,ecospace,etbasis,refattr,type,entname",
+        "attribution": "The Paleobiology Database",
+        "license": "CC0 1.0",
+        "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "accessed_at": "Sat 2026-12-05 14:36:05 GMT",
+        "content_hash": "805828fe3ff021bb87949a2579f969ffdf85bd58a47298c4ac21b1bdb361767c"
+      }
+    },
+    {
+      "taxon_slug": "argentinosaurus-huinculensis",
+      "text": "PBDB lists Albian as the earliest occurrence interval. The type specimen is MCF PVPH-1 (postcrania). PBDB assigns the diet category “herbivore” on the basis of Sauropoda.",
+      "provenance": {
+        "source_id": "pbdb:66646",
+        "source_url": "https://paleobiodb.org/data1.2/taxa/single.json?id=66646&vocab=pbdb&show=attr,class,app,ecospace,etbasis,refattr,type,entname",
+        "attribution": "The Paleobiology Database",
+        "license": "CC0 1.0",
+        "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "accessed_at": "Sat 2026-12-05 14:36:05 GMT",
+        "content_hash": "7669584a9517ce0eb5a2472bce16073f7cbb54184c57b4253f83bded35486af4"
+      }
+    },
+    {
+      "taxon_slug": "baryonyx-walkeri",
+      "text": "Baryonyx walkeri is assigned to the family Spinosauridae. PBDB lists Barremian as the earliest occurrence interval. The type specimen is BMNH R9951 (partial skeleton). PBDB assigns the diet category “carnivore” on the basis of Theropoda.",
+      "provenance": {
+        "source_id": "pbdb:53370",
+        "source_url": "https://paleobiodb.org/data1.2/taxa/single.json?id=53370&vocab=pbdb&show=attr,class,app,ecospace,etbasis,refattr,type,entname",
+        "attribution": "The Paleobiology Database",
+        "license": "CC0 1.0",
+        "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "accessed_at": "Sat 2026-12-05 14:36:05 GMT",
+        "content_hash": "7cef0b6a0c839e806928b7425cbfbefc89fa4f9ded06d277e94deb6aa0bc99c0"
+      }
+    },
+    {
+      "taxon_slug": "brachiosaurus-altithorax",
+      "text": "Brachiosaurus altithorax is assigned to the family Brachiosauridae. PBDB lists the earliest occurrence interval as Kimmeridgian and the latest as Tithonian. The type specimen is FMNH P25107 (postcrania). PBDB assigns the diet category “herbivore” on the basis of Sauropoda.",
+      "provenance": {
+        "source_id": "pbdb:54864",
+        "source_url": "https://paleobiodb.org/data1.2/taxa/single.json?id=54864&vocab=pbdb&show=attr,class,app,ecospace,etbasis,refattr,type,entname",
+        "attribution": "The Paleobiology Database",
+        "license": "CC0 1.0",
+        "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "accessed_at": "Sat 2026-12-05 14:36:05 GMT",
+        "content_hash": "b51850b312c4b7c7b66dae91a266d6f42ac4b3da49753b61072a70b48911bd5b"
+      }
+    },
+    {
+      "taxon_slug": "carnotaurus-sastrei",
+      "text": "Carnotaurus sastrei is assigned to the family Abelisauridae. PBDB lists Maastrichtian as the earliest occurrence interval. The type specimen is MACN-CH 894 (skeleton). PBDB assigns the diet category “carnivore” on the basis of Theropoda.",
+      "provenance": {
+        "source_id": "pbdb:54526",
+        "source_url": "https://paleobiodb.org/data1.2/taxa/single.json?id=54526&vocab=pbdb&show=attr,class,app,ecospace,etbasis,refattr,type,entname",
+        "attribution": "The Paleobiology Database",
+        "license": "CC0 1.0",
+        "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "accessed_at": "Sat 2026-12-05 14:36:05 GMT",
+        "content_hash": "9079e54ac1b8e528f019e1f4f89627cd404d66e7496e9e02c1720d1da1ee6d3d"
+      }
+    },
+    {
+      "taxon_slug": "ceratosaurus-nasicornis",
+      "text": "PBDB lists the earliest occurrence interval as Kimmeridgian and the latest as Tithonian. The type specimen is USNM 4735 (skeleton). PBDB assigns the diet category “carnivore” on the basis of Theropoda.",
+      "provenance": {
+        "source_id": "pbdb:54165",
+        "source_url": "https://paleobiodb.org/data1.2/taxa/single.json?id=54165&vocab=pbdb&show=attr,class,app,ecospace,etbasis,refattr,type,entname",
+        "attribution": "The Paleobiology Database",
+        "license": "CC0 1.0",
+        "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "accessed_at": "Sat 2026-12-05 14:36:05 GMT",
+        "content_hash": "95fc5c14c1c2e4d3c121ceb1f96da63efb7b159798f603af4996ac095c8d287f"
+      }
+    },
+    {
+      "taxon_slug": "coelophysis-bauri",
+      "text": "Coelophysis bauri is assigned to the family Coelophysidae. PBDB lists the earliest occurrence interval as Norian and the latest as Rhaetian. The type specimen is AMNH 2722, 7224 (neotype) (skeleton). PBDB assigns the diet category “carnivore” on the basis of Coelophysis.",
+      "provenance": {
+        "source_id": "pbdb:54212",
+        "source_url": "https://paleobiodb.org/data1.2/taxa/single.json?id=54212&vocab=pbdb&show=attr,class,app,ecospace,etbasis,refattr,type,entname",
+        "attribution": "The Paleobiology Database",
+        "license": "CC0 1.0",
+        "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "accessed_at": "Sat 2026-12-05 14:36:05 GMT",
+        "content_hash": "9b1a9d6adbc47ac30b32fbaacc7622a8294d7d0be937765db8de99242198fb60"
+      }
+    },
+    {
+      "taxon_slug": "compsognathus-longipes",
+      "text": "Compsognathus longipes is assigned to the family Compsognathidae. PBDB lists the earliest occurrence interval as Kimmeridgian and the latest as Tithonian. The type specimen is BSP ASI 563 (skeleton). PBDB assigns the diet category “carnivore, insectivore” on the basis of Compsognathus.",
+      "provenance": {
+        "source_id": "pbdb:53007",
+        "source_url": "https://paleobiodb.org/data1.2/taxa/single.json?id=53007&vocab=pbdb&show=attr,class,app,ecospace,etbasis,refattr,type,entname",
+        "attribution": "The Paleobiology Database",
+        "license": "CC0 1.0",
+        "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "accessed_at": "Sat 2026-12-05 14:36:05 GMT",
+        "content_hash": "44386231dabf6bd5205fed0843b060f33ff31ab53650d2da5476e8fc6ce15b8d"
+      }
+    },
+    {
+      "taxon_slug": "concavenator-corcovatus",
+      "text": "Concavenator corcovatus is assigned to the family Carcharodontosauridae. PBDB lists Barremian as the earliest occurrence interval. The type specimen is MCCM-LH 6666 (skeleton). PBDB assigns the diet category “carnivore” on the basis of Theropoda.",
+      "provenance": {
+        "source_id": "pbdb:170754",
+        "source_url": "https://paleobiodb.org/data1.2/taxa/single.json?id=170754&vocab=pbdb&show=attr,class,app,ecospace,etbasis,refattr,type,entname",
+        "attribution": "The Paleobiology Database",
+        "license": "CC0 1.0",
+        "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "accessed_at": "Sat 2026-12-05 14:36:05 GMT",
+        "content_hash": "35ec2c2c73eda8419fea57f820892478519d85cd7903870e9be6d38b5ffd5ca3"
+      }
+    },
+    {
+      "taxon_slug": "corythosaurus-casuarius",
+      "text": "Corythosaurus casuarius is assigned to the family Hadrosauridae. PBDB lists Campanian as the earliest occurrence interval. The type specimen is AMNH 5240 (skeleton). PBDB assigns the diet category “herbivore” on the basis of Ornithopoda.",
+      "provenance": {
+        "source_id": "pbdb:56403",
+        "source_url": "https://paleobiodb.org/data1.2/taxa/single.json?id=56403&vocab=pbdb&show=attr,class,app,ecospace,etbasis,refattr,type,entname",
+        "attribution": "The Paleobiology Database",
+        "license": "CC0 1.0",
+        "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "accessed_at": "Sat 2026-12-05 14:36:05 GMT",
+        "content_hash": "b2454f39a17b5d8fa74475ec6cbcaa436cce6dc9ed6e7e14857535f3759aaec2"
+      }
+    },
+    {
+      "taxon_slug": "deinocheirus-mirificus",
+      "text": "Deinocheirus mirificus is assigned to the family Deinocheiridae. PBDB lists Maastrichtian as the earliest occurrence interval. The type specimen is ZPal MgD-I/6 (MPC-D 100/018) (limb elements). PBDB assigns the diet category “herbivore, omnivore” on the basis of Ornithomimosauria.",
+      "provenance": {
+        "source_id": "pbdb:57246",
+        "source_url": "https://paleobiodb.org/data1.2/taxa/single.json?id=57246&vocab=pbdb&show=attr,class,app,ecospace,etbasis,refattr,type,entname",
+        "attribution": "The Paleobiology Database",
+        "license": "CC0 1.0",
+        "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "accessed_at": "Sat 2026-12-05 14:36:05 GMT",
+        "content_hash": "39502e19f4c596d1cc7667a46a5d2a6e5b9159db587561edbcbf0e3981cb4a96"
+      }
+    },
+    {
+      "taxon_slug": "deinonychus-antirrhopus",
+      "text": "Deinonychus antirrhopus is assigned to the family Dromaeosauridae. PBDB lists the earliest occurrence interval as Aptian and the latest as Cenomanian. The type specimen is YPM 5205. PBDB assigns the diet category “carnivore” on the basis of Dromaeosauridae.",
+      "provenance": {
+        "source_id": "pbdb:54555",
+        "source_url": "https://paleobiodb.org/data1.2/taxa/single.json?id=54555&vocab=pbdb&show=attr,class,app,ecospace,etbasis,refattr,type,entname",
+        "attribution": "The Paleobiology Database",
+        "license": "CC0 1.0",
+        "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "accessed_at": "Sat 2026-12-05 14:36:05 GMT",
+        "content_hash": "cb54ed7a837e91d1e46d8ec21c46bb5666cc5aa455bc39260445ecf66a5755b6"
+      }
+    },
+    {
+      "taxon_slug": "dilophosaurus-wetherilli",
+      "text": "PBDB lists the earliest occurrence interval as Hettangian and the latest as Pliensbachian. The type specimen is UCMP 37302 (skeleton). PBDB assigns the diet category “carnivore” on the basis of Theropoda.",
+      "provenance": {
+        "source_id": "pbdb:55479",
+        "source_url": "https://paleobiodb.org/data1.2/taxa/single.json?id=55479&vocab=pbdb&show=attr,class,app,ecospace,etbasis,refattr,type,entname",
+        "attribution": "The Paleobiology Database",
+        "license": "CC0 1.0",
+        "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "accessed_at": "Sat 2026-12-05 14:36:05 GMT",
+        "content_hash": "6f98eb04fc419c7891e265a3656a49f4569314da2ec08809af726605302e7e2c"
+      }
+    },
+    {
+      "taxon_slug": "diplodocus-carnegii",
+      "text": "Diplodocus carnegii is assigned to the family Diplodocidae. PBDB lists the earliest occurrence interval as Kimmeridgian and the latest as Tithonian. The type specimen is CM 84 (partial skeleton). PBDB assigns the diet category “herbivore” on the basis of Sauropoda.",
+      "provenance": {
+        "source_id": "pbdb:65917",
+        "source_url": "https://paleobiodb.org/data1.2/taxa/single.json?id=65917&vocab=pbdb&show=attr,class,app,ecospace,etbasis,refattr,type,entname",
+        "attribution": "The Paleobiology Database",
+        "license": "CC0 1.0",
+        "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "accessed_at": "Sat 2026-12-05 14:36:05 GMT",
+        "content_hash": "92695fda85c3ead2ad10ca9a094a5f74669a105984b27a215dbd63a9a9caa13b"
+      }
+    },
+    {
+      "taxon_slug": "dreadnoughtus-schrani",
+      "text": "PBDB lists Campanian as the earliest occurrence interval. The type specimen is MPM-PV 1156 (partial skeleton). PBDB assigns the diet category “herbivore” on the basis of Sauropoda.",
+      "provenance": {
+        "source_id": "pbdb:304824",
+        "source_url": "https://paleobiodb.org/data1.2/taxa/single.json?id=304824&vocab=pbdb&show=attr,class,app,ecospace,etbasis,refattr,type,entname",
+        "attribution": "The Paleobiology Database",
+        "license": "CC0 1.0",
+        "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "accessed_at": "Sat 2026-12-05 14:36:05 GMT",
+        "content_hash": "ab1291aef65aeb339376988c147a1051f42aeedc8b8bb92c55ea6896faf03fa1"
+      }
+    },
+    {
+      "taxon_slug": "edmontosaurus-annectens",
+      "text": "Edmontosaurus annectens is assigned to the family Hadrosauridae. PBDB lists the earliest occurrence interval as Campanian and the latest as Maastrichtian. The type specimen is USNM 2414 (skeleton). PBDB assigns the diet category “herbivore” on the basis of Ornithopoda.",
+      "provenance": {
+        "source_id": "pbdb:54239",
+        "source_url": "https://paleobiodb.org/data1.2/taxa/single.json?id=54239&vocab=pbdb&show=attr,class,app,ecospace,etbasis,refattr,type,entname",
+        "attribution": "The Paleobiology Database",
+        "license": "CC0 1.0",
+        "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "accessed_at": "Sat 2026-12-05 14:36:05 GMT",
+        "content_hash": "4c1587929e09ccb77ff3362fd3c6622ee2972bd1f0e33b6541da3f0455d7fc75"
+      }
+    },
+    {
+      "taxon_slug": "gallimimus-bullatus",
+      "text": "Gallimimus bullatus is assigned to the family Ornithomimidae. PBDB lists Maastrichtian as the earliest occurrence interval. The type specimen is G.I.No.DPS 100/10 (skull). PBDB assigns the diet category “herbivore, omnivore” on the basis of Ornithomimosauria.",
+      "provenance": {
+        "source_id": "pbdb:57265",
+        "source_url": "https://paleobiodb.org/data1.2/taxa/single.json?id=57265&vocab=pbdb&show=attr,class,app,ecospace,etbasis,refattr,type,entname",
+        "attribution": "The Paleobiology Database",
+        "license": "CC0 1.0",
+        "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "accessed_at": "Sat 2026-12-05 14:36:05 GMT",
+        "content_hash": "b4924e03fd778a6199d94e961e32ce0a99d8b6688738f7ed7f542c6ffddcb650"
+      }
+    },
+    {
+      "taxon_slug": "giganotosaurus-carolinii",
+      "text": "Giganotosaurus carolinii is assigned to the family Carcharodontosauridae. PBDB lists Albian as the earliest occurrence interval. The type specimen is MUCPv-CH 1 (partial skeleton). PBDB assigns the diet category “carnivore” on the basis of Theropoda.",
+      "provenance": {
+        "source_id": "pbdb:54541",
+        "source_url": "https://paleobiodb.org/data1.2/taxa/single.json?id=54541&vocab=pbdb&show=attr,class,app,ecospace,etbasis,refattr,type,entname",
+        "attribution": "The Paleobiology Database",
+        "license": "CC0 1.0",
+        "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "accessed_at": "Sat 2026-12-05 14:36:05 GMT",
+        "content_hash": "c894afeb32a1a5ebb0cdf91b0cb7d0803d549d21883bb95d0b2a01f93235446d"
+      }
+    },
+    {
+      "taxon_slug": "herrerasaurus-ischigualastensis",
+      "text": "Herrerasaurus ischigualastensis is assigned to the family Herrerasauridae. PBDB lists Carnian as the earliest occurrence interval. The type specimen is PVL 2566 (partial skeleton).",
+      "provenance": {
+        "source_id": "pbdb:55000",
+        "source_url": "https://paleobiodb.org/data1.2/taxa/single.json?id=55000&vocab=pbdb&show=attr,class,app,ecospace,etbasis,refattr,type,entname",
+        "attribution": "The Paleobiology Database",
+        "license": "CC0 1.0",
+        "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "accessed_at": "Sat 2026-12-05 14:36:05 GMT",
+        "content_hash": "a8ecfe35c70fdcee4849e8ae3dc6f3e6466e463cb73c54f6c16574593446fe4e"
+      }
+    },
+    {
+      "taxon_slug": "iguanodon-bernissartensis",
+      "text": "PBDB lists the earliest occurrence interval as Tithonian and the latest as Aptian. The type specimen is IRSNB 1534 (skeleton). PBDB assigns the diet category “herbivore” on the basis of Ornithopoda.",
+      "provenance": {
+        "source_id": "pbdb:58905",
+        "source_url": "https://paleobiodb.org/data1.2/taxa/single.json?id=58905&vocab=pbdb&show=attr,class,app,ecospace,etbasis,refattr,type,entname",
+        "attribution": "The Paleobiology Database",
+        "license": "CC0 1.0",
+        "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "accessed_at": "Sat 2026-12-05 14:36:05 GMT",
+        "content_hash": "61bf3c3130519df8032f1961a23ddc4a2c7138e7123f1244246fd1bc634b0fb3"
+      }
+    },
+    {
+      "taxon_slug": "kentrosaurus-aethiopicus",
+      "text": "Kentrosaurus aethiopicus is assigned to the family Stegosauridae. PBDB lists the earliest occurrence interval as Oxfordian and the latest as Tithonian. The type specimen is MB.R.4800.1–37 (partial skeleton). PBDB assigns the diet category “herbivore” on the basis of Ornithischia.",
+      "provenance": {
+        "source_id": "pbdb:56490",
+        "source_url": "https://paleobiodb.org/data1.2/taxa/single.json?id=56490&vocab=pbdb&show=attr,class,app,ecospace,etbasis,refattr,type,entname",
+        "attribution": "The Paleobiology Database",
+        "license": "CC0 1.0",
+        "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "accessed_at": "Sat 2026-12-05 14:36:05 GMT",
+        "content_hash": "34037b93b4922297ab1fef0d326e9bb96a28ee918b5ef07cbccf26d3ea636df7"
+      }
+    },
+    {
+      "taxon_slug": "maiasaura-peeblesorum",
+      "text": "Maiasaura peeblesorum is assigned to the family Hadrosauridae. PBDB lists Campanian as the earliest occurrence interval. The type specimen is PU 22405 (skull). PBDB assigns the diet category “herbivore” on the basis of Ornithopoda.",
+      "provenance": {
+        "source_id": "pbdb:55574",
+        "source_url": "https://paleobiodb.org/data1.2/taxa/single.json?id=55574&vocab=pbdb&show=attr,class,app,ecospace,etbasis,refattr,type,entname",
+        "attribution": "The Paleobiology Database",
+        "license": "CC0 1.0",
+        "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "accessed_at": "Sat 2026-12-05 14:36:05 GMT",
+        "content_hash": "4e2cff6b1be0abe6e898db56782780ad15d7cd195057d81ac65a088e3bcb6a3a"
+      }
+    },
+    {
+      "taxon_slug": "megalosaurus-bucklandii",
+      "text": "Megalosaurus bucklandii is assigned to the family Megalosauridae. PBDB lists the earliest occurrence interval as Bajocian and the latest as Aptian. The type specimen is OUMNH J.13505 (lectotype) (mandible). PBDB assigns the diet category “carnivore” on the basis of Theropoda.",
+      "provenance": {
+        "source_id": "pbdb:53025",
+        "source_url": "https://paleobiodb.org/data1.2/taxa/single.json?id=53025&vocab=pbdb&show=attr,class,app,ecospace,etbasis,refattr,type,entname",
+        "attribution": "The Paleobiology Database",
+        "license": "CC0 1.0",
+        "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "accessed_at": "Sat 2026-12-05 14:36:05 GMT",
+        "content_hash": "f48d11e134ed87265c6366579f1ce7faefcabe30f2682f6b8ed57bb76ed0fbe6"
+      }
+    },
+    {
+      "taxon_slug": "microraptor-gui",
+      "text": "Microraptor gui is assigned to the family Dromaeosauridae. PBDB lists Aptian as the earliest occurrence interval. The type specimen is IVPP V.13352. PBDB assigns the diet category “carnivore” on the basis of Dromaeosauridae.",
+      "provenance": {
+        "source_id": "pbdb:68246",
+        "source_url": "https://paleobiodb.org/data1.2/taxa/single.json?id=68246&vocab=pbdb&show=attr,class,app,ecospace,etbasis,refattr,type,entname",
+        "attribution": "The Paleobiology Database",
+        "license": "CC0 1.0",
+        "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "accessed_at": "Sat 2026-12-05 14:36:05 GMT",
+        "content_hash": "08c558c01ef7266727a8b8c70252eb800e8366253ec7deb1b81559e0c474bdaa"
+      }
+    },
+    {
+      "taxon_slug": "monolophosaurus-jiangi",
+      "text": "PBDB lists Callovian as the earliest occurrence interval. The type specimen is IVPP 84019 (partial skeleton). PBDB assigns the diet category “carnivore” on the basis of Theropoda.",
+      "provenance": {
+        "source_id": "pbdb:64122",
+        "source_url": "https://paleobiodb.org/data1.2/taxa/single.json?id=64122&vocab=pbdb&show=attr,class,app,ecospace,etbasis,refattr,type,entname",
+        "attribution": "The Paleobiology Database",
+        "license": "CC0 1.0",
+        "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "accessed_at": "Sat 2026-12-05 14:36:05 GMT",
+        "content_hash": "049f491e7172f8a9a75867f78537cbbea46b810b7aa83bca7d1445106ef28e17"
+      }
+    },
+    {
+      "taxon_slug": "nothronychus-graffami",
+      "text": "Nothronychus graffami is assigned to the family Therizinosauridae. PBDB lists Turonian as the earliest occurrence interval. The type specimen is UMNH VP 16420 (postcrania). PBDB assigns the diet category “herbivore” on the basis of Therizinosauroidea.",
+      "provenance": {
+        "source_id": "pbdb:149862",
+        "source_url": "https://paleobiodb.org/data1.2/taxa/single.json?id=149862&vocab=pbdb&show=attr,class,app,ecospace,etbasis,refattr,type,entname",
+        "attribution": "The Paleobiology Database",
+        "license": "CC0 1.0",
+        "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "accessed_at": "Sat 2026-12-05 14:36:05 GMT",
+        "content_hash": "64118b9480681a6dd408b487445108dfd9752f1bcde6be2419c509d4b4712367"
+      }
+    },
+    {
+      "taxon_slug": "oviraptor-philoceratops",
+      "text": "Oviraptor philoceratops is assigned to the family Oviraptoridae. PBDB lists Campanian as the earliest occurrence interval. The type specimen is AMNH 6517 (partial skeleton). PBDB assigns the diet category “herbivore” on the basis of Oviraptor philoceratops.",
+      "provenance": {
+        "source_id": "pbdb:55488",
+        "source_url": "https://paleobiodb.org/data1.2/taxa/single.json?id=55488&vocab=pbdb&show=attr,class,app,ecospace,etbasis,refattr,type,entname",
+        "attribution": "The Paleobiology Database",
+        "license": "CC0 1.0",
+        "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "accessed_at": "Sat 2026-12-05 14:36:05 GMT",
+        "content_hash": "08a9cc8dc5eadbacf0c2676387db539b96db55e5deb32c1a14e104f50f1eff60"
+      }
+    },
+    {
+      "taxon_slug": "pachycephalosaurus-wyomingensis",
+      "text": "PBDB lists the earliest occurrence interval as Campanian and the latest as Maastrichtian. The type specimen is USNM 12031 (skull). PBDB assigns the diet category “herbivore” on the basis of Ornithischia.",
+      "provenance": {
+        "source_id": "pbdb:64648",
+        "source_url": "https://paleobiodb.org/data1.2/taxa/single.json?id=64648&vocab=pbdb&show=attr,class,app,ecospace,etbasis,refattr,type,entname",
+        "attribution": "The Paleobiology Database",
+        "license": "CC0 1.0",
+        "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "accessed_at": "Sat 2026-12-05 14:36:05 GMT",
+        "content_hash": "2526cc626ce44cb310609ec1fe2aa07dbb4b49254ca559dab3ff8f9913c56c5a"
+      }
+    },
+    {
+      "taxon_slug": "pachyrhinosaurus-canadensis",
+      "text": "Pachyrhinosaurus canadensis is assigned to the family Ceratopsidae. PBDB lists the earliest occurrence interval as Campanian and the latest as Maastrichtian. The type specimen is NMC 8867 (skull). PBDB assigns the diet category “herbivore” on the basis of Ceratopsia.",
+      "provenance": {
+        "source_id": "pbdb:66023",
+        "source_url": "https://paleobiodb.org/data1.2/taxa/single.json?id=66023&vocab=pbdb&show=attr,class,app,ecospace,etbasis,refattr,type,entname",
+        "attribution": "The Paleobiology Database",
+        "license": "CC0 1.0",
+        "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "accessed_at": "Sat 2026-12-05 14:36:05 GMT",
+        "content_hash": "140f78e72d6b46dac81dae83e71c13d134218de411e1c45e72b431be9cc4591d"
+      }
+    },
+    {
+      "taxon_slug": "parasaurolophus-walkeri",
+      "text": "Parasaurolophus walkeri is assigned to the family Hadrosauridae. PBDB lists Campanian as the earliest occurrence interval. The type specimen is ROM 768 (partial skeleton). PBDB assigns the diet category “herbivore” on the basis of Ornithopoda.",
+      "provenance": {
+        "source_id": "pbdb:63256",
+        "source_url": "https://paleobiodb.org/data1.2/taxa/single.json?id=63256&vocab=pbdb&show=attr,class,app,ecospace,etbasis,refattr,type,entname",
+        "attribution": "The Paleobiology Database",
+        "license": "CC0 1.0",
+        "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "accessed_at": "Sat 2026-12-05 14:36:05 GMT",
+        "content_hash": "ff60e1f1a62ccef0c186b56bff79cd952129a429ff9a0b629aba217a736f8d80"
+      }
+    },
+    {
+      "taxon_slug": "plateosaurus-trossingensis",
+      "text": "Plateosaurus trossingensis is assigned to the family Plateosauridae. PBDB lists Norian as the earliest occurrence interval. The type specimen is SMNS 13200 (skeleton). PBDB assigns the diet category “herbivore” on the basis of Plateosaurus.",
+      "provenance": {
+        "source_id": "pbdb:64679",
+        "source_url": "https://paleobiodb.org/data1.2/taxa/single.json?id=64679&vocab=pbdb&show=attr,class,app,ecospace,etbasis,refattr,type,entname",
+        "attribution": "The Paleobiology Database",
+        "license": "CC0 1.0",
+        "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "accessed_at": "Sat 2026-12-05 14:36:05 GMT",
+        "content_hash": "637a63f021c2f0349110c6ccb7cf987212772a2ea592c1ea9f1f083118895c50"
+      }
+    },
+    {
+      "taxon_slug": "protoceratops-andrewsi",
+      "text": "Protoceratops andrewsi is assigned to the family Protoceratopsidae. PBDB lists the earliest occurrence interval as Santonian and the latest as Campanian. The type specimen is AMNH 6251 (skeleton). PBDB assigns the diet category “herbivore” on the basis of Ceratopsia.",
+      "provenance": {
+        "source_id": "pbdb:52824",
+        "source_url": "https://paleobiodb.org/data1.2/taxa/single.json?id=52824&vocab=pbdb&show=attr,class,app,ecospace,etbasis,refattr,type,entname",
+        "attribution": "The Paleobiology Database",
+        "license": "CC0 1.0",
+        "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "accessed_at": "Sat 2026-12-05 14:36:05 GMT",
+        "content_hash": "c8decc2e2d81d11b259a8926c85c36e95947e3c66e81d8ba066b481579254836"
+      }
+    },
+    {
+      "taxon_slug": "psittacosaurus-mongoliensis",
+      "text": "PBDB lists the earliest occurrence interval as Aptian and the latest as Albian. The type specimen is AMNH 6254 (skeleton). PBDB assigns the diet category “herbivore” on the basis of Psittacosaurus.",
+      "provenance": {
+        "source_id": "pbdb:52831",
+        "source_url": "https://paleobiodb.org/data1.2/taxa/single.json?id=52831&vocab=pbdb&show=attr,class,app,ecospace,etbasis,refattr,type,entname",
+        "attribution": "The Paleobiology Database",
+        "license": "CC0 1.0",
+        "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "accessed_at": "Sat 2026-12-05 14:36:05 GMT",
+        "content_hash": "a8662f7b600f25fbbd7f149254deef8f37631aaadefec17b448769922a3ce6a9"
+      }
+    },
+    {
+      "taxon_slug": "shantungosaurus-giganteus",
+      "text": "Shantungosaurus giganteus is assigned to the family Hadrosauridae. PBDB lists the earliest occurrence interval as Campanian and the latest as Maastrichtian. The type specimen is GMV V.1780-1 (partial skull). PBDB assigns the diet category “herbivore” on the basis of Ornithopoda.",
+      "provenance": {
+        "source_id": "pbdb:69513",
+        "source_url": "https://paleobiodb.org/data1.2/taxa/single.json?id=69513&vocab=pbdb&show=attr,class,app,ecospace,etbasis,refattr,type,entname",
+        "attribution": "The Paleobiology Database",
+        "license": "CC0 1.0",
+        "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "accessed_at": "Sat 2026-12-05 14:36:05 GMT",
+        "content_hash": "1bf15738e529f8d4b65d1357380730b0c48f2a4d0047dca8226c177c2d9e9312"
+      }
+    },
+    {
+      "taxon_slug": "spinosaurus-aegyptiacus",
+      "text": "Spinosaurus aegyptiacus is assigned to the family Spinosauridae. PBDB lists the earliest occurrence interval as Aptian and the latest as Cenomanian. The type specimen is BSP 1915 (partial skeleton). PBDB assigns the diet category “carnivore” on the basis of Theropoda.",
+      "provenance": {
+        "source_id": "pbdb:53372",
+        "source_url": "https://paleobiodb.org/data1.2/taxa/single.json?id=53372&vocab=pbdb&show=attr,class,app,ecospace,etbasis,refattr,type,entname",
+        "attribution": "The Paleobiology Database",
+        "license": "CC0 1.0",
+        "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "accessed_at": "Sat 2026-12-05 14:36:05 GMT",
+        "content_hash": "3e591bc2ae12879d7361adc48a888ba6fd5381cbfddd946dc29fbd40a87815b5"
+      }
+    },
+    {
+      "taxon_slug": "stegosaurus-stenops",
+      "text": "Stegosaurus stenops is assigned to the family Stegosauridae. PBDB lists the earliest occurrence interval as Kimmeridgian and the latest as Tithonian. The type specimen is USNM 4934 (skeleton). PBDB assigns the diet category “herbivore” on the basis of Ornithischia.",
+      "provenance": {
+        "source_id": "pbdb:56491",
+        "source_url": "https://paleobiodb.org/data1.2/taxa/single.json?id=56491&vocab=pbdb&show=attr,class,app,ecospace,etbasis,refattr,type,entname",
+        "attribution": "The Paleobiology Database",
+        "license": "CC0 1.0",
+        "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "accessed_at": "Sat 2026-12-05 14:36:05 GMT",
+        "content_hash": "f04e99ebafa21f55ea99db751abd0c79c165ddd12005e497d4cda7f33b815e81"
+      }
+    },
+    {
+      "taxon_slug": "suchomimus-tenerensis",
+      "text": "Suchomimus tenerensis is assigned to the family Spinosauridae. PBDB lists the earliest occurrence interval as Aptian and the latest as Albian. The type specimen is MNN GDF 500 (postcrania). PBDB assigns the diet category “carnivore” on the basis of Theropoda.",
+      "provenance": {
+        "source_id": "pbdb:53368",
+        "source_url": "https://paleobiodb.org/data1.2/taxa/single.json?id=53368&vocab=pbdb&show=attr,class,app,ecospace,etbasis,refattr,type,entname",
+        "attribution": "The Paleobiology Database",
+        "license": "CC0 1.0",
+        "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "accessed_at": "Sat 2026-12-05 14:36:05 GMT",
+        "content_hash": "c67e363800e19e2af216235e544d6be1800be4fe135de9696beb025e6332d0bb"
+      }
+    },
+    {
+      "taxon_slug": "therizinosaurus-cheloniformis",
+      "text": "Therizinosaurus cheloniformis is assigned to the family Therizinosauridae. PBDB lists Maastrichtian as the earliest occurrence interval. The type specimen is PIN 551/483 (limb elements). PBDB assigns the diet category “herbivore” on the basis of Therizinosauroidea.",
+      "provenance": {
+        "source_id": "pbdb:66673",
+        "source_url": "https://paleobiodb.org/data1.2/taxa/single.json?id=66673&vocab=pbdb&show=attr,class,app,ecospace,etbasis,refattr,type,entname",
+        "attribution": "The Paleobiology Database",
+        "license": "CC0 1.0",
+        "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "accessed_at": "Sat 2026-12-05 14:36:05 GMT",
+        "content_hash": "b13bbacef64a15eb418a0bff0ca6a895a0f4628763dac31057531dc668e9b293"
+      }
+    },
+    {
+      "taxon_slug": "torosaurus-latus",
+      "text": "Torosaurus latus is assigned to the family Ceratopsidae. PBDB lists Maastrichtian as the earliest occurrence interval. The type specimen is YPM 1830 (skull). PBDB assigns the diet category “herbivore” on the basis of Ceratopsia.",
+      "provenance": {
+        "source_id": "pbdb:63773",
+        "source_url": "https://paleobiodb.org/data1.2/taxa/single.json?id=63773&vocab=pbdb&show=attr,class,app,ecospace,etbasis,refattr,type,entname",
+        "attribution": "The Paleobiology Database",
+        "license": "CC0 1.0",
+        "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "accessed_at": "Sat 2026-12-05 14:36:05 GMT",
+        "content_hash": "1928f9663e7e053a97e7b23d04abacc2364d52fa5840f82395265b00e52dfde8"
+      }
+    },
+    {
+      "taxon_slug": "utahraptor-ostrommaysi",
+      "text": "Utahraptor ostrommaysi is assigned to the family Dromaeosauridae. PBDB lists Valanginian as the earliest occurrence interval. The type specimen is CEUM 184. PBDB assigns the diet category “carnivore” on the basis of Dromaeosauridae.",
+      "provenance": {
+        "source_id": "pbdb:66450",
+        "source_url": "https://paleobiodb.org/data1.2/taxa/single.json?id=66450&vocab=pbdb&show=attr,class,app,ecospace,etbasis,refattr,type,entname",
+        "attribution": "The Paleobiology Database",
+        "license": "CC0 1.0",
+        "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "accessed_at": "Sat 2026-12-05 14:36:05 GMT",
+        "content_hash": "947ac6b4a1306149fe8b245dd22e61657302a94984abde2a7952abe11406d1d1"
+      }
+    },
+    {
+      "taxon_slug": "velociraptor-mongoliensis",
+      "text": "Velociraptor mongoliensis is assigned to the family Dromaeosauridae. PBDB lists the earliest occurrence interval as Coniacian and the latest as Maastrichtian. The type specimen is AMNH 6515 (partial skeleton). PBDB assigns the diet category “carnivore” on the basis of Dromaeosauridae.",
+      "provenance": {
+        "source_id": "pbdb:54554",
+        "source_url": "https://paleobiodb.org/data1.2/taxa/single.json?id=54554&vocab=pbdb&show=attr,class,app,ecospace,etbasis,refattr,type,entname",
+        "attribution": "The Paleobiology Database",
+        "license": "CC0 1.0",
+        "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "accessed_at": "Sat 2026-12-05 14:36:05 GMT",
+        "content_hash": "9a50f9857b62b005ab05a9e3e70d81205ae6217b29cd06d69acaa77593db2a48"
+      }
+    },
+    {
+      "taxon_slug": "yutyrannus-huali",
+      "text": "Yutyrannus huali is assigned to the family Proceratosauridae. PBDB lists the earliest occurrence interval as Barremian and the latest as Aptian. The type specimen is ZCDM V5000 (skeleton). PBDB assigns the diet category “carnivore” on the basis of Coelurosauria.",
+      "provenance": {
+        "source_id": "pbdb:230947",
+        "source_url": "https://paleobiodb.org/data1.2/taxa/single.json?id=230947&vocab=pbdb&show=attr,class,app,ecospace,etbasis,refattr,type,entname",
+        "attribution": "The Paleobiology Database",
+        "license": "CC0 1.0",
+        "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "accessed_at": "Sat 2026-12-05 14:36:05 GMT",
+        "content_hash": "53afc99dbe290d87913f520cf08864017e0e9181d7af37973690669c1f13c012"
+      }
+    }
+  ]
+}

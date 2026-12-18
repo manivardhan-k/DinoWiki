@@ -1,0 +1,1689 @@
+{
+  "source": "services/ml/sources/pbdb-taxa.json",
+  "source_sha256": "2f85767ede3312509717443f39906e49c7c43efa6cc032e251f39ab08ebcacdf",
+  "corpus_version": "86e657e22b50a8ece98d90f4ea19ec55e682662b6840d0d3f0b13974873cb9d2",
+  "encoder": "minilm",
+  "model_revision": "1110a243fdf4706b3f48f1d95db1a4f5529b4d41",
+  "fusion_constant": 60,
+  "target_basis": "the same PBDB record that supplied the field",
+  "descriptions": 48,
+  "with_type_specimen": 48,
+  "distinct_fields": 48,
+  "question_template": "Which species has the type specimen {field}?",
+  "counts": {
+    "field": {
+      "hybrid": {
+        "queries": 48,
+        "first": 48,
+        "in_first_five": 48,
+        "in_first_six": 48
+      },
+      "keyword": {
+        "queries": 48,
+        "first": 48,
+        "in_first_five": 48,
+        "in_first_six": 48
+      },
+      "semantic": {
+        "queries": 48,
+        "first": 3,
+        "in_first_five": 16,
+        "in_first_six": 17
+      }
+    },
+    "question": {
+      "hybrid": {
+        "queries": 48,
+        "first": 48,
+        "in_first_five": 48,
+        "in_first_six": 48
+      },
+      "keyword": {
+        "queries": 48,
+        "first": 48,
+        "in_first_five": 48,
+        "in_first_six": 48
+      },
+      "semantic": {
+        "queries": 48,
+        "first": 6,
+        "in_first_five": 22,
+        "in_first_six": 26
+      }
+    }
+  },
+  "cases": [
+    {
+      "source": "pbdb:66646",
+      "specimen_field": "MCF PVPH-1",
+      "target_id": "description:argentinosaurus-huinculensis:pbdb:66646",
+      "taxon": "argentinosaurus-huinculensis",
+      "field": {
+        "hybrid": {
+          "rank_in_six": 1,
+          "first_id": "description:argentinosaurus-huinculensis:pbdb:66646"
+        },
+        "keyword": {
+          "rank_in_six": 1,
+          "first_id": "description:argentinosaurus-huinculensis:pbdb:66646"
+        },
+        "semantic": {
+          "rank_in_six": 6,
+          "first_id": "taxon:monolophosaurus-jiangi"
+        }
+      },
+      "question": {
+        "hybrid": {
+          "rank_in_six": 1,
+          "first_id": "description:argentinosaurus-huinculensis:pbdb:66646"
+        },
+        "keyword": {
+          "rank_in_six": 1,
+          "first_id": "description:argentinosaurus-huinculensis:pbdb:66646"
+        },
+        "semantic": {
+          "rank_in_six": 1,
+          "first_id": "description:argentinosaurus-huinculensis:pbdb:66646"
+        }
+      }
+    },
+    {
+      "source": "pbdb:304824",
+      "specimen_field": "MPM-PV 1156",
+      "target_id": "description:dreadnoughtus-schrani:pbdb:304824",
+      "taxon": "dreadnoughtus-schrani",
+      "field": {
+        "hybrid": {
+          "rank_in_six": 1,
+          "first_id": "description:dreadnoughtus-schrani:pbdb:304824"
+        },
+        "keyword": {
+          "rank_in_six": 1,
+          "first_id": "description:dreadnoughtus-schrani:pbdb:304824"
+        },
+        "semantic": {
+          "rank_in_six": null,
+          "first_id": "taxon:concavenator-corcovatus"
+        }
+      },
+      "question": {
+        "hybrid": {
+          "rank_in_six": 1,
+          "first_id": "description:dreadnoughtus-schrani:pbdb:304824"
+        },
+        "keyword": {
+          "rank_in_six": 1,
+          "first_id": "description:dreadnoughtus-schrani:pbdb:304824"
+        },
+        "semantic": {
+          "rank_in_six": 1,
+          "first_id": "description:dreadnoughtus-schrani:pbdb:304824"
+        }
+      }
+    },
+    {
+      "source": "pbdb:54864",
+      "specimen_field": "FMNH P25107",
+      "target_id": "description:brachiosaurus-altithorax:pbdb:54864",
+      "taxon": "brachiosaurus-altithorax",
+      "field": {
+        "hybrid": {
+          "rank_in_six": 1,
+          "first_id": "description:brachiosaurus-altithorax:pbdb:54864"
+        },
+        "keyword": {
+          "rank_in_six": 1,
+          "first_id": "description:brachiosaurus-altithorax:pbdb:54864"
+        },
+        "semantic": {
+          "rank_in_six": null,
+          "first_id": "taxon:baryonyx-walkeri"
+        }
+      },
+      "question": {
+        "hybrid": {
+          "rank_in_six": 1,
+          "first_id": "description:brachiosaurus-altithorax:pbdb:54864"
+        },
+        "keyword": {
+          "rank_in_six": 1,
+          "first_id": "description:brachiosaurus-altithorax:pbdb:54864"
+        },
+        "semantic": {
+          "rank_in_six": null,
+          "first_id": "description:dilophosaurus-wetherilli:pbdb:55479"
+        }
+      }
+    },
+    {
+      "source": "pbdb:65917",
+      "specimen_field": "CM 84",
+      "target_id": "description:diplodocus-carnegii:pbdb:65917",
+      "taxon": "diplodocus-carnegii",
+      "field": {
+        "hybrid": {
+          "rank_in_six": 1,
+          "first_id": "description:diplodocus-carnegii:pbdb:65917"
+        },
+        "keyword": {
+          "rank_in_six": 1,
+          "first_id": "description:diplodocus-carnegii:pbdb:65917"
+        },
+        "semantic": {
+          "rank_in_six": null,
+          "first_id": "taxon:baryonyx-walkeri"
+        }
+      },
+      "question": {
+        "hybrid": {
+          "rank_in_six": 1,
+          "first_id": "description:diplodocus-carnegii:pbdb:65917"
+        },
+        "keyword": {
+          "rank_in_six": 1,
+          "first_id": "description:diplodocus-carnegii:pbdb:65917"
+        },
+        "semantic": {
+          "rank_in_six": null,
+          "first_id": "description:baryonyx-walkeri:pbdb:53370"
+        }
+      }
+    },
+    {
+      "source": "pbdb:52958",
+      "specimen_field": "YPM 1860",
+      "target_id": "description:apatosaurus-ajax:pbdb:52958",
+      "taxon": "apatosaurus-ajax",
+      "field": {
+        "hybrid": {
+          "rank_in_six": 1,
+          "first_id": "description:apatosaurus-ajax:pbdb:52958"
+        },
+        "keyword": {
+          "rank_in_six": 1,
+          "first_id": "description:apatosaurus-ajax:pbdb:52958"
+        },
+        "semantic": {
+          "rank_in_six": null,
+          "first_id": "taxon:ankylosaurus-magniventris"
+        }
+      },
+      "question": {
+        "hybrid": {
+          "rank_in_six": 1,
+          "first_id": "description:apatosaurus-ajax:pbdb:52958"
+        },
+        "keyword": {
+          "rank_in_six": 1,
+          "first_id": "description:apatosaurus-ajax:pbdb:52958"
+        },
+        "semantic": {
+          "rank_in_six": null,
+          "first_id": "description:archaeopteryx-lithographica:pbdb:55487"
+        }
+      }
+    },
+    {
+      "source": "pbdb:53962",
+      "specimen_field": "MACN-N 15",
+      "target_id": "description:amargasaurus-cazaui:pbdb:53962",
+      "taxon": "amargasaurus-cazaui",
+      "field": {
+        "hybrid": {
+          "rank_in_six": 1,
+          "first_id": "description:amargasaurus-cazaui:pbdb:53962"
+        },
+        "keyword": {
+          "rank_in_six": 1,
+          "first_id": "description:amargasaurus-cazaui:pbdb:53962"
+        },
+        "semantic": {
+          "rank_in_six": 4,
+          "first_id": "taxon:baryonyx-walkeri"
+        }
+      },
+      "question": {
+        "hybrid": {
+          "rank_in_six": 1,
+          "first_id": "description:amargasaurus-cazaui:pbdb:53962"
+        },
+        "keyword": {
+          "rank_in_six": 1,
+          "first_id": "description:amargasaurus-cazaui:pbdb:53962"
+        },
+        "semantic": {
+          "rank_in_six": 2,
+          "first_id": "description:baryonyx-walkeri:pbdb:53370"
+        }
+      }
+    },
+    {
+      "source": "pbdb:64679",
+      "specimen_field": "SMNS 13200",
+      "target_id": "description:plateosaurus-trossingensis:pbdb:64679",
+      "taxon": "plateosaurus-trossingensis",
+      "field": {
+        "hybrid": {
+          "rank_in_six": 1,
+          "first_id": "description:plateosaurus-trossingensis:pbdb:64679"
+        },
+        "keyword": {
+          "rank_in_six": 1,
+          "first_id": "description:plateosaurus-trossingensis:pbdb:64679"
+        },
+        "semantic": {
+          "rank_in_six": 4,
+          "first_id": "taxon:baryonyx-walkeri"
+        }
+      },
+      "question": {
+        "hybrid": {
+          "rank_in_six": 1,
+          "first_id": "description:plateosaurus-trossingensis:pbdb:64679"
+        },
+        "keyword": {
+          "rank_in_six": 1,
+          "first_id": "description:plateosaurus-trossingensis:pbdb:64679"
+        },
+        "semantic": {
+          "rank_in_six": 1,
+          "first_id": "description:plateosaurus-trossingensis:pbdb:64679"
+        }
+      }
+    },
+    {
+      "source": "pbdb:55000",
+      "specimen_field": "PVL 2566",
+      "target_id": "description:herrerasaurus-ischigualastensis:pbdb:55000",
+      "taxon": "herrerasaurus-ischigualastensis",
+      "field": {
+        "hybrid": {
+          "rank_in_six": 1,
+          "first_id": "description:herrerasaurus-ischigualastensis:pbdb:55000"
+        },
+        "keyword": {
+          "rank_in_six": 1,
+          "first_id": "description:herrerasaurus-ischigualastensis:pbdb:55000"
+        },
+        "semantic": {
+          "rank_in_six": 4,
+          "first_id": "taxon:archaeopteryx-lithographica"
+        }
+      },
+      "question": {
+        "hybrid": {
+          "rank_in_six": 1,
+          "first_id": "description:herrerasaurus-ischigualastensis:pbdb:55000"
+        },
+        "keyword": {
+          "rank_in_six": 1,
+          "first_id": "description:herrerasaurus-ischigualastensis:pbdb:55000"
+        },
+        "semantic": {
+          "rank_in_six": 1,
+          "first_id": "description:herrerasaurus-ischigualastensis:pbdb:55000"
+        }
+      }
+    },
+    {
+      "source": "pbdb:56491",
+      "specimen_field": "USNM 4934",
+      "target_id": "description:stegosaurus-stenops:pbdb:56491",
+      "taxon": "stegosaurus-stenops",
+      "field": {
+        "hybrid": {
+          "rank_in_six": 1,
+          "first_id": "description:stegosaurus-stenops:pbdb:56491"
+        },
+        "keyword": {
+          "rank_in_six": 1,
+          "first_id": "description:stegosaurus-stenops:pbdb:56491"
+        },
+        "semantic": {
+          "rank_in_six": null,
+          "first_id": "taxon:baryonyx-walkeri"
+        }
+      },
+      "question": {
+        "hybrid": {
+          "rank_in_six": 1,
+          "first_id": "description:stegosaurus-stenops:pbdb:56491"
+        },
+        "keyword": {
+          "rank_in_six": 1,
+          "first_id": "description:stegosaurus-stenops:pbdb:56491"
+        },
+        "semantic": {
+          "rank_in_six": null,
+          "first_id": "description:velociraptor-mongoliensis:pbdb:54554"
+        }
+      }
+    },
+    {
+      "source": "pbdb:56490",
+      "specimen_field": "MB.R.4800.1–37",
+      "target_id": "description:kentrosaurus-aethiopicus:pbdb:56490",
+      "taxon": "kentrosaurus-aethiopicus",
+      "field": {
+        "hybrid": {
+          "rank_in_six": 1,
+          "first_id": "description:kentrosaurus-aethiopicus:pbdb:56490"
+        },
+        "keyword": {
+          "rank_in_six": 1,
+          "first_id": "description:kentrosaurus-aethiopicus:pbdb:56490"
+        },
+        "semantic": {
+          "rank_in_six": null,
+          "first_id": "taxon:maiasaura-peeblesorum"
+        }
+      },
+      "question": {
+        "hybrid": {
+          "rank_in_six": 1,
+          "first_id": "description:kentrosaurus-aethiopicus:pbdb:56490"
+        },
+        "keyword": {
+          "rank_in_six": 1,
+          "first_id": "description:kentrosaurus-aethiopicus:pbdb:56490"
+        },
+        "semantic": {
+          "rank_in_six": null,
+          "first_id": "description:coelophysis-bauri:pbdb:54212"
+        }
+      }
+    },
+    {
+      "source": "pbdb:52793",
+      "specimen_field": "AMNH 5895",
+      "target_id": "description:ankylosaurus-magniventris:pbdb:52793",
+      "taxon": "ankylosaurus-magniventris",
+      "field": {
+        "hybrid": {
+          "rank_in_six": 1,
+          "first_id": "description:ankylosaurus-magniventris:pbdb:52793"
+        },
+        "keyword": {
+          "rank_in_six": 1,
+          "first_id": "description:ankylosaurus-magniventris:pbdb:52793"
+        },
+        "semantic": {
+          "rank_in_six": null,
+          "first_id": "taxon:baryonyx-walkeri"
+        }
+      },
+      "question": {
+        "hybrid": {
+          "rank_in_six": 1,
+          "first_id": "description:ankylosaurus-magniventris:pbdb:52793"
+        },
+        "keyword": {
+          "rank_in_six": 1,
+          "first_id": "description:ankylosaurus-magniventris:pbdb:52793"
+        },
+        "semantic": {
+          "rank_in_six": null,
+          "first_id": "description:coelophysis-bauri:pbdb:54212"
+        }
+      }
+    },
+    {
+      "source": "pbdb:58905",
+      "specimen_field": "IRSNB 1534",
+      "target_id": "description:iguanodon-bernissartensis:pbdb:58905",
+      "taxon": "iguanodon-bernissartensis",
+      "field": {
+        "hybrid": {
+          "rank_in_six": 1,
+          "first_id": "description:iguanodon-bernissartensis:pbdb:58905"
+        },
+        "keyword": {
+          "rank_in_six": 1,
+          "first_id": "description:iguanodon-bernissartensis:pbdb:58905"
+        },
+        "semantic": {
+          "rank_in_six": 1,
+          "first_id": "description:iguanodon-bernissartensis:pbdb:58905"
+        }
+      },
+      "question": {
+        "hybrid": {
+          "rank_in_six": 1,
+          "first_id": "description:iguanodon-bernissartensis:pbdb:58905"
+        },
+        "keyword": {
+          "rank_in_six": 1,
+          "first_id": "description:iguanodon-bernissartensis:pbdb:58905"
+        },
+        "semantic": {
+          "rank_in_six": 2,
+          "first_id": "description:archaeopteryx-lithographica:pbdb:55487"
+        }
+      }
+    },
+    {
+      "source": "pbdb:63256",
+      "specimen_field": "ROM 768",
+      "target_id": "description:parasaurolophus-walkeri:pbdb:63256",
+      "taxon": "parasaurolophus-walkeri",
+      "field": {
+        "hybrid": {
+          "rank_in_six": 1,
+          "first_id": "description:parasaurolophus-walkeri:pbdb:63256"
+        },
+        "keyword": {
+          "rank_in_six": 1,
+          "first_id": "description:parasaurolophus-walkeri:pbdb:63256"
+        },
+        "semantic": {
+          "rank_in_six": null,
+          "first_id": "taxon:megalosaurus-bucklandii"
+        }
+      },
+      "question": {
+        "hybrid": {
+          "rank_in_six": 1,
+          "first_id": "description:parasaurolophus-walkeri:pbdb:63256"
+        },
+        "keyword": {
+          "rank_in_six": 1,
+          "first_id": "description:parasaurolophus-walkeri:pbdb:63256"
+        },
+        "semantic": {
+          "rank_in_six": 6,
+          "first_id": "description:plateosaurus-trossingensis:pbdb:64679"
+        }
+      }
+    },
+    {
+      "source": "pbdb:56403",
+      "specimen_field": "AMNH 5240",
+      "target_id": "description:corythosaurus-casuarius:pbdb:56403",
+      "taxon": "corythosaurus-casuarius",
+      "field": {
+        "hybrid": {
+          "rank_in_six": 1,
+          "first_id": "description:corythosaurus-casuarius:pbdb:56403"
+        },
+        "keyword": {
+          "rank_in_six": 1,
+          "first_id": "description:corythosaurus-casuarius:pbdb:56403"
+        },
+        "semantic": {
+          "rank_in_six": null,
+          "first_id": "taxon:megalosaurus-bucklandii"
+        }
+      },
+      "question": {
+        "hybrid": {
+          "rank_in_six": 1,
+          "first_id": "description:corythosaurus-casuarius:pbdb:56403"
+        },
+        "keyword": {
+          "rank_in_six": 1,
+          "first_id": "description:corythosaurus-casuarius:pbdb:56403"
+        },
+        "semantic": {
+          "rank_in_six": null,
+          "first_id": "description:coelophysis-bauri:pbdb:54212"
+        }
+      }
+    },
+    {
+      "source": "pbdb:55574",
+      "specimen_field": "PU 22405",
+      "target_id": "description:maiasaura-peeblesorum:pbdb:55574",
+      "taxon": "maiasaura-peeblesorum",
+      "field": {
+        "hybrid": {
+          "rank_in_six": 1,
+          "first_id": "description:maiasaura-peeblesorum:pbdb:55574"
+        },
+        "keyword": {
+          "rank_in_six": 1,
+          "first_id": "description:maiasaura-peeblesorum:pbdb:55574"
+        },
+        "semantic": {
+          "rank_in_six": null,
+          "first_id": "taxon:baryonyx-walkeri"
+        }
+      },
+      "question": {
+        "hybrid": {
+          "rank_in_six": 1,
+          "first_id": "description:maiasaura-peeblesorum:pbdb:55574"
+        },
+        "keyword": {
+          "rank_in_six": 1,
+          "first_id": "description:maiasaura-peeblesorum:pbdb:55574"
+        },
+        "semantic": {
+          "rank_in_six": 3,
+          "first_id": "description:nothronychus-graffami:pbdb:149862"
+        }
+      }
+    },
+    {
+      "source": "pbdb:69513",
+      "specimen_field": "GMV V.1780-1",
+      "target_id": "description:shantungosaurus-giganteus:pbdb:69513",
+      "taxon": "shantungosaurus-giganteus",
+      "field": {
+        "hybrid": {
+          "rank_in_six": 1,
+          "first_id": "description:shantungosaurus-giganteus:pbdb:69513"
+        },
+        "keyword": {
+          "rank_in_six": 1,
+          "first_id": "description:shantungosaurus-giganteus:pbdb:69513"
+        },
+        "semantic": {
+          "rank_in_six": null,
+          "first_id": "taxon:deinocheirus-mirificus"
+        }
+      },
+      "question": {
+        "hybrid": {
+          "rank_in_six": 1,
+          "first_id": "description:shantungosaurus-giganteus:pbdb:69513"
+        },
+        "keyword": {
+          "rank_in_six": 1,
+          "first_id": "description:shantungosaurus-giganteus:pbdb:69513"
+        },
+        "semantic": {
+          "rank_in_six": null,
+          "first_id": "description:herrerasaurus-ischigualastensis:pbdb:55000"
+        }
+      }
+    },
+    {
+      "source": "pbdb:54239",
+      "specimen_field": "USNM 2414",
+      "target_id": "description:edmontosaurus-annectens:pbdb:54239",
+      "taxon": "edmontosaurus-annectens",
+      "field": {
+        "hybrid": {
+          "rank_in_six": 1,
+          "first_id": "description:edmontosaurus-annectens:pbdb:54239"
+        },
+        "keyword": {
+          "rank_in_six": 1,
+          "first_id": "description:edmontosaurus-annectens:pbdb:54239"
+        },
+        "semantic": {
+          "rank_in_six": null,
+          "first_id": "taxon:baryonyx-walkeri"
+        }
+      },
+      "question": {
+        "hybrid": {
+          "rank_in_six": 1,
+          "first_id": "description:edmontosaurus-annectens:pbdb:54239"
+        },
+        "keyword": {
+          "rank_in_six": 1,
+          "first_id": "description:edmontosaurus-annectens:pbdb:54239"
+        },
+        "semantic": {
+          "rank_in_six": null,
+          "first_id": "description:velociraptor-mongoliensis:pbdb:54554"
+        }
+      }
+    },
+    {
+      "source": "pbdb:52831",
+      "specimen_field": "AMNH 6254",
+      "target_id": "description:psittacosaurus-mongoliensis:pbdb:52831",
+      "taxon": "psittacosaurus-mongoliensis",
+      "field": {
+        "hybrid": {
+          "rank_in_six": 1,
+          "first_id": "description:psittacosaurus-mongoliensis:pbdb:52831"
+        },
+        "keyword": {
+          "rank_in_six": 1,
+          "first_id": "description:psittacosaurus-mongoliensis:pbdb:52831"
+        },
+        "semantic": {
+          "rank_in_six": null,
+          "first_id": "taxon:baryonyx-walkeri"
+        }
+      },
+      "question": {
+        "hybrid": {
+          "rank_in_six": 1,
+          "first_id": "description:psittacosaurus-mongoliensis:pbdb:52831"
+        },
+        "keyword": {
+          "rank_in_six": 1,
+          "first_id": "description:psittacosaurus-mongoliensis:pbdb:52831"
+        },
+        "semantic": {
+          "rank_in_six": null,
+          "first_id": "description:coelophysis-bauri:pbdb:54212"
+        }
+      }
+    },
+    {
+      "source": "pbdb:66023",
+      "specimen_field": "NMC 8867",
+      "target_id": "description:pachyrhinosaurus-canadensis:pbdb:66023",
+      "taxon": "pachyrhinosaurus-canadensis",
+      "field": {
+        "hybrid": {
+          "rank_in_six": 1,
+          "first_id": "description:pachyrhinosaurus-canadensis:pbdb:66023"
+        },
+        "keyword": {
+          "rank_in_six": 1,
+          "first_id": "description:pachyrhinosaurus-canadensis:pbdb:66023"
+        },
+        "semantic": {
+          "rank_in_six": null,
+          "first_id": "taxon:baryonyx-walkeri"
+        }
+      },
+      "question": {
+        "hybrid": {
+          "rank_in_six": 1,
+          "first_id": "description:pachyrhinosaurus-canadensis:pbdb:66023"
+        },
+        "keyword": {
+          "rank_in_six": 1,
+          "first_id": "description:pachyrhinosaurus-canadensis:pbdb:66023"
+        },
+        "semantic": {
+          "rank_in_six": 5,
+          "first_id": "description:oviraptor-philoceratops:pbdb:55488"
+        }
+      }
+    },
+    {
+      "source": "pbdb:63773",
+      "specimen_field": "YPM 1830",
+      "target_id": "description:torosaurus-latus:pbdb:63773",
+      "taxon": "torosaurus-latus",
+      "field": {
+        "hybrid": {
+          "rank_in_six": 1,
+          "first_id": "description:torosaurus-latus:pbdb:63773"
+        },
+        "keyword": {
+          "rank_in_six": 1,
+          "first_id": "description:torosaurus-latus:pbdb:63773"
+        },
+        "semantic": {
+          "rank_in_six": null,
+          "first_id": "taxon:archaeopteryx-lithographica"
+        }
+      },
+      "question": {
+        "hybrid": {
+          "rank_in_six": 1,
+          "first_id": "description:torosaurus-latus:pbdb:63773"
+        },
+        "keyword": {
+          "rank_in_six": 1,
+          "first_id": "description:torosaurus-latus:pbdb:63773"
+        },
+        "semantic": {
+          "rank_in_six": null,
+          "first_id": "description:archaeopteryx-lithographica:pbdb:55487"
+        }
+      }
+    },
+    {
+      "source": "pbdb:52824",
+      "specimen_field": "AMNH 6251",
+      "target_id": "description:protoceratops-andrewsi:pbdb:52824",
+      "taxon": "protoceratops-andrewsi",
+      "field": {
+        "hybrid": {
+          "rank_in_six": 1,
+          "first_id": "description:protoceratops-andrewsi:pbdb:52824"
+        },
+        "keyword": {
+          "rank_in_six": 1,
+          "first_id": "description:protoceratops-andrewsi:pbdb:52824"
+        },
+        "semantic": {
+          "rank_in_six": null,
+          "first_id": "description:oviraptor-philoceratops:pbdb:55488"
+        }
+      },
+      "question": {
+        "hybrid": {
+          "rank_in_six": 1,
+          "first_id": "description:protoceratops-andrewsi:pbdb:52824"
+        },
+        "keyword": {
+          "rank_in_six": 1,
+          "first_id": "description:protoceratops-andrewsi:pbdb:52824"
+        },
+        "semantic": {
+          "rank_in_six": null,
+          "first_id": "description:coelophysis-bauri:pbdb:54212"
+        }
+      }
+    },
+    {
+      "source": "pbdb:64648",
+      "specimen_field": "USNM 12031",
+      "target_id": "description:pachycephalosaurus-wyomingensis:pbdb:64648",
+      "taxon": "pachycephalosaurus-wyomingensis",
+      "field": {
+        "hybrid": {
+          "rank_in_six": 1,
+          "first_id": "description:pachycephalosaurus-wyomingensis:pbdb:64648"
+        },
+        "keyword": {
+          "rank_in_six": 1,
+          "first_id": "description:pachycephalosaurus-wyomingensis:pbdb:64648"
+        },
+        "semantic": {
+          "rank_in_six": null,
+          "first_id": "taxon:baryonyx-walkeri"
+        }
+      },
+      "question": {
+        "hybrid": {
+          "rank_in_six": 1,
+          "first_id": "description:pachycephalosaurus-wyomingensis:pbdb:64648"
+        },
+        "keyword": {
+          "rank_in_six": 1,
+          "first_id": "description:pachycephalosaurus-wyomingensis:pbdb:64648"
+        },
+        "semantic": {
+          "rank_in_six": null,
+          "first_id": "description:velociraptor-mongoliensis:pbdb:54554"
+        }
+      }
+    },
+    {
+      "source": "pbdb:57265",
+      "specimen_field": "G.I.No.DPS 100/10",
+      "target_id": "description:gallimimus-bullatus:pbdb:57265",
+      "taxon": "gallimimus-bullatus",
+      "field": {
+        "hybrid": {
+          "rank_in_six": 1,
+          "first_id": "description:gallimimus-bullatus:pbdb:57265"
+        },
+        "keyword": {
+          "rank_in_six": 1,
+          "first_id": "description:gallimimus-bullatus:pbdb:57265"
+        },
+        "semantic": {
+          "rank_in_six": null,
+          "first_id": "description:microraptor-gui:pbdb:68246"
+        }
+      },
+      "question": {
+        "hybrid": {
+          "rank_in_six": 1,
+          "first_id": "description:gallimimus-bullatus:pbdb:57265"
+        },
+        "keyword": {
+          "rank_in_six": 1,
+          "first_id": "description:gallimimus-bullatus:pbdb:57265"
+        },
+        "semantic": {
+          "rank_in_six": null,
+          "first_id": "description:velociraptor-mongoliensis:pbdb:54554"
+        }
+      }
+    },
+    {
+      "source": "pbdb:57246",
+      "specimen_field": "ZPal MgD-I/6 (MPC-D 100/018)",
+      "target_id": "description:deinocheirus-mirificus:pbdb:57246",
+      "taxon": "deinocheirus-mirificus",
+      "field": {
+        "hybrid": {
+          "rank_in_six": 1,
+          "first_id": "description:deinocheirus-mirificus:pbdb:57246"
+        },
+        "keyword": {
+          "rank_in_six": 1,
+          "first_id": "description:deinocheirus-mirificus:pbdb:57246"
+        },
+        "semantic": {
+          "rank_in_six": 3,
+          "first_id": "taxon:baryonyx-walkeri"
+        }
+      },
+      "question": {
+        "hybrid": {
+          "rank_in_six": 1,
+          "first_id": "description:deinocheirus-mirificus:pbdb:57246"
+        },
+        "keyword": {
+          "rank_in_six": 1,
+          "first_id": "description:deinocheirus-mirificus:pbdb:57246"
+        },
+        "semantic": {
+          "rank_in_six": 5,
+          "first_id": "description:baryonyx-walkeri:pbdb:53370"
+        }
+      }
+    },
+    {
+      "source": "pbdb:54526",
+      "specimen_field": "MACN-CH 894",
+      "target_id": "description:carnotaurus-sastrei:pbdb:54526",
+      "taxon": "carnotaurus-sastrei",
+      "field": {
+        "hybrid": {
+          "rank_in_six": 1,
+          "first_id": "description:carnotaurus-sastrei:pbdb:54526"
+        },
+        "keyword": {
+          "rank_in_six": 1,
+          "first_id": "description:carnotaurus-sastrei:pbdb:54526"
+        },
+        "semantic": {
+          "rank_in_six": null,
+          "first_id": "taxon:baryonyx-walkeri"
+        }
+      },
+      "question": {
+        "hybrid": {
+          "rank_in_six": 1,
+          "first_id": "description:carnotaurus-sastrei:pbdb:54526"
+        },
+        "keyword": {
+          "rank_in_six": 1,
+          "first_id": "description:carnotaurus-sastrei:pbdb:54526"
+        },
+        "semantic": {
+          "rank_in_six": null,
+          "first_id": "description:baryonyx-walkeri:pbdb:53370"
+        }
+      }
+    },
+    {
+      "source": "pbdb:54165",
+      "specimen_field": "USNM 4735",
+      "target_id": "description:ceratosaurus-nasicornis:pbdb:54165",
+      "taxon": "ceratosaurus-nasicornis",
+      "field": {
+        "hybrid": {
+          "rank_in_six": 1,
+          "first_id": "description:ceratosaurus-nasicornis:pbdb:54165"
+        },
+        "keyword": {
+          "rank_in_six": 1,
+          "first_id": "description:ceratosaurus-nasicornis:pbdb:54165"
+        },
+        "semantic": {
+          "rank_in_six": null,
+          "first_id": "taxon:baryonyx-walkeri"
+        }
+      },
+      "question": {
+        "hybrid": {
+          "rank_in_six": 1,
+          "first_id": "description:ceratosaurus-nasicornis:pbdb:54165"
+        },
+        "keyword": {
+          "rank_in_six": 1,
+          "first_id": "description:ceratosaurus-nasicornis:pbdb:54165"
+        },
+        "semantic": {
+          "rank_in_six": null,
+          "first_id": "description:velociraptor-mongoliensis:pbdb:54554"
+        }
+      }
+    },
+    {
+      "source": "pbdb:149862",
+      "specimen_field": "UMNH VP 16420",
+      "target_id": "description:nothronychus-graffami:pbdb:149862",
+      "taxon": "nothronychus-graffami",
+      "field": {
+        "hybrid": {
+          "rank_in_six": 1,
+          "first_id": "description:nothronychus-graffami:pbdb:149862"
+        },
+        "keyword": {
+          "rank_in_six": 1,
+          "first_id": "description:nothronychus-graffami:pbdb:149862"
+        },
+        "semantic": {
+          "rank_in_six": null,
+          "first_id": "taxon:baryonyx-walkeri"
+        }
+      },
+      "question": {
+        "hybrid": {
+          "rank_in_six": 1,
+          "first_id": "description:nothronychus-graffami:pbdb:149862"
+        },
+        "keyword": {
+          "rank_in_six": 1,
+          "first_id": "description:nothronychus-graffami:pbdb:149862"
+        },
+        "semantic": {
+          "rank_in_six": 2,
+          "first_id": "description:oviraptor-philoceratops:pbdb:55488"
+        }
+      }
+    },
+    {
+      "source": "pbdb:66673",
+      "specimen_field": "PIN 551/483",
+      "target_id": "description:therizinosaurus-cheloniformis:pbdb:66673",
+      "taxon": "therizinosaurus-cheloniformis",
+      "field": {
+        "hybrid": {
+          "rank_in_six": 1,
+          "first_id": "description:therizinosaurus-cheloniformis:pbdb:66673"
+        },
+        "keyword": {
+          "rank_in_six": 1,
+          "first_id": "description:therizinosaurus-cheloniformis:pbdb:66673"
+        },
+        "semantic": {
+          "rank_in_six": 4,
+          "first_id": "description:deinocheirus-mirificus:pbdb:57246"
+        }
+      },
+      "question": {
+        "hybrid": {
+          "rank_in_six": 1,
+          "first_id": "description:therizinosaurus-cheloniformis:pbdb:66673"
+        },
+        "keyword": {
+          "rank_in_six": 1,
+          "first_id": "description:therizinosaurus-cheloniformis:pbdb:66673"
+        },
+        "semantic": {
+          "rank_in_six": null,
+          "first_id": "description:microraptor-gui:pbdb:68246"
+        }
+      }
+    },
+    {
+      "source": "pbdb:55487",
+      "specimen_field": "feather",
+      "target_id": "description:archaeopteryx-lithographica:pbdb:55487",
+      "taxon": "archaeopteryx-lithographica",
+      "field": {
+        "hybrid": {
+          "rank_in_six": 1,
+          "first_id": "description:archaeopteryx-lithographica:pbdb:55487"
+        },
+        "keyword": {
+          "rank_in_six": 1,
+          "first_id": "description:archaeopteryx-lithographica:pbdb:55487"
+        },
+        "semantic": {
+          "rank_in_six": 3,
+          "first_id": "taxon:gallimimus-bullatus"
+        }
+      },
+      "question": {
+        "hybrid": {
+          "rank_in_six": 1,
+          "first_id": "description:archaeopteryx-lithographica:pbdb:55487"
+        },
+        "keyword": {
+          "rank_in_six": 1,
+          "first_id": "description:archaeopteryx-lithographica:pbdb:55487"
+        },
+        "semantic": {
+          "rank_in_six": 1,
+          "first_id": "description:archaeopteryx-lithographica:pbdb:55487"
+        }
+      }
+    },
+    {
+      "source": "pbdb:66450",
+      "specimen_field": "CEUM 184",
+      "target_id": "description:utahraptor-ostrommaysi:pbdb:66450",
+      "taxon": "utahraptor-ostrommaysi",
+      "field": {
+        "hybrid": {
+          "rank_in_six": 1,
+          "first_id": "description:utahraptor-ostrommaysi:pbdb:66450"
+        },
+        "keyword": {
+          "rank_in_six": 1,
+          "first_id": "description:utahraptor-ostrommaysi:pbdb:66450"
+        },
+        "semantic": {
+          "rank_in_six": null,
+          "first_id": "taxon:ceratosaurus-nasicornis"
+        }
+      },
+      "question": {
+        "hybrid": {
+          "rank_in_six": 1,
+          "first_id": "description:utahraptor-ostrommaysi:pbdb:66450"
+        },
+        "keyword": {
+          "rank_in_six": 1,
+          "first_id": "description:utahraptor-ostrommaysi:pbdb:66450"
+        },
+        "semantic": {
+          "rank_in_six": null,
+          "first_id": "description:pachyrhinosaurus-canadensis:pbdb:66023"
+        }
+      }
+    },
+    {
+      "source": "pbdb:54555",
+      "specimen_field": "YPM 5205",
+      "target_id": "description:deinonychus-antirrhopus:pbdb:54555",
+      "taxon": "deinonychus-antirrhopus",
+      "field": {
+        "hybrid": {
+          "rank_in_six": 1,
+          "first_id": "description:deinonychus-antirrhopus:pbdb:54555"
+        },
+        "keyword": {
+          "rank_in_six": 1,
+          "first_id": "description:deinonychus-antirrhopus:pbdb:54555"
+        },
+        "semantic": {
+          "rank_in_six": null,
+          "first_id": "taxon:baryonyx-walkeri"
+        }
+      },
+      "question": {
+        "hybrid": {
+          "rank_in_six": 1,
+          "first_id": "description:deinonychus-antirrhopus:pbdb:54555"
+        },
+        "keyword": {
+          "rank_in_six": 1,
+          "first_id": "description:deinonychus-antirrhopus:pbdb:54555"
+        },
+        "semantic": {
+          "rank_in_six": 5,
+          "first_id": "description:yutyrannus-huali:pbdb:230947"
+        }
+      }
+    },
+    {
+      "source": "pbdb:54554",
+      "specimen_field": "AMNH 6515",
+      "target_id": "description:velociraptor-mongoliensis:pbdb:54554",
+      "taxon": "velociraptor-mongoliensis",
+      "field": {
+        "hybrid": {
+          "rank_in_six": 1,
+          "first_id": "description:velociraptor-mongoliensis:pbdb:54554"
+        },
+        "keyword": {
+          "rank_in_six": 1,
+          "first_id": "description:velociraptor-mongoliensis:pbdb:54554"
+        },
+        "semantic": {
+          "rank_in_six": null,
+          "first_id": "taxon:baryonyx-walkeri"
+        }
+      },
+      "question": {
+        "hybrid": {
+          "rank_in_six": 1,
+          "first_id": "description:velociraptor-mongoliensis:pbdb:54554"
+        },
+        "keyword": {
+          "rank_in_six": 1,
+          "first_id": "description:velociraptor-mongoliensis:pbdb:54554"
+        },
+        "semantic": {
+          "rank_in_six": 3,
+          "first_id": "description:coelophysis-bauri:pbdb:54212"
+        }
+      }
+    },
+    {
+      "source": "pbdb:68246",
+      "specimen_field": "IVPP V.13352",
+      "target_id": "description:microraptor-gui:pbdb:68246",
+      "taxon": "microraptor-gui",
+      "field": {
+        "hybrid": {
+          "rank_in_six": 1,
+          "first_id": "description:microraptor-gui:pbdb:68246"
+        },
+        "keyword": {
+          "rank_in_six": 1,
+          "first_id": "description:microraptor-gui:pbdb:68246"
+        },
+        "semantic": {
+          "rank_in_six": null,
+          "first_id": "taxon:iguanodon-bernissartensis"
+        }
+      },
+      "question": {
+        "hybrid": {
+          "rank_in_six": 1,
+          "first_id": "description:microraptor-gui:pbdb:68246"
+        },
+        "keyword": {
+          "rank_in_six": 1,
+          "first_id": "description:microraptor-gui:pbdb:68246"
+        },
+        "semantic": {
+          "rank_in_six": 6,
+          "first_id": "description:iguanodon-bernissartensis:pbdb:58905"
+        }
+      }
+    },
+    {
+      "source": "pbdb:55488",
+      "specimen_field": "AMNH 6517",
+      "target_id": "description:oviraptor-philoceratops:pbdb:55488",
+      "taxon": "oviraptor-philoceratops",
+      "field": {
+        "hybrid": {
+          "rank_in_six": 1,
+          "first_id": "description:oviraptor-philoceratops:pbdb:55488"
+        },
+        "keyword": {
+          "rank_in_six": 1,
+          "first_id": "description:oviraptor-philoceratops:pbdb:55488"
+        },
+        "semantic": {
+          "rank_in_six": 4,
+          "first_id": "taxon:baryonyx-walkeri"
+        }
+      },
+      "question": {
+        "hybrid": {
+          "rank_in_six": 1,
+          "first_id": "description:oviraptor-philoceratops:pbdb:55488"
+        },
+        "keyword": {
+          "rank_in_six": 1,
+          "first_id": "description:oviraptor-philoceratops:pbdb:55488"
+        },
+        "semantic": {
+          "rank_in_six": 2,
+          "first_id": "description:coelophysis-bauri:pbdb:54212"
+        }
+      }
+    },
+    {
+      "source": "pbdb:53007",
+      "specimen_field": "BSP ASI 563",
+      "target_id": "description:compsognathus-longipes:pbdb:53007",
+      "taxon": "compsognathus-longipes",
+      "field": {
+        "hybrid": {
+          "rank_in_six": 1,
+          "first_id": "description:compsognathus-longipes:pbdb:53007"
+        },
+        "keyword": {
+          "rank_in_six": 1,
+          "first_id": "description:compsognathus-longipes:pbdb:53007"
+        },
+        "semantic": {
+          "rank_in_six": 1,
+          "first_id": "description:compsognathus-longipes:pbdb:53007"
+        }
+      },
+      "question": {
+        "hybrid": {
+          "rank_in_six": 1,
+          "first_id": "description:compsognathus-longipes:pbdb:53007"
+        },
+        "keyword": {
+          "rank_in_six": 1,
+          "first_id": "description:compsognathus-longipes:pbdb:53007"
+        },
+        "semantic": {
+          "rank_in_six": 2,
+          "first_id": "description:baryonyx-walkeri:pbdb:53370"
+        }
+      }
+    },
+    {
+      "source": "pbdb:56319",
+      "specimen_field": "NMC 5600",
+      "target_id": "description:albertosaurus-sarcophagus:pbdb:56319",
+      "taxon": "albertosaurus-sarcophagus",
+      "field": {
+        "hybrid": {
+          "rank_in_six": 1,
+          "first_id": "description:albertosaurus-sarcophagus:pbdb:56319"
+        },
+        "keyword": {
+          "rank_in_six": 1,
+          "first_id": "description:albertosaurus-sarcophagus:pbdb:56319"
+        },
+        "semantic": {
+          "rank_in_six": null,
+          "first_id": "taxon:oviraptor-philoceratops"
+        }
+      },
+      "question": {
+        "hybrid": {
+          "rank_in_six": 1,
+          "first_id": "description:albertosaurus-sarcophagus:pbdb:56319"
+        },
+        "keyword": {
+          "rank_in_six": 1,
+          "first_id": "description:albertosaurus-sarcophagus:pbdb:56319"
+        },
+        "semantic": {
+          "rank_in_six": 6,
+          "first_id": "description:oviraptor-philoceratops:pbdb:55488"
+        }
+      }
+    },
+    {
+      "source": "pbdb:230947",
+      "specimen_field": "ZCDM V5000",
+      "target_id": "description:yutyrannus-huali:pbdb:230947",
+      "taxon": "yutyrannus-huali",
+      "field": {
+        "hybrid": {
+          "rank_in_six": 1,
+          "first_id": "description:yutyrannus-huali:pbdb:230947"
+        },
+        "keyword": {
+          "rank_in_six": 1,
+          "first_id": "description:yutyrannus-huali:pbdb:230947"
+        },
+        "semantic": {
+          "rank_in_six": 2,
+          "first_id": "taxon:oviraptor-philoceratops"
+        }
+      },
+      "question": {
+        "hybrid": {
+          "rank_in_six": 1,
+          "first_id": "description:yutyrannus-huali:pbdb:230947"
+        },
+        "keyword": {
+          "rank_in_six": 1,
+          "first_id": "description:yutyrannus-huali:pbdb:230947"
+        },
+        "semantic": {
+          "rank_in_six": 2,
+          "first_id": "description:oviraptor-philoceratops:pbdb:55488"
+        }
+      }
+    },
+    {
+      "source": "pbdb:64122",
+      "specimen_field": "IVPP 84019",
+      "target_id": "description:monolophosaurus-jiangi:pbdb:64122",
+      "taxon": "monolophosaurus-jiangi",
+      "field": {
+        "hybrid": {
+          "rank_in_six": 1,
+          "first_id": "description:monolophosaurus-jiangi:pbdb:64122"
+        },
+        "keyword": {
+          "rank_in_six": 1,
+          "first_id": "description:monolophosaurus-jiangi:pbdb:64122"
+        },
+        "semantic": {
+          "rank_in_six": null,
+          "first_id": "taxon:baryonyx-walkeri"
+        }
+      },
+      "question": {
+        "hybrid": {
+          "rank_in_six": 1,
+          "first_id": "description:monolophosaurus-jiangi:pbdb:64122"
+        },
+        "keyword": {
+          "rank_in_six": 1,
+          "first_id": "description:monolophosaurus-jiangi:pbdb:64122"
+        },
+        "semantic": {
+          "rank_in_six": 4,
+          "first_id": "description:iguanodon-bernissartensis:pbdb:58905"
+        }
+      }
+    },
+    {
+      "source": "pbdb:54541",
+      "specimen_field": "MUCPv-CH 1",
+      "target_id": "description:giganotosaurus-carolinii:pbdb:54541",
+      "taxon": "giganotosaurus-carolinii",
+      "field": {
+        "hybrid": {
+          "rank_in_six": 1,
+          "first_id": "description:giganotosaurus-carolinii:pbdb:54541"
+        },
+        "keyword": {
+          "rank_in_six": 1,
+          "first_id": "description:giganotosaurus-carolinii:pbdb:54541"
+        },
+        "semantic": {
+          "rank_in_six": 2,
+          "first_id": "taxon:oviraptor-philoceratops"
+        }
+      },
+      "question": {
+        "hybrid": {
+          "rank_in_six": 1,
+          "first_id": "description:giganotosaurus-carolinii:pbdb:54541"
+        },
+        "keyword": {
+          "rank_in_six": 1,
+          "first_id": "description:giganotosaurus-carolinii:pbdb:54541"
+        },
+        "semantic": {
+          "rank_in_six": 3,
+          "first_id": "description:monolophosaurus-jiangi:pbdb:64122"
+        }
+      }
+    },
+    {
+      "source": "pbdb:55482",
+      "specimen_field": "OMNH 10146 (= MUO 8-0-S9)",
+      "target_id": "description:acrocanthosaurus-atokensis:pbdb:55482",
+      "taxon": "acrocanthosaurus-atokensis",
+      "field": {
+        "hybrid": {
+          "rank_in_six": 1,
+          "first_id": "description:acrocanthosaurus-atokensis:pbdb:55482"
+        },
+        "keyword": {
+          "rank_in_six": 1,
+          "first_id": "description:acrocanthosaurus-atokensis:pbdb:55482"
+        },
+        "semantic": {
+          "rank_in_six": null,
+          "first_id": "description:coelophysis-bauri:pbdb:54212"
+        }
+      },
+      "question": {
+        "hybrid": {
+          "rank_in_six": 1,
+          "first_id": "description:acrocanthosaurus-atokensis:pbdb:55482"
+        },
+        "keyword": {
+          "rank_in_six": 1,
+          "first_id": "description:acrocanthosaurus-atokensis:pbdb:55482"
+        },
+        "semantic": {
+          "rank_in_six": null,
+          "first_id": "description:coelophysis-bauri:pbdb:54212"
+        }
+      }
+    },
+    {
+      "source": "pbdb:170754",
+      "specimen_field": "MCCM-LH 6666",
+      "target_id": "description:concavenator-corcovatus:pbdb:170754",
+      "taxon": "concavenator-corcovatus",
+      "field": {
+        "hybrid": {
+          "rank_in_six": 1,
+          "first_id": "description:concavenator-corcovatus:pbdb:170754"
+        },
+        "keyword": {
+          "rank_in_six": 1,
+          "first_id": "description:concavenator-corcovatus:pbdb:170754"
+        },
+        "semantic": {
+          "rank_in_six": 4,
+          "first_id": "taxon:megalosaurus-bucklandii"
+        }
+      },
+      "question": {
+        "hybrid": {
+          "rank_in_six": 1,
+          "first_id": "description:concavenator-corcovatus:pbdb:170754"
+        },
+        "keyword": {
+          "rank_in_six": 1,
+          "first_id": "description:concavenator-corcovatus:pbdb:170754"
+        },
+        "semantic": {
+          "rank_in_six": 3,
+          "first_id": "description:baryonyx-walkeri:pbdb:53370"
+        }
+      }
+    },
+    {
+      "source": "pbdb:52962",
+      "specimen_field": "USNM 4834 (formerly YPM 1930)",
+      "target_id": "description:allosaurus-fragilis:pbdb:52962",
+      "taxon": "allosaurus-fragilis",
+      "field": {
+        "hybrid": {
+          "rank_in_six": 1,
+          "first_id": "description:allosaurus-fragilis:pbdb:52962"
+        },
+        "keyword": {
+          "rank_in_six": 1,
+          "first_id": "description:allosaurus-fragilis:pbdb:52962"
+        },
+        "semantic": {
+          "rank_in_six": 5,
+          "first_id": "field:tyrannosaurus-rex:temporalRange:1.4.0"
+        }
+      },
+      "question": {
+        "hybrid": {
+          "rank_in_six": 1,
+          "first_id": "description:allosaurus-fragilis:pbdb:52962"
+        },
+        "keyword": {
+          "rank_in_six": 1,
+          "first_id": "description:allosaurus-fragilis:pbdb:52962"
+        },
+        "semantic": {
+          "rank_in_six": null,
+          "first_id": "description:psittacosaurus-mongoliensis:pbdb:52831"
+        }
+      }
+    },
+    {
+      "source": "pbdb:53368",
+      "specimen_field": "MNN GDF 500",
+      "target_id": "description:suchomimus-tenerensis:pbdb:53368",
+      "taxon": "suchomimus-tenerensis",
+      "field": {
+        "hybrid": {
+          "rank_in_six": 1,
+          "first_id": "description:suchomimus-tenerensis:pbdb:53368"
+        },
+        "keyword": {
+          "rank_in_six": 1,
+          "first_id": "description:suchomimus-tenerensis:pbdb:53368"
+        },
+        "semantic": {
+          "rank_in_six": null,
+          "first_id": "taxon:megalosaurus-bucklandii"
+        }
+      },
+      "question": {
+        "hybrid": {
+          "rank_in_six": 1,
+          "first_id": "description:suchomimus-tenerensis:pbdb:53368"
+        },
+        "keyword": {
+          "rank_in_six": 1,
+          "first_id": "description:suchomimus-tenerensis:pbdb:53368"
+        },
+        "semantic": {
+          "rank_in_six": 6,
+          "first_id": "description:megalosaurus-bucklandii:pbdb:53025"
+        }
+      }
+    },
+    {
+      "source": "pbdb:53370",
+      "specimen_field": "BMNH R9951",
+      "target_id": "description:baryonyx-walkeri:pbdb:53370",
+      "taxon": "baryonyx-walkeri",
+      "field": {
+        "hybrid": {
+          "rank_in_six": 1,
+          "first_id": "description:baryonyx-walkeri:pbdb:53370"
+        },
+        "keyword": {
+          "rank_in_six": 1,
+          "first_id": "description:baryonyx-walkeri:pbdb:53370"
+        },
+        "semantic": {
+          "rank_in_six": 2,
+          "first_id": "taxon:baryonyx-walkeri"
+        }
+      },
+      "question": {
+        "hybrid": {
+          "rank_in_six": 1,
+          "first_id": "description:baryonyx-walkeri:pbdb:53370"
+        },
+        "keyword": {
+          "rank_in_six": 1,
+          "first_id": "description:baryonyx-walkeri:pbdb:53370"
+        },
+        "semantic": {
+          "rank_in_six": 2,
+          "first_id": "description:coelophysis-bauri:pbdb:54212"
+        }
+      }
+    },
+    {
+      "source": "pbdb:53372",
+      "specimen_field": "BSP 1915",
+      "target_id": "description:spinosaurus-aegyptiacus:pbdb:53372",
+      "taxon": "spinosaurus-aegyptiacus",
+      "field": {
+        "hybrid": {
+          "rank_in_six": 1,
+          "first_id": "description:spinosaurus-aegyptiacus:pbdb:53372"
+        },
+        "keyword": {
+          "rank_in_six": 1,
+          "first_id": "description:spinosaurus-aegyptiacus:pbdb:53372"
+        },
+        "semantic": {
+          "rank_in_six": null,
+          "first_id": "description:baryonyx-walkeri:pbdb:53370"
+        }
+      },
+      "question": {
+        "hybrid": {
+          "rank_in_six": 1,
+          "first_id": "description:spinosaurus-aegyptiacus:pbdb:53372"
+        },
+        "keyword": {
+          "rank_in_six": 1,
+          "first_id": "description:spinosaurus-aegyptiacus:pbdb:53372"
+        },
+        "semantic": {
+          "rank_in_six": null,
+          "first_id": "description:baryonyx-walkeri:pbdb:53370"
+        }
+      }
+    },
+    {
+      "source": "pbdb:53025",
+      "specimen_field": "OUMNH J.13505 (lectotype)",
+      "target_id": "description:megalosaurus-bucklandii:pbdb:53025",
+      "taxon": "megalosaurus-bucklandii",
+      "field": {
+        "hybrid": {
+          "rank_in_six": 1,
+          "first_id": "description:megalosaurus-bucklandii:pbdb:53025"
+        },
+        "keyword": {
+          "rank_in_six": 1,
+          "first_id": "description:megalosaurus-bucklandii:pbdb:53025"
+        },
+        "semantic": {
+          "rank_in_six": 4,
+          "first_id": "description:deinonychus-antirrhopus:pbdb:54555"
+        }
+      },
+      "question": {
+        "hybrid": {
+          "rank_in_six": 1,
+          "first_id": "description:megalosaurus-bucklandii:pbdb:53025"
+        },
+        "keyword": {
+          "rank_in_six": 1,
+          "first_id": "description:megalosaurus-bucklandii:pbdb:53025"
+        },
+        "semantic": {
+          "rank_in_six": 3,
+          "first_id": "description:deinonychus-antirrhopus:pbdb:54555"
+        }
+      }
+    },
+    {
+      "source": "pbdb:55479",
+      "specimen_field": "UCMP 37302",
+      "target_id": "description:dilophosaurus-wetherilli:pbdb:55479",
+      "taxon": "dilophosaurus-wetherilli",
+      "field": {
+        "hybrid": {
+          "rank_in_six": 1,
+          "first_id": "description:dilophosaurus-wetherilli:pbdb:55479"
+        },
+        "keyword": {
+          "rank_in_six": 1,
+          "first_id": "description:dilophosaurus-wetherilli:pbdb:55479"
+        },
+        "semantic": {
+          "rank_in_six": null,
+          "first_id": "taxon:baryonyx-walkeri"
+        }
+      },
+      "question": {
+        "hybrid": {
+          "rank_in_six": 1,
+          "first_id": "description:dilophosaurus-wetherilli:pbdb:55479"
+        },
+        "keyword": {
+          "rank_in_six": 1,
+          "first_id": "description:dilophosaurus-wetherilli:pbdb:55479"
+        },
+        "semantic": {
+          "rank_in_six": null,
+          "first_id": "description:pachyrhinosaurus-canadensis:pbdb:66023"
+        }
+      }
+    },
+    {
+      "source": "pbdb:54212",
+      "specimen_field": "AMNH 2722, 7224 (neotype)",
+      "target_id": "description:coelophysis-bauri:pbdb:54212",
+      "taxon": "coelophysis-bauri",
+      "field": {
+        "hybrid": {
+          "rank_in_six": 1,
+          "first_id": "description:coelophysis-bauri:pbdb:54212"
+        },
+        "keyword": {
+          "rank_in_six": 1,
+          "first_id": "description:coelophysis-bauri:pbdb:54212"
+        },
+        "semantic": {
+          "rank_in_six": 1,
+          "first_id": "description:coelophysis-bauri:pbdb:54212"
+        }
+      },
+      "question": {
+        "hybrid": {
+          "rank_in_six": 1,
+          "first_id": "description:coelophysis-bauri:pbdb:54212"
+        },
+        "keyword": {
+          "rank_in_six": 1,
+          "first_id": "description:coelophysis-bauri:pbdb:54212"
+        },
+        "semantic": {
+          "rank_in_six": 1,
+          "first_id": "description:coelophysis-bauri:pbdb:54212"
+        }
+      }
+    }
+  ]
+}

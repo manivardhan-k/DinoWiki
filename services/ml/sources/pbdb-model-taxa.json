@@ -1,0 +1,35 @@
+{
+  "data_provider": "The Paleobiology Database",
+  "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "access_date": "2026-12-12",
+  "records": [
+    {
+      "accepted_name": "Brontosaurus excelsus",
+      "accepted_no": "52982",
+      "genus": "Brontosaurus",
+      "diet": "herbivore",
+      "diet_basis": "Sauropoda"
+    },
+    {
+      "accepted_name": "Borealopelta markmitchelli",
+      "accepted_no": "372000",
+      "genus": "Borealopelta",
+      "diet": "herbivore",
+      "diet_basis": "Ornithischia"
+    },
+    {
+      "accepted_name": "Styracosaurus albertensis",
+      "accepted_no": "56144",
+      "genus": "Styracosaurus",
+      "diet": "herbivore",
+      "diet_basis": "Ceratopsia"
+    },
+    {
+      "accepted_name": "Mussaurus patagonicus",
+      "accepted_no": "66682",
+      "genus": "Mussaurus",
+      "diet": null,
+      "diet_basis": null
+    }
+  ]
+}

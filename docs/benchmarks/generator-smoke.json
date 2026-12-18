@@ -1,0 +1,38 @@
+{
+  "model": "qwen3:4b",
+  "digest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+  "corpus_version": "d88fb943d87ead50315e3a1fd5f5dd4ec83d6cba37228512241dbab54d5adf04",
+  "cases": [
+    {
+      "query": "Were tyrannosaur scales preserved everywhere?",
+      "expected_claim": "trex-scaled-skin",
+      "generator_called": true,
+      "outcome": "extractive_fallback",
+      "elapsed_ms": 9533.2,
+      "validated_segments": 0
+    },
+    {
+      "query": "Did horns prove combat?",
+      "expected_claim": "triceratops-horn-use",
+      "generator_called": true,
+      "outcome": "validated_candidate",
+      "elapsed_ms": 4296.6,
+      "validated_segments": 1
+    },
+    {
+      "query": "Do we know the original color of T. rex?",
+      "expected_claim": "trex-color-unknown",
+      "generator_called": true,
+      "outcome": "extractive_fallback",
+      "elapsed_ms": 2950.8,
+      "validated_segments": 0
+    },
+    {
+      "query": "What is known about Velociraptor skin?",
+      "expected_claim": null,
+      "generator_called": false,
+      "outcome": "insufficient_evidence",
+      "validated_segments": 0
+    }
+  ]
+}

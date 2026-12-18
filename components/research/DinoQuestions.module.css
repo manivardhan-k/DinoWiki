@@ -1,0 +1,32 @@
+.questions {
+  margin: 0;
+  color: var(--ink);
+}
+.questions h2 {
+  font-size: 1.45rem;
+  font-weight: 650;
+  line-height: 1.16;
+  letter-spacing: -.025em;
+  margin: 0 0 var(--space-3);
+}
+.questions details {
+  padding: 0;
+  border-top: 1px solid var(--line);
+}
+.questions details:last-child { border-bottom: 1px solid var(--line); }
+.questions summary {
+  min-height: 2.75rem;
+  padding: var(--space-3) 0;
+  font-size: .92rem;
+  font-weight: 580;
+  cursor: pointer;
+}
+.questions summary:hover { color: var(--accent); }
+.questions p, .questions ul {
+  margin: 0 0 var(--space-3);
+  font-size: .92rem;
+  line-height: 1.55;
+}
+.questions ul { padding-inline-start: 1.15rem; }
+.questions li + li { margin-top: .35rem; }
+.questions a { text-decoration: underline; text-underline-offset: .16em; }

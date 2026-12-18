@@ -1,0 +1,656 @@
+{
+  "mussaurus-patagonicus": {
+    "period": "Early Jurassic",
+    "group": "sauropodomorph",
+    "sites": [
+      {
+        "place": "Laguna Colorada, Santa Cruz, Patagonia",
+        "countryCode": "AR",
+        "occurrence": 513573
+      }
+    ]
+  },
+  "brontosaurus-excelsus": {
+    "period": "Late Jurassic",
+    "group": "sauropod",
+    "sites": [
+      {
+        "place": "Como Bluff, Wyoming",
+        "countryCode": "US",
+        "occurrence": 408830
+      },
+      {
+        "place": "Riggs Quarry, Fruita, Colorado",
+        "countryCode": "US",
+        "occurrence": 384369
+      }
+    ]
+  },
+  "borealopelta-markmitchelli": {
+    "period": "Early Cretaceous",
+    "group": "nodosaur",
+    "sites": [
+      {
+        "place": "Suncor Millennium Mine, Alberta",
+        "countryCode": "CA",
+        "occurrence": 1407041
+      }
+    ]
+  },
+  "styracosaurus-albertensis": {
+    "period": "Late Cretaceous",
+    "group": "horned",
+    "sites": [
+      {
+        "place": "Styracosaurus bonebed, Dinosaur Park Formation, Alberta",
+        "countryCode": "CA",
+        "occurrence": 221280
+      }
+    ]
+  },
+  "tyrannosaurus-rex": {
+    "period": "Late Cretaceous",
+    "group": "tyrannosaur",
+    "sites": [
+      {
+        "place": "Sieber Ranch, Montana",
+        "countryCode": "US",
+        "occurrence": 487593
+      },
+      {
+        "place": "Knudsen’s Coulee, Alberta",
+        "countryCode": "CA",
+        "occurrence": 139292
+      }
+    ]
+  },
+  "triceratops-horridus": {
+    "period": "Late Cretaceous",
+    "group": "horned",
+    "sites": [
+      {
+        "place": "Buck Creek, Niobrara County, Wyoming",
+        "countryCode": "US",
+        "occurrence": 465691
+      },
+      {
+        "place": "Hell Creek Formation, North Dakota",
+        "countryCode": "US",
+        "occurrence": 457968
+      }
+    ]
+  },
+  "velociraptor-mongoliensis": {
+    "period": "Late Cretaceous",
+    "group": "raptor",
+    "sites": [
+      {
+        "place": "Shabarakh Usu, Gobi Desert",
+        "countryCode": "MN",
+        "occurrence": 1244252
+      }
+    ]
+  },
+  "deinonychus-antirrhopus": {
+    "period": "Early Cretaceous",
+    "group": "raptor",
+    "sites": [
+      {
+        "place": "Edwards Ranch, Montana",
+        "countryCode": "US",
+        "occurrence": 499688
+      }
+    ]
+  },
+  "spinosaurus-aegyptiacus": {
+    "period": "Late Cretaceous",
+    "group": "spinosaur",
+    "sites": [
+      {
+        "place": "Gebel el Dist, Bahariya Oasis",
+        "countryCode": "EG",
+        "occurrence": 259976
+      },
+      {
+        "place": "Bou Laalou, Kem Kem region",
+        "countryCode": "MA",
+        "occurrence": 1243979
+      }
+    ]
+  },
+  "dilophosaurus-wetherilli": {
+    "period": "Early Jurassic",
+    "group": "theropod",
+    "sites": [
+      {
+        "place": "Dilophosaurus Quarry, Arizona",
+        "countryCode": "US",
+        "occurrence": 1528638
+      }
+    ]
+  },
+  "allosaurus-fragilis": {
+    "period": "Late Jurassic",
+    "group": "theropod",
+    "sites": [
+      {
+        "place": "Garden Park, Colorado",
+        "countryCode": "US",
+        "occurrence": 408087
+      }
+    ]
+  },
+  "carnotaurus-sastrei": {
+    "period": "Late Cretaceous",
+    "group": "theropod",
+    "sites": [
+      {
+        "place": "Estancia Pocho Sastre, Chubut",
+        "countryCode": "AR",
+        "occurrence": 263808
+      }
+    ]
+  },
+  "stegosaurus-stenops": {
+    "period": "Late Jurassic",
+    "group": "stegosaur",
+    "sites": [
+      {
+        "place": "Garden Park, Colorado",
+        "countryCode": "US",
+        "occurrence": 408082
+      }
+    ]
+  },
+  "ankylosaurus-magniventris": {
+    "period": "Late Cretaceous",
+    "group": "ankylosaur",
+    "sites": [
+      {
+        "place": "Gilbert Creek, Montana",
+        "countryCode": "US",
+        "occurrence": 139340
+      },
+      {
+        "place": "Red Deer River, Alberta",
+        "countryCode": "CA",
+        "occurrence": 464519
+      }
+    ]
+  },
+  "parasaurolophus-walkeri": {
+    "period": "Late Cretaceous",
+    "group": "duckbill",
+    "sites": [
+      {
+        "place": "Sand Creek, Alberta",
+        "countryCode": "CA",
+        "occurrence": 467016
+      }
+    ]
+  },
+  "edmontosaurus-annectens": {
+    "period": "Late Cretaceous",
+    "group": "duckbill",
+    "sites": [
+      {
+        "place": "Hanson Ranch, Wyoming",
+        "countryCode": "US",
+        "occurrence": 280099
+      },
+      {
+        "place": "Frenchman Formation, Saskatchewan",
+        "countryCode": "CA",
+        "occurrence": 1622294
+      }
+    ]
+  },
+  "brachiosaurus-altithorax": {
+    "period": "Late Jurassic",
+    "group": "sauropod",
+    "sites": [
+      {
+        "place": "Riggs Quarry, near Fruita, Colorado",
+        "countryCode": "US",
+        "occurrence": 541715
+      }
+    ]
+  },
+  "diplodocus-carnegii": {
+    "period": "Late Jurassic",
+    "group": "sauropod",
+    "sites": [
+      {
+        "place": "Sheep Creek, Wyoming",
+        "countryCode": "US",
+        "occurrence": 557969
+      }
+    ]
+  },
+  "microraptor-gui": {
+    "period": "Early Cretaceous",
+    "group": "raptor",
+    "sites": [
+      {
+        "place": "Dapingfang, Liaoning",
+        "countryCode": "CN",
+        "occurrence": 536667
+      }
+    ]
+  },
+  "yutyrannus-huali": {
+    "period": "Early Cretaceous",
+    "group": "tyrannosaur",
+    "sites": [
+      {
+        "place": "Batuyingzi, Liaoning",
+        "countryCode": "CN",
+        "occurrence": 1032618
+      }
+    ]
+  },
+  "apatosaurus-ajax": {
+    "period": "Late Jurassic",
+    "group": "sauropod",
+    "sites": [
+      {
+        "place": "Lakes Quarry, Morrison, Colorado",
+        "countryCode": "US",
+        "occurrence": 408913
+      }
+    ]
+  },
+  "archaeopteryx-lithographica": {
+    "period": "Late Jurassic",
+    "group": "earlyBird",
+    "sites": [
+      {
+        "place": "Solnhofen, Bavaria",
+        "countryCode": "DE",
+        "occurrence": 989838
+      }
+    ]
+  },
+  "argentinosaurus-huinculensis": {
+    "period": "Cretaceous",
+    "group": "sauropod",
+    "sites": [
+      {
+        "place": "Las Overas, Neuquén",
+        "countryCode": "AR",
+        "occurrence": 513500
+      }
+    ]
+  },
+  "baryonyx-walkeri": {
+    "period": "Early Cretaceous",
+    "group": "spinosaur",
+    "sites": [
+      {
+        "place": "Smokejacks Brickworks, Surrey, England",
+        "countryCode": "UK",
+        "occurrence": 459067
+      }
+    ]
+  },
+  "ceratosaurus-nasicornis": {
+    "period": "Late Jurassic",
+    "group": "theropod",
+    "sites": [
+      {
+        "place": "Garden Park, Colorado",
+        "countryCode": "US",
+        "occurrence": 408081
+      }
+    ]
+  },
+  "coelophysis-bauri": {
+    "period": "Late Triassic",
+    "group": "theropod",
+    "sites": [
+      {
+        "place": "Ghost Ranch, New Mexico",
+        "countryCode": "US",
+        "occurrence": 483867
+      }
+    ]
+  },
+  "compsognathus-longipes": {
+    "period": "Late Jurassic",
+    "group": "theropod",
+    "sites": [
+      {
+        "place": "Kapfelberg, Bavaria",
+        "countryCode": "DE",
+        "occurrence": 557162
+      },
+      {
+        "place": "Canjuers, Var",
+        "countryCode": "FR",
+        "occurrence": 372429
+      }
+    ]
+  },
+  "corythosaurus-casuarius": {
+    "period": "Late Cretaceous",
+    "group": "duckbill",
+    "sites": [
+      {
+        "place": "Berry Creek, Alberta",
+        "countryCode": "CA",
+        "occurrence": 517537
+      }
+    ]
+  },
+  "deinocheirus-mirificus": {
+    "period": "Late Cretaceous",
+    "group": "ostrichLike",
+    "sites": [
+      {
+        "place": "Altan Ula, Gobi Desert",
+        "countryCode": "MN",
+        "occurrence": 403400
+      }
+    ]
+  },
+  "dreadnoughtus-schrani": {
+    "period": "Late Cretaceous",
+    "group": "sauropod",
+    "sites": [
+      {
+        "place": "Río La Leona valley, Santa Cruz",
+        "countryCode": "AR",
+        "occurrence": 1227130
+      }
+    ]
+  },
+  "gallimimus-bullatus": {
+    "period": "Late Cretaceous",
+    "group": "ostrichLike",
+    "sites": [
+      {
+        "place": "Tsagan Hushu, Gobi Desert",
+        "countryCode": "MN",
+        "occurrence": 403444
+      }
+    ]
+  },
+  "giganotosaurus-carolinii": {
+    "period": "Cretaceous",
+    "group": "theropod",
+    "sites": [
+      {
+        "place": "Near Villa El Chocón, Neuquén",
+        "countryCode": "AR",
+        "occurrence": 297301
+      }
+    ]
+  },
+  "herrerasaurus-ischigualastensis": {
+    "period": "Late Triassic",
+    "group": "earlyDinosaur",
+    "sites": [
+      {
+        "place": "Valle Pintado, San Juan",
+        "countryCode": "AR",
+        "occurrence": 518726
+      }
+    ]
+  },
+  "iguanodon-bernissartensis": {
+    "period": "Early Cretaceous",
+    "group": "ornithopod",
+    "sites": [
+      {
+        "place": "Sainte-Barbe coal mine, Bernissart",
+        "countryCode": "BE",
+        "occurrence": 219965
+      },
+      {
+        "place": "Brilon-Nehden, North Rhine-Westphalia",
+        "countryCode": "DE",
+        "occurrence": 220226
+      },
+      {
+        "place": "Tejería Beltrán, Morella",
+        "countryCode": "ES",
+        "occurrence": 458319
+      },
+      {
+        "place": "Sandown Bay, Isle of Wight, England",
+        "countryCode": "UK",
+        "occurrence": 518407
+      }
+    ]
+  },
+  "maiasaura-peeblesorum": {
+    "period": "Late Cretaceous",
+    "group": "duckbill",
+    "sites": [
+      {
+        "place": "Willow Creek Anticline, Montana",
+        "countryCode": "US",
+        "occurrence": 280542
+      }
+    ]
+  },
+  "megalosaurus-bucklandii": {
+    "period": "Middle Jurassic",
+    "group": "theropod",
+    "sites": [
+      {
+        "place": "Stonesfield, Oxfordshire, England",
+        "countryCode": "UK",
+        "occurrence": 566820
+      }
+    ]
+  },
+  "monolophosaurus-jiangi": {
+    "period": "Middle Jurassic",
+    "group": "theropod",
+    "sites": [
+      {
+        "place": "Jiangjunmiao, Xinjiang",
+        "countryCode": "CN",
+        "occurrence": 471767
+      }
+    ]
+  },
+  "oviraptor-philoceratops": {
+    "period": "Late Cretaceous",
+    "group": "beaked",
+    "sites": [
+      {
+        "place": "Shabarakh Usu, Gobi Desert",
+        "countryCode": "MN",
+        "occurrence": 1244254
+      }
+    ]
+  },
+  "pachycephalosaurus-wyomingensis": {
+    "period": "Late Cretaceous",
+    "group": "domeHead",
+    "sites": [
+      {
+        "place": "Hell Creek Formation, Garfield County, Montana",
+        "countryCode": "US",
+        "occurrence": 519910
+      }
+    ]
+  },
+  "plateosaurus-trossingensis": {
+    "period": "Late Triassic",
+    "group": "sauropodomorph",
+    "sites": [
+      {
+        "place": "Trossingen, Baden-Württemberg",
+        "countryCode": "DE",
+        "occurrence": 220082
+      },
+      {
+        "place": "Gruhalde quarry, Frick",
+        "countryCode": "CH",
+        "occurrence": 220070
+      }
+    ]
+  },
+  "protoceratops-andrewsi": {
+    "period": "Late Cretaceous",
+    "group": "ceratopsian",
+    "sites": [
+      {
+        "place": "Shabarakh Usu, Gobi Desert",
+        "countryCode": "MN",
+        "occurrence": 465794
+      }
+    ]
+  },
+  "psittacosaurus-mongoliensis": {
+    "period": "Early Cretaceous",
+    "group": "ceratopsian",
+    "sites": [
+      {
+        "place": "Red Mesa, Artsa Bogdo",
+        "countryCode": "MN",
+        "occurrence": 487449
+      },
+      {
+        "place": "Meileyingzi, Liaoning",
+        "countryCode": "CN",
+        "occurrence": 517526
+      }
+    ]
+  },
+  "suchomimus-tenerensis": {
+    "period": "Early Cretaceous",
+    "group": "spinosaur",
+    "sites": [
+      {
+        "place": "Gadoufaoua, Ténéré Desert",
+        "countryCode": "NE",
+        "occurrence": 571960
+      }
+    ]
+  },
+  "therizinosaurus-cheloniformis": {
+    "period": "Late Cretaceous",
+    "group": "therizinosaur",
+    "sites": [
+      {
+        "place": "Khermin Tsav, Gobi Desert",
+        "countryCode": "MN",
+        "occurrence": 1333017
+      }
+    ]
+  },
+  "torosaurus-latus": {
+    "period": "Late Cretaceous",
+    "group": "horned",
+    "sites": [
+      {
+        "place": "Lightning Creek, Niobrara County, Wyoming",
+        "countryCode": "US",
+        "occurrence": 465723
+      }
+    ]
+  },
+  "utahraptor-ostrommaysi": {
+    "period": "Early Cretaceous",
+    "group": "raptor",
+    "sites": [
+      {
+        "place": "Gaston Quarry, Utah",
+        "countryCode": "US",
+        "occurrence": 284147
+      }
+    ]
+  },
+  "acrocanthosaurus-atokensis": {
+    "period": "Early Cretaceous",
+    "group": "theropod",
+    "sites": [
+      {
+        "place": "Cochran farm, Oklahoma",
+        "countryCode": "US",
+        "occurrence": 260042
+      }
+    ]
+  },
+  "albertosaurus-sarcophagus": {
+    "period": "Late Cretaceous",
+    "group": "tyrannosaur",
+    "sites": [
+      {
+        "place": "Kneehills Creek, Alberta",
+        "countryCode": "CA",
+        "occurrence": 139258
+      }
+    ]
+  },
+  "amargasaurus-cazaui": {
+    "period": "Early Cretaceous",
+    "group": "sauropod",
+    "sites": [
+      {
+        "place": "La Amarga, Neuquén",
+        "countryCode": "AR",
+        "occurrence": 150240
+      }
+    ]
+  },
+  "concavenator-corcovatus": {
+    "period": "Early Cretaceous",
+    "group": "theropod",
+    "sites": [
+      {
+        "place": "Las Hoyas, Cuenca",
+        "countryCode": "ES",
+        "occurrence": 883034
+      }
+    ]
+  },
+  "kentrosaurus-aethiopicus": {
+    "period": "Late Jurassic",
+    "group": "stegosaur",
+    "sites": [
+      {
+        "place": "Tendaguru, Lindi Region",
+        "countryCode": "TZ",
+        "occurrence": 475241
+      }
+    ]
+  },
+  "nothronychus-graffami": {
+    "period": "Late Cretaceous",
+    "group": "therizinosaur",
+    "sites": [
+      {
+        "place": "Big Water, Utah",
+        "countryCode": "US",
+        "occurrence": 632008
+      }
+    ]
+  },
+  "pachyrhinosaurus-canadensis": {
+    "period": "Late Cretaceous",
+    "group": "horned",
+    "sites": [
+      {
+        "place": "Little Bow River, Alberta",
+        "countryCode": "CA",
+        "occurrence": 604286
+      }
+    ]
+  },
+  "shantungosaurus-giganteus": {
+    "period": "Late Cretaceous",
+    "group": "duckbill",
+    "sites": [
+      {
+        "place": "Longgujian Quarry, Shandong",
+        "countryCode": "CN",
+        "occurrence": 546026
+      }
+    ]
+  }
+}

@@ -1,0 +1,44 @@
+name: Verify DinoWiki
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    env:
+      NEXT_TELEMETRY_DISABLED: "1"
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 26
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - run: npm ci
+      - run: npm run check
+      - run: ./node_modules/.bin/tsc --noEmit
+      - run: python -m pip install uv==0.11.6
+      - name: Verify reader scores and rebuild pinned research inputs
+        working-directory: services/ml
+        run: |
+          python -m evaluation.score_reader --check
+          set -e
+          uv sync --locked
+          .venv/bin/python -m dinowiki_ml.corpus
+          .venv/bin/python -m dinowiki_ml.corpus --catalog
+          for model in minilm bge; do
+            .venv/bin/python -m dinowiki_ml.embeddings provision "$model"
+            .venv/bin/python -m dinowiki_ml.embeddings build "$model"
+            .venv/bin/python -m dinowiki_ml.embeddings build "$model" --catalog
+          done
+          .venv/bin/python -m dinowiki_ml.papers fetch
+          .venv/bin/python -m dinowiki_ml.papers verify
+          .venv/bin/python -m dinowiki_ml.paper_passages build
+          .venv/bin/python -m dinowiki_ml.embeddings build minilm --literature
+          .venv/bin/python -m dinowiki_ml.embeddings build bge --literature
+          uv run --locked pytest

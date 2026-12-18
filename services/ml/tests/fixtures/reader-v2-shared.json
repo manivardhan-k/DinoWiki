@@ -1,0 +1,219 @@
+{
+  "purpose": "Proposed reader v2 example for development only. The resolved atlas evidence and atlas digest are real. The plan, candidate sentences, decisions and response are hand-authored examples. No model ran. Only the response object goes to the UI.",
+  "request": {
+    "query": "Did T. rex have scales, and were they blue?",
+    "request_id": "example-skin-01"
+  },
+  "internal_example": {
+    "validated_plan": {
+      "parts": [
+        {
+          "id": "p1",
+          "intent": "explain",
+          "topic": "skin",
+          "subjects": [
+            "tyrannosaurus-rex"
+          ],
+          "question_span": "Did T. rex have scales",
+          "terms": [
+            "skin",
+            "scales"
+          ],
+          "filters": {},
+          "unresolved": []
+        },
+        {
+          "id": "p2",
+          "intent": "explain",
+          "topic": "color",
+          "subjects": [
+            "tyrannosaurus-rex"
+          ],
+          "question_span": "were they blue",
+          "terms": [
+            "scale color",
+            "pigment"
+          ],
+          "filters": {
+            "body_part": "scales",
+            "proposed_color": "blue"
+          },
+          "unresolved": []
+        }
+      ]
+    },
+    "spans": [
+      {
+        "id": "s1",
+        "part_id": "p1",
+        "evidence_id": "claim:tyrannosaurus-rex:trex-scaled-skin:1.4.2",
+        "field": "text",
+        "quote": "Preserved patches from the neck, pelvic region, and tail directly support small scales in those sampled areas."
+      },
+      {
+        "id": "s2",
+        "part_id": "p2",
+        "evidence_id": "claim:tyrannosaurus-rex:trex-color-unknown:1.4.2",
+        "field": "text",
+        "quote": "Known skin impressions constrain surface texture but not the animal's original pigment"
+      }
+    ],
+    "unpublished_draft": {
+      "claims": [
+        {
+          "id": "c1",
+          "part_id": "p1",
+          "text": "Preserved T. rex skin shows small scales on parts of the neck, pelvis and tail.",
+          "supports": [
+            "s1"
+          ]
+        },
+        {
+          "id": "c2",
+          "part_id": "p2",
+          "text": "The T. rex skin impressions do not reveal the original color of the scales.",
+          "supports": [
+            "s2"
+          ]
+        }
+      ]
+    },
+    "expected_check_results": [
+      {
+        "id": "c1",
+        "verdict": "supported",
+        "addresses_part": true,
+        "retains_limits": true
+      },
+      {
+        "id": "c2",
+        "verdict": "supported",
+        "addresses_part": true,
+        "retains_limits": true
+      }
+    ],
+    "negative_controls": [
+      {
+        "change": "Replace c1 text only while retaining the genuine s1 citation.",
+        "text": "T. rex had blue stripes over its entire body.",
+        "expect": "Reject c1. The cited text only establishes scales in sampled regions. Use the relevant exact s1 excerpt and preserve c2."
+      },
+      {
+        "change": "Replace c2 text only while retaining the genuine s2 citation.",
+        "text": "T. rex scales were definitely not blue.",
+        "expect": "Reject c2. An unknown pigment does not exclude blue. Use the source statement about pigment."
+      },
+      {
+        "change": "Delete s2 and its evidence from retrieval before drafting.",
+        "expect": "Keep c1. Without equivalent color evidence, mark p2 missing and use the specific gap template. The outcome becomes partial. Never infer color uncertainty from s1 alone."
+      }
+    ]
+  },
+  "response": {
+    "version": "reader.v2",
+    "request_id": "example-skin-01",
+    "outcome": "complete",
+    "generation_used": true,
+    "versions": {
+      "atlas": "2dfebd93c997c6ffb9808116e6f4b3b82049c28c841365a055b75618d9d4f511",
+      "facts": null,
+      "literature": null
+    },
+    "parts": [
+      {
+        "id": "p1",
+        "topic": "skin",
+        "subjects": [
+          "tyrannosaurus-rex"
+        ],
+        "status": "answered",
+        "gap_code": null,
+        "blocks": [
+          {
+            "type": "claim",
+            "text": "Preserved T. rex skin shows small scales on parts of the neck, pelvis and tail.",
+            "citations": [
+              {
+                "evidence_id": "claim:tyrannosaurus-rex:trex-scaled-skin:1.4.2",
+                "field": "text",
+                "quote": "Preserved patches from the neck, pelvic region, and tail directly support small scales in those sampled areas."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "p2",
+        "topic": "color",
+        "subjects": [
+          "tyrannosaurus-rex"
+        ],
+        "status": "source_uncertain",
+        "gap_code": null,
+        "blocks": [
+          {
+            "type": "claim",
+            "text": "The T. rex skin impressions do not reveal the original color of the scales.",
+            "citations": [
+              {
+                "evidence_id": "claim:tyrannosaurus-rex:trex-color-unknown:1.4.2",
+                "field": "text",
+                "quote": "Known skin impressions constrain surface texture but not the animal's original pigment"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "evidence": [
+      {
+        "id": "claim:tyrannosaurus-rex:trex-scaled-skin:1.4.2",
+        "record_type": "claim",
+        "taxon_slug": "tyrannosaurus-rex",
+        "title": "Integument",
+        "text": "Preserved patches from the neck, pelvic region, and tail directly support small scales in those sampled areas.",
+        "href": "/taxa/tyrannosaurus-rex#claim-trex-scaled-skin",
+        "review_layer": "reviewed_dossier",
+        "record_version": "1.4.2",
+        "locator": "trex-scaled-skin",
+        "taxon_name": "Tyrannosaurus rex",
+        "publication_status": "research_available",
+        "evidence_class": "direct",
+        "confidence": "high",
+        "reviewed_at": "2026-08-11",
+        "competing_interpretation": "The fossils do not sample the whole animal, so they cannot by themselves rule out localized filamentous covering elsewhere.",
+        "references": [
+          {
+            "id": "bell-2017-tyrannosauroid-integument",
+            "title": "Tyrannosauroid integument reveals conflicting patterns of gigantism and feather evolution",
+            "url": "https://doi.org/10.1098/rsbl.2017.0092"
+          }
+        ]
+      },
+      {
+        "id": "claim:tyrannosaurus-rex:trex-color-unknown:1.4.2",
+        "record_type": "claim",
+        "taxon_slug": "tyrannosaurus-rex",
+        "title": "Color",
+        "text": "Known skin impressions constrain surface texture but not the animal's original pigment; displayed palettes must therefore be labeled plausible rather than known.",
+        "href": "/taxa/tyrannosaurus-rex#claim-trex-color-unknown",
+        "review_layer": "reviewed_dossier",
+        "record_version": "1.4.2",
+        "locator": "trex-color-unknown",
+        "taxon_name": "Tyrannosaurus rex",
+        "publication_status": "research_available",
+        "evidence_class": "plausible",
+        "confidence": "low",
+        "reviewed_at": "2026-08-11",
+        "competing_interpretation": null,
+        "references": [
+          {
+            "id": "bell-2017-tyrannosauroid-integument",
+            "title": "Tyrannosauroid integument reveals conflicting patterns of gigantism and feather evolution",
+            "url": "https://doi.org/10.1098/rsbl.2017.0092"
+          }
+        ]
+      }
+    ]
+  }
+}

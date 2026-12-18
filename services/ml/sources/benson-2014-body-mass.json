@@ -1,0 +1,353 @@
+{
+  "source_url": "https://doi.org/10.1371/journal.pbio.1001853.s011",
+  "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "accessed_at": "2026-12-12T16:44:40+00:00",
+  "workbook_sha256": "4a9b6e33b6b48199974698350f76345c130054af900c74e59f93e6fc0f10b2f1",
+  "sheet": "Mass estimates",
+  "rows": [
+    {
+      "row": 21,
+      "taxon": "Amargasaurus cazaui",
+      "mass_kg": [
+        "10737.1018554395",
+        "10737.1018554395"
+      ]
+    },
+    {
+      "row": 35,
+      "taxon": "Apatosaurus ajax",
+      "mass_kg": [
+        "33265.2839399598",
+        "33265.2839399598"
+      ]
+    },
+    {
+      "row": 59,
+      "taxon": "Brachiosaurus altithorax",
+      "mass_kg": [
+        "56254.9281943423",
+        "56254.9281943423"
+      ]
+    },
+    {
+      "row": 243,
+      "taxon": "Acrocanthosaurus atokensis",
+      "mass_kg": [
+        "3454.95357735628",
+        "3454.95357735628"
+      ]
+    },
+    {
+      "row": 248,
+      "taxon": "Albertosaurus sarcophagus",
+      "mass_kg": [
+        "2012.85797187803",
+        "2012.85797187803"
+      ]
+    },
+    {
+      "row": 253,
+      "taxon": "Allosaurus fragilis",
+      "mass_kg": [
+        "2541.81359376216",
+        "2541.81359376216"
+      ]
+    },
+    {
+      "row": 265,
+      "taxon": "Archaeopteryx lithographica",
+      "mass_kg": [
+        "0.187671255399013",
+        "0.187671255399013"
+      ]
+    },
+    {
+      "row": 266,
+      "taxon": "Archaeopteryx lithographica",
+      "mass_kg": [
+        "0.992251380018641",
+        "0.992251380018641"
+      ]
+    },
+    {
+      "row": 302,
+      "taxon": "Carnotaurus sastrei",
+      "mass_kg": [
+        "1641.82911355163",
+        "1641.82911355163"
+      ]
+    },
+    {
+      "row": 307,
+      "taxon": "Ceratosaurus nasicornis",
+      "mass_kg": [
+        "966.225424610505",
+        "966.225424610505"
+      ]
+    },
+    {
+      "row": 308,
+      "taxon": "Ceratosaurus nasicornis",
+      "mass_kg": [
+        "498.863240817374",
+        "498.863240817374"
+      ]
+    },
+    {
+      "row": 316,
+      "taxon": "Coelophysis bauri",
+      "mass_kg": [
+        "9.8235915683362",
+        "9.8235915683362"
+      ]
+    },
+    {
+      "row": 317,
+      "taxon": "Coelophysis bauri",
+      "mass_kg": [
+        "9.0420616547412",
+        "9.0420616547412"
+      ]
+    },
+    {
+      "row": 322,
+      "taxon": "Compsognathus longipes",
+      "mass_kg": [
+        "1.56762045283705",
+        "1.56762045283705"
+      ]
+    },
+    {
+      "row": 340,
+      "taxon": "Deinonychus antirrhopus",
+      "mass_kg": [
+        "96.6548716030334",
+        "96.6548716030334"
+      ]
+    },
+    {
+      "row": 347,
+      "taxon": "Dilophosaurus wetherilli",
+      "mass_kg": [
+        "348.773562529386",
+        "348.773562529386"
+      ]
+    },
+    {
+      "row": 348,
+      "taxon": "Dilophosaurus wetherilli",
+      "mass_kg": [
+        "290.047168516938",
+        "290.047168516938"
+      ]
+    },
+    {
+      "row": 381,
+      "taxon": "Gallimimus bullatus",
+      "mass_kg": [
+        "478.173964086349",
+        "478.173964086349"
+      ]
+    },
+    {
+      "row": 382,
+      "taxon": "Gallimimus bullatus",
+      "mass_kg": [
+        "462.501322120726",
+        "462.501322120726"
+      ]
+    },
+    {
+      "row": 383,
+      "taxon": "Gallimimus bullatus",
+      "mass_kg": [
+        "126.695602613272",
+        "126.695602613272"
+      ]
+    },
+    {
+      "row": 392,
+      "taxon": "Giganotosaurus carolinii",
+      "mass_kg": [
+        "6136.77071982136",
+        "6136.77071982136"
+      ]
+    },
+    {
+      "row": 407,
+      "taxon": "Herrerasaurus ischigualastensis",
+      "mass_kg": [
+        "274.19831968492",
+        "274.19831968492"
+      ]
+    },
+    {
+      "row": 479,
+      "taxon": "Megalosaurus bucklandii",
+      "mass_kg": [
+        "1441.80936380266",
+        "1441.80936380266"
+      ]
+    },
+    {
+      "row": 484,
+      "taxon": "Microraptor gui",
+      "mass_kg": [
+        "1.49944296690337",
+        "1.49944296690337"
+      ]
+    },
+    {
+      "row": 503,
+      "taxon": "Nothronychus graffami",
+      "mass_kg": [
+        "1188.92302373036",
+        "1188.92302373036"
+      ]
+    },
+    {
+      "row": 590,
+      "taxon": "Suchomimus tenerensis",
+      "mass_kg": [
+        "2905.69539132745",
+        "2905.69539132745"
+      ]
+    },
+    {
+      "row": 613,
+      "taxon": "Tyrannosaurus rex",
+      "mass_kg": [
+        "7693.65089948708",
+        "7693.65089948708"
+      ]
+    },
+    {
+      "row": 624,
+      "taxon": "Velociraptor mongoliensis",
+      "mass_kg": [
+        "15.0665698552901",
+        "15.0665698552901"
+      ]
+    },
+    {
+      "row": 626,
+      "taxon": "Velociraptor mongoliensis",
+      "mass_kg": [
+        "12.4219637530221",
+        "12.4219637530221"
+      ]
+    },
+    {
+      "row": 627,
+      "taxon": "Velociraptor mongoliensis",
+      "mass_kg": [
+        "18.8426234467765",
+        "18.8426234467765"
+      ]
+    },
+    {
+      "row": 651,
+      "taxon": "Concavenator corcovatus",
+      "mass_kg": [
+        "669.213499395859",
+        "669.213499395859"
+      ]
+    },
+    {
+      "row": 689,
+      "taxon": "Ankylosaurus magniventris",
+      "mass_kg": [
+        "4780.73914408325",
+        "4780.73914408325"
+      ]
+    },
+    {
+      "row": 743,
+      "taxon": "Edmontosaurus annectens",
+      "mass_kg": [
+        "6610.07935956202",
+        "6610.07935956202"
+      ]
+    },
+    {
+      "row": 791,
+      "taxon": "Iguanodon bernissartensis",
+      "mass_kg": [
+        "8268.264494113",
+        "8268.264494113"
+      ]
+    },
+    {
+      "row": 799,
+      "taxon": "Kentrosaurus aethiopicus",
+      "mass_kg": [
+        "1596.86021455128",
+        "1596.86021455128"
+      ]
+    },
+    {
+      "row": 821,
+      "taxon": "Maiasaura peeblesorum",
+      "mass_kg": [
+        "3656.36741873011",
+        "3656.36741873011"
+      ]
+    },
+    {
+      "row": 851,
+      "taxon": "Pachycephalosaurus wyomingensis",
+      "mass_kg": [
+        "369.900325554555",
+        "369.900325554555"
+      ]
+    },
+    {
+      "row": 852,
+      "taxon": "Pachyrhinosaurus canadensis",
+      "mass_kg": [
+        "4439.84137492328",
+        "4439.84137492328"
+      ]
+    },
+    {
+      "row": 859,
+      "taxon": "Parasaurolophus walkeri",
+      "mass_kg": [
+        "5117.57264716673",
+        "5117.57264716673"
+      ]
+    },
+    {
+      "row": 878,
+      "taxon": "Protoceratops andrewsi",
+      "mass_kg": [
+        "82.6946823379724",
+        "82.6946823379724"
+      ]
+    },
+    {
+      "row": 900,
+      "taxon": "Shantungosaurus giganteus",
+      "mass_kg": [
+        "17370.0143034224",
+        "17370.0143034224"
+      ]
+    },
+    {
+      "row": 917,
+      "taxon": "Styracosaurus albertensis",
+      "mass_kg": [
+        "4167.9057389229",
+        "4167.9057389229"
+      ]
+    },
+    {
+      "row": 936,
+      "taxon": "Triceratops horridus",
+      "mass_kg": [
+        "13536.1207452006",
+        "13536.1207452006"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,1385 @@
+{
+  "split": "dev",
+  "review_status": "ai_draft_pending_human_review",
+  "corpus_version": "d88fb943d87ead50315e3a1fd5f5dd4ec83d6cba37228512241dbab54d5adf04",
+  "dev_sha256": "cbbc95c03018c44334a734d17978cec6ed0d99dc1e64afe2eeadfcf7c6a28b72",
+  "model_revisions": {
+    "minilm": "1110a243fdf4706b3f48f1d95db1a4f5529b4d41",
+    "bge": "5c38ec7c405ec4b44b94cc5a9bb96e735b38267a"
+  },
+  "queries_by_category": {
+    "exact_name": 2,
+    "alias": 1,
+    "conflicting_evidence": 3,
+    "anatomy": 3,
+    "uncertainty": 3,
+    "dossier_field": 4,
+    "unsupported_index": 3,
+    "ambiguous": 1,
+    "unsupported_topic": 1
+  },
+  "retrieval": {
+    "all_positive": {
+      "bm25": {
+        "queries": 16,
+        "hits_at_5": 11,
+        "macro_recall_at_5": 0.65625,
+        "mrr_at_10": 0.625
+      },
+      "minilm_semantic": {
+        "queries": 16,
+        "hits_at_5": 13,
+        "macro_recall_at_5": 0.8125,
+        "mrr_at_10": 0.7901785714285714
+      },
+      "minilm_hybrid": {
+        "queries": 16,
+        "hits_at_5": 13,
+        "macro_recall_at_5": 0.8125,
+        "mrr_at_10": 0.7682291666666666
+      },
+      "bge_semantic": {
+        "queries": 16,
+        "hits_at_5": 16,
+        "macro_recall_at_5": 1.0,
+        "mrr_at_10": 0.9375
+      },
+      "bge_hybrid": {
+        "queries": 16,
+        "hits_at_5": 14,
+        "macro_recall_at_5": 0.875,
+        "mrr_at_10": 0.7864583333333334
+      }
+    },
+    "answerable": {
+      "bm25": {
+        "queries": 13,
+        "hits_at_5": 8,
+        "macro_recall_at_5": 0.5769230769230769,
+        "mrr_at_10": 0.5384615384615384
+      },
+      "minilm_semantic": {
+        "queries": 13,
+        "hits_at_5": 10,
+        "macro_recall_at_5": 0.7692307692307693,
+        "mrr_at_10": 0.7417582417582418
+      },
+      "minilm_hybrid": {
+        "queries": 13,
+        "hits_at_5": 10,
+        "macro_recall_at_5": 0.7692307692307693,
+        "mrr_at_10": 0.7147435897435898
+      },
+      "bge_semantic": {
+        "queries": 13,
+        "hits_at_5": 13,
+        "macro_recall_at_5": 1.0,
+        "mrr_at_10": 0.9230769230769231
+      },
+      "bge_hybrid": {
+        "queries": 13,
+        "hits_at_5": 11,
+        "macro_recall_at_5": 0.8461538461538461,
+        "mrr_at_10": 0.7371794871794872
+      }
+    },
+    "taxon_lookup": {
+      "bm25": {
+        "queries": 3,
+        "hits_at_5": 3,
+        "macro_recall_at_5": 1.0,
+        "mrr_at_10": 1.0
+      },
+      "minilm_semantic": {
+        "queries": 3,
+        "hits_at_5": 3,
+        "macro_recall_at_5": 1.0,
+        "mrr_at_10": 1.0
+      },
+      "minilm_hybrid": {
+        "queries": 3,
+        "hits_at_5": 3,
+        "macro_recall_at_5": 1.0,
+        "mrr_at_10": 1.0
+      },
+      "bge_semantic": {
+        "queries": 3,
+        "hits_at_5": 3,
+        "macro_recall_at_5": 1.0,
+        "mrr_at_10": 1.0
+      },
+      "bge_hybrid": {
+        "queries": 3,
+        "hits_at_5": 3,
+        "macro_recall_at_5": 1.0,
+        "mrr_at_10": 1.0
+      },
+      "atlas_names": {
+        "queries": 3,
+        "hits_at_5": 3,
+        "macro_recall_at_5": 1.0,
+        "mrr_at_10": 1.0
+      }
+    }
+  },
+  "paired_differences_vs_bm25": {
+    "minilm_semantic": {
+      "recall_at_5": {
+        "mean_difference": 0.15625,
+        "interval_95": [
+          0.03125,
+          0.3076923076923077
+        ],
+        "queries": 16,
+        "groups": 9,
+        "draws": 2000,
+        "seed": 42
+      },
+      "rr_at_10": {
+        "mean_difference": 0.16517857142857142,
+        "interval_95": [
+          7.401486830834377e-18,
+          0.375
+        ],
+        "queries": 16,
+        "groups": 9,
+        "draws": 2000,
+        "seed": 42
+      }
+    },
+    "minilm_hybrid": {
+      "recall_at_5": {
+        "mean_difference": 0.15625,
+        "interval_95": [
+          0.03125,
+          0.3076923076923077
+        ],
+        "queries": 16,
+        "groups": 9,
+        "draws": 2000,
+        "seed": 42
+      },
+      "rr_at_10": {
+        "mean_difference": 0.14322916666666669,
+        "interval_95": [
+          0.058823529411764705,
+          0.24702380952380953
+        ],
+        "queries": 16,
+        "groups": 9,
+        "draws": 2000,
+        "seed": 42
+      }
+    },
+    "bge_semantic": {
+      "recall_at_5": {
+        "mean_difference": 0.34375,
+        "interval_95": [
+          0.18181818181818182,
+          0.5
+        ],
+        "queries": 16,
+        "groups": 9,
+        "draws": 2000,
+        "seed": 42
+      },
+      "rr_at_10": {
+        "mean_difference": 0.3125,
+        "interval_95": [
+          0.1794871794871795,
+          0.4777777777777778
+        ],
+        "queries": 16,
+        "groups": 9,
+        "draws": 2000,
+        "seed": 42
+      }
+    },
+    "bge_hybrid": {
+      "recall_at_5": {
+        "mean_difference": 0.21875,
+        "interval_95": [
+          0.07692307692307693,
+          0.3333333333333333
+        ],
+        "queries": 16,
+        "groups": 9,
+        "draws": 2000,
+        "seed": 42
+      },
+      "rr_at_10": {
+        "mean_difference": 0.16145833333333334,
+        "interval_95": [
+          0.05303030303030303,
+          0.22644927536231885
+        ],
+        "queries": 16,
+        "groups": 9,
+        "draws": 2000,
+        "seed": 42
+      }
+    }
+  },
+  "ask": {
+    "minilm": {
+      "unsupported": 5,
+      "unsupported_answered": 0,
+      "abstained": 17,
+      "correct_abstentions": 5,
+      "abstention_precision": 0.29411764705882354,
+      "abstention_recall": 1.0,
+      "answerable": 13,
+      "answerable_answered": 1,
+      "answerable_target_cited": 1
+    },
+    "bge": {
+      "unsupported": 5,
+      "unsupported_answered": 1,
+      "abstained": 15,
+      "correct_abstentions": 4,
+      "abstention_precision": 0.26666666666666666,
+      "abstention_recall": 0.8,
+      "answerable": 13,
+      "answerable_answered": 2,
+      "answerable_target_cited": 1
+    }
+  },
+  "retrieval_by_query": [
+    {
+      "id": "q001",
+      "category": "exact_name",
+      "expected_state": "taxon_lookup",
+      "split_group": "taxon/tyrannosaurus-rex",
+      "methods": {
+        "bm25": {
+          "target_ranks_at_10": [
+            1
+          ],
+          "hit_at_5": 1,
+          "recall_at_5": 1.0,
+          "rr_at_10": 1.0
+        },
+        "minilm_semantic": {
+          "target_ranks_at_10": [
+            1
+          ],
+          "hit_at_5": 1,
+          "recall_at_5": 1.0,
+          "rr_at_10": 1.0
+        },
+        "minilm_hybrid": {
+          "target_ranks_at_10": [
+            1
+          ],
+          "hit_at_5": 1,
+          "recall_at_5": 1.0,
+          "rr_at_10": 1.0
+        },
+        "bge_semantic": {
+          "target_ranks_at_10": [
+            1
+          ],
+          "hit_at_5": 1,
+          "recall_at_5": 1.0,
+          "rr_at_10": 1.0
+        },
+        "bge_hybrid": {
+          "target_ranks_at_10": [
+            1
+          ],
+          "hit_at_5": 1,
+          "recall_at_5": 1.0,
+          "rr_at_10": 1.0
+        },
+        "atlas_names": {
+          "target_ranks_at_10": [
+            1
+          ],
+          "hit_at_5": 1,
+          "recall_at_5": 1.0,
+          "rr_at_10": 1.0
+        }
+      }
+    },
+    {
+      "id": "q003",
+      "category": "exact_name",
+      "expected_state": "taxon_lookup",
+      "split_group": "taxon/ankylosaurus-magniventris",
+      "methods": {
+        "bm25": {
+          "target_ranks_at_10": [
+            1
+          ],
+          "hit_at_5": 1,
+          "recall_at_5": 1.0,
+          "rr_at_10": 1.0
+        },
+        "minilm_semantic": {
+          "target_ranks_at_10": [
+            1
+          ],
+          "hit_at_5": 1,
+          "recall_at_5": 1.0,
+          "rr_at_10": 1.0
+        },
+        "minilm_hybrid": {
+          "target_ranks_at_10": [
+            1
+          ],
+          "hit_at_5": 1,
+          "recall_at_5": 1.0,
+          "rr_at_10": 1.0
+        },
+        "bge_semantic": {
+          "target_ranks_at_10": [
+            1
+          ],
+          "hit_at_5": 1,
+          "recall_at_5": 1.0,
+          "rr_at_10": 1.0
+        },
+        "bge_hybrid": {
+          "target_ranks_at_10": [
+            1
+          ],
+          "hit_at_5": 1,
+          "recall_at_5": 1.0,
+          "rr_at_10": 1.0
+        },
+        "atlas_names": {
+          "target_ranks_at_10": [
+            1
+          ],
+          "hit_at_5": 1,
+          "recall_at_5": 1.0,
+          "rr_at_10": 1.0
+        }
+      }
+    },
+    {
+      "id": "q090",
+      "category": "alias",
+      "expected_state": "taxon_lookup",
+      "split_group": "taxon/edmontosaurus-annectens",
+      "methods": {
+        "bm25": {
+          "target_ranks_at_10": [
+            1
+          ],
+          "hit_at_5": 1,
+          "recall_at_5": 1.0,
+          "rr_at_10": 1.0
+        },
+        "minilm_semantic": {
+          "target_ranks_at_10": [
+            1
+          ],
+          "hit_at_5": 1,
+          "recall_at_5": 1.0,
+          "rr_at_10": 1.0
+        },
+        "minilm_hybrid": {
+          "target_ranks_at_10": [
+            1
+          ],
+          "hit_at_5": 1,
+          "recall_at_5": 1.0,
+          "rr_at_10": 1.0
+        },
+        "bge_semantic": {
+          "target_ranks_at_10": [
+            1
+          ],
+          "hit_at_5": 1,
+          "recall_at_5": 1.0,
+          "rr_at_10": 1.0
+        },
+        "bge_hybrid": {
+          "target_ranks_at_10": [
+            1
+          ],
+          "hit_at_5": 1,
+          "recall_at_5": 1.0,
+          "rr_at_10": 1.0
+        },
+        "atlas_names": {
+          "target_ranks_at_10": [
+            1
+          ],
+          "hit_at_5": 1,
+          "recall_at_5": 1.0,
+          "rr_at_10": 1.0
+        }
+      }
+    },
+    {
+      "id": "q019",
+      "category": "conflicting_evidence",
+      "expected_state": "answerable",
+      "split_group": "claim/tyrannosaurus-rex/trex-scaled-skin",
+      "methods": {
+        "bm25": {
+          "target_ranks_at_10": [
+            1
+          ],
+          "hit_at_5": 1,
+          "recall_at_5": 1.0,
+          "rr_at_10": 1.0
+        },
+        "minilm_semantic": {
+          "target_ranks_at_10": [
+            1
+          ],
+          "hit_at_5": 1,
+          "recall_at_5": 1.0,
+          "rr_at_10": 1.0
+        },
+        "minilm_hybrid": {
+          "target_ranks_at_10": [
+            1
+          ],
+          "hit_at_5": 1,
+          "recall_at_5": 1.0,
+          "rr_at_10": 1.0
+        },
+        "bge_semantic": {
+          "target_ranks_at_10": [
+            1
+          ],
+          "hit_at_5": 1,
+          "recall_at_5": 1.0,
+          "rr_at_10": 1.0
+        },
+        "bge_hybrid": {
+          "target_ranks_at_10": [
+            1
+          ],
+          "hit_at_5": 1,
+          "recall_at_5": 1.0,
+          "rr_at_10": 1.0
+        }
+      }
+    },
+    {
+      "id": "q020",
+      "category": "anatomy",
+      "expected_state": "answerable",
+      "split_group": "claim/tyrannosaurus-rex/trex-scaled-skin",
+      "methods": {
+        "bm25": {
+          "target_ranks_at_10": [
+            6
+          ],
+          "hit_at_5": 0,
+          "recall_at_5": 0.0,
+          "rr_at_10": 0.16666666666666666
+        },
+        "minilm_semantic": {
+          "target_ranks_at_10": [
+            1
+          ],
+          "hit_at_5": 1,
+          "recall_at_5": 1.0,
+          "rr_at_10": 1.0
+        },
+        "minilm_hybrid": {
+          "target_ranks_at_10": [
+            1
+          ],
+          "hit_at_5": 1,
+          "recall_at_5": 1.0,
+          "rr_at_10": 1.0
+        },
+        "bge_semantic": {
+          "target_ranks_at_10": [
+            2
+          ],
+          "hit_at_5": 1,
+          "recall_at_5": 1.0,
+          "rr_at_10": 0.5
+        },
+        "bge_hybrid": {
+          "target_ranks_at_10": [
+            3
+          ],
+          "hit_at_5": 1,
+          "recall_at_5": 1.0,
+          "rr_at_10": 0.3333333333333333
+        }
+      }
+    },
+    {
+      "id": "q021",
+      "category": "uncertainty",
+      "expected_state": "answerable",
+      "split_group": "claim/tyrannosaurus-rex/trex-color-unknown",
+      "methods": {
+        "bm25": {
+          "target_ranks_at_10": [
+            null
+          ],
+          "hit_at_5": 0,
+          "recall_at_5": 0.0,
+          "rr_at_10": 0
+        },
+        "minilm_semantic": {
+          "target_ranks_at_10": [
+            1
+          ],
+          "hit_at_5": 1,
+          "recall_at_5": 1.0,
+          "rr_at_10": 1.0
+        },
+        "minilm_hybrid": {
+          "target_ranks_at_10": [
+            8
+          ],
+          "hit_at_5": 0,
+          "recall_at_5": 0.0,
+          "rr_at_10": 0.125
+        },
+        "bge_semantic": {
+          "target_ranks_at_10": [
+            2
+          ],
+          "hit_at_5": 1,
+          "recall_at_5": 1.0,
+          "rr_at_10": 0.5
+        },
+        "bge_hybrid": {
+          "target_ranks_at_10": [
+            8
+          ],
+          "hit_at_5": 0,
+          "recall_at_5": 0.0,
+          "rr_at_10": 0.125
+        }
+      }
+    },
+    {
+      "id": "q022",
+      "category": "uncertainty",
+      "expected_state": "answerable",
+      "split_group": "claim/tyrannosaurus-rex/trex-color-unknown",
+      "methods": {
+        "bm25": {
+          "target_ranks_at_10": [
+            2
+          ],
+          "hit_at_5": 1,
+          "recall_at_5": 1.0,
+          "rr_at_10": 0.5
+        },
+        "minilm_semantic": {
+          "target_ranks_at_10": [
+            1
+          ],
+          "hit_at_5": 1,
+          "recall_at_5": 1.0,
+          "rr_at_10": 1.0
+        },
+        "minilm_hybrid": {
+          "target_ranks_at_10": [
+            1
+          ],
+          "hit_at_5": 1,
+          "recall_at_5": 1.0,
+          "rr_at_10": 1.0
+        },
+        "bge_semantic": {
+          "target_ranks_at_10": [
+            1
+          ],
+          "hit_at_5": 1,
+          "recall_at_5": 1.0,
+          "rr_at_10": 1.0
+        },
+        "bge_hybrid": {
+          "target_ranks_at_10": [
+            1
+          ],
+          "hit_at_5": 1,
+          "recall_at_5": 1.0,
+          "rr_at_10": 1.0
+        }
+      }
+    },
+    {
+      "id": "q027",
+      "category": "dossier_field",
+      "expected_state": "answerable",
+      "split_group": "taxon/tyrannosaurus-rex",
+      "methods": {
+        "bm25": {
+          "target_ranks_at_10": [
+            1
+          ],
+          "hit_at_5": 1,
+          "recall_at_5": 1.0,
+          "rr_at_10": 1.0
+        },
+        "minilm_semantic": {
+          "target_ranks_at_10": [
+            1
+          ],
+          "hit_at_5": 1,
+          "recall_at_5": 1.0,
+          "rr_at_10": 1.0
+        },
+        "minilm_hybrid": {
+          "target_ranks_at_10": [
+            1
+          ],
+          "hit_at_5": 1,
+          "recall_at_5": 1.0,
+          "rr_at_10": 1.0
+        },
+        "bge_semantic": {
+          "target_ranks_at_10": [
+            1
+          ],
+          "hit_at_5": 1,
+          "recall_at_5": 1.0,
+          "rr_at_10": 1.0
+        },
+        "bge_hybrid": {
+          "target_ranks_at_10": [
+            1
+          ],
+          "hit_at_5": 1,
+          "recall_at_5": 1.0,
+          "rr_at_10": 1.0
+        }
+      }
+    },
+    {
+      "id": "q028",
+      "category": "dossier_field",
+      "expected_state": "answerable",
+      "split_group": "taxon/tyrannosaurus-rex",
+      "methods": {
+        "bm25": {
+          "target_ranks_at_10": [
+            6
+          ],
+          "hit_at_5": 0,
+          "recall_at_5": 0.0,
+          "rr_at_10": 0.16666666666666666
+        },
+        "minilm_semantic": {
+          "target_ranks_at_10": [
+            1
+          ],
+          "hit_at_5": 1,
+          "recall_at_5": 1.0,
+          "rr_at_10": 1.0
+        },
+        "minilm_hybrid": {
+          "target_ranks_at_10": [
+            1
+          ],
+          "hit_at_5": 1,
+          "recall_at_5": 1.0,
+          "rr_at_10": 1.0
+        },
+        "bge_semantic": {
+          "target_ranks_at_10": [
+            1
+          ],
+          "hit_at_5": 1,
+          "recall_at_5": 1.0,
+          "rr_at_10": 1.0
+        },
+        "bge_hybrid": {
+          "target_ranks_at_10": [
+            1
+          ],
+          "hit_at_5": 1,
+          "recall_at_5": 1.0,
+          "rr_at_10": 1.0
+        }
+      }
+    },
+    {
+      "id": "q029",
+      "category": "dossier_field",
+      "expected_state": "answerable",
+      "split_group": "taxon/tyrannosaurus-rex",
+      "methods": {
+        "bm25": {
+          "target_ranks_at_10": [
+            1,
+            null
+          ],
+          "hit_at_5": 1,
+          "recall_at_5": 0.5,
+          "rr_at_10": 1.0
+        },
+        "minilm_semantic": {
+          "target_ranks_at_10": [
+            1,
+            2
+          ],
+          "hit_at_5": 1,
+          "recall_at_5": 1.0,
+          "rr_at_10": 1.0
+        },
+        "minilm_hybrid": {
+          "target_ranks_at_10": [
+            1,
+            4
+          ],
+          "hit_at_5": 1,
+          "recall_at_5": 1.0,
+          "rr_at_10": 1.0
+        },
+        "bge_semantic": {
+          "target_ranks_at_10": [
+            1,
+            2
+          ],
+          "hit_at_5": 1,
+          "recall_at_5": 1.0,
+          "rr_at_10": 1.0
+        },
+        "bge_hybrid": {
+          "target_ranks_at_10": [
+            1,
+            4
+          ],
+          "hit_at_5": 1,
+          "recall_at_5": 1.0,
+          "rr_at_10": 1.0
+        }
+      }
+    },
+    {
+      "id": "q030",
+      "category": "dossier_field",
+      "expected_state": "answerable",
+      "split_group": "taxon/tyrannosaurus-rex",
+      "methods": {
+        "bm25": {
+          "target_ranks_at_10": [
+            2
+          ],
+          "hit_at_5": 1,
+          "recall_at_5": 1.0,
+          "rr_at_10": 0.5
+        },
+        "minilm_semantic": {
+          "target_ranks_at_10": [
+            null
+          ],
+          "hit_at_5": 0,
+          "recall_at_5": 0.0,
+          "rr_at_10": 0
+        },
+        "minilm_hybrid": {
+          "target_ranks_at_10": [
+            6
+          ],
+          "hit_at_5": 0,
+          "recall_at_5": 0.0,
+          "rr_at_10": 0.16666666666666666
+        },
+        "bge_semantic": {
+          "target_ranks_at_10": [
+            1
+          ],
+          "hit_at_5": 1,
+          "recall_at_5": 1.0,
+          "rr_at_10": 1.0
+        },
+        "bge_hybrid": {
+          "target_ranks_at_10": [
+            1
+          ],
+          "hit_at_5": 1,
+          "recall_at_5": 1.0,
+          "rr_at_10": 1.0
+        }
+      }
+    },
+    {
+      "id": "q034",
+      "category": "conflicting_evidence",
+      "expected_state": "answerable",
+      "split_group": "claim/triceratops-horridus/triceratops-horn-use",
+      "methods": {
+        "bm25": {
+          "target_ranks_at_10": [
+            6
+          ],
+          "hit_at_5": 0,
+          "recall_at_5": 0.0,
+          "rr_at_10": 0.16666666666666666
+        },
+        "minilm_semantic": {
+          "target_ranks_at_10": [
+            1
+          ],
+          "hit_at_5": 1,
+          "recall_at_5": 1.0,
+          "rr_at_10": 1.0
+        },
+        "minilm_hybrid": {
+          "target_ranks_at_10": [
+            1
+          ],
+          "hit_at_5": 1,
+          "recall_at_5": 1.0,
+          "rr_at_10": 1.0
+        },
+        "bge_semantic": {
+          "target_ranks_at_10": [
+            1
+          ],
+          "hit_at_5": 1,
+          "recall_at_5": 1.0,
+          "rr_at_10": 1.0
+        },
+        "bge_hybrid": {
+          "target_ranks_at_10": [
+            2
+          ],
+          "hit_at_5": 1,
+          "recall_at_5": 1.0,
+          "rr_at_10": 0.5
+        }
+      }
+    },
+    {
+      "id": "q035",
+      "category": "conflicting_evidence",
+      "expected_state": "answerable",
+      "split_group": "claim/triceratops-horridus/triceratops-horn-use",
+      "methods": {
+        "bm25": {
+          "target_ranks_at_10": [
+            1
+          ],
+          "hit_at_5": 1,
+          "recall_at_5": 1.0,
+          "rr_at_10": 1.0
+        },
+        "minilm_semantic": {
+          "target_ranks_at_10": [
+            null
+          ],
+          "hit_at_5": 0,
+          "recall_at_5": 0.0,
+          "rr_at_10": 0
+        },
+        "minilm_hybrid": {
+          "target_ranks_at_10": [
+            2
+          ],
+          "hit_at_5": 1,
+          "recall_at_5": 1.0,
+          "rr_at_10": 0.5
+        },
+        "bge_semantic": {
+          "target_ranks_at_10": [
+            1
+          ],
+          "hit_at_5": 1,
+          "recall_at_5": 1.0,
+          "rr_at_10": 1.0
+        },
+        "bge_hybrid": {
+          "target_ranks_at_10": [
+            1
+          ],
+          "hit_at_5": 1,
+          "recall_at_5": 1.0,
+          "rr_at_10": 1.0
+        }
+      }
+    },
+    {
+      "id": "q036",
+      "category": "uncertainty",
+      "expected_state": "answerable",
+      "split_group": "claim/triceratops-horridus/triceratops-horn-and-frill-shape",
+      "methods": {
+        "bm25": {
+          "target_ranks_at_10": [
+            1
+          ],
+          "hit_at_5": 1,
+          "recall_at_5": 1.0,
+          "rr_at_10": 1.0
+        },
+        "minilm_semantic": {
+          "target_ranks_at_10": [
+            1
+          ],
+          "hit_at_5": 1,
+          "recall_at_5": 1.0,
+          "rr_at_10": 1.0
+        },
+        "minilm_hybrid": {
+          "target_ranks_at_10": [
+            1
+          ],
+          "hit_at_5": 1,
+          "recall_at_5": 1.0,
+          "rr_at_10": 1.0
+        },
+        "bge_semantic": {
+          "target_ranks_at_10": [
+            1
+          ],
+          "hit_at_5": 1,
+          "recall_at_5": 1.0,
+          "rr_at_10": 1.0
+        },
+        "bge_hybrid": {
+          "target_ranks_at_10": [
+            1
+          ],
+          "hit_at_5": 1,
+          "recall_at_5": 1.0,
+          "rr_at_10": 1.0
+        }
+      }
+    },
+    {
+      "id": "q041",
+      "category": "anatomy",
+      "expected_state": "answerable",
+      "split_group": "claim/triceratops-horridus/triceratops-scaled-skin",
+      "methods": {
+        "bm25": {
+          "target_ranks_at_10": [
+            null
+          ],
+          "hit_at_5": 0,
+          "recall_at_5": 0.0,
+          "rr_at_10": 0
+        },
+        "minilm_semantic": {
+          "target_ranks_at_10": [
+            7
+          ],
+          "hit_at_5": 0,
+          "recall_at_5": 0.0,
+          "rr_at_10": 0.14285714285714285
+        },
+        "minilm_hybrid": {
+          "target_ranks_at_10": [
+            null
+          ],
+          "hit_at_5": 0,
+          "recall_at_5": 0.0,
+          "rr_at_10": 0
+        },
+        "bge_semantic": {
+          "target_ranks_at_10": [
+            1
+          ],
+          "hit_at_5": 1,
+          "recall_at_5": 1.0,
+          "rr_at_10": 1.0
+        },
+        "bge_hybrid": {
+          "target_ranks_at_10": [
+            8
+          ],
+          "hit_at_5": 0,
+          "recall_at_5": 0.0,
+          "rr_at_10": 0.125
+        }
+      }
+    },
+    {
+      "id": "q085",
+      "category": "anatomy",
+      "expected_state": "answerable",
+      "split_group": "claim/tyrannosaurus-rex/trex-short-forelimbs",
+      "methods": {
+        "bm25": {
+          "target_ranks_at_10": [
+            2
+          ],
+          "hit_at_5": 1,
+          "recall_at_5": 1.0,
+          "rr_at_10": 0.5
+        },
+        "minilm_semantic": {
+          "target_ranks_at_10": [
+            2
+          ],
+          "hit_at_5": 1,
+          "recall_at_5": 1.0,
+          "rr_at_10": 0.5
+        },
+        "minilm_hybrid": {
+          "target_ranks_at_10": [
+            2
+          ],
+          "hit_at_5": 1,
+          "recall_at_5": 1.0,
+          "rr_at_10": 0.5
+        },
+        "bge_semantic": {
+          "target_ranks_at_10": [
+            1
+          ],
+          "hit_at_5": 1,
+          "recall_at_5": 1.0,
+          "rr_at_10": 1.0
+        },
+        "bge_hybrid": {
+          "target_ranks_at_10": [
+            2
+          ],
+          "hit_at_5": 1,
+          "recall_at_5": 1.0,
+          "rr_at_10": 0.5
+        }
+      }
+    }
+  ],
+  "ask_by_query": {
+    "minilm": [
+      {
+        "id": "q019",
+        "expected_state": "answerable",
+        "abstained": true,
+        "cited_ids": [],
+        "target_cited": false,
+        "segments": 0,
+        "quotes_verified": null
+      },
+      {
+        "id": "q020",
+        "expected_state": "answerable",
+        "abstained": true,
+        "cited_ids": [],
+        "target_cited": false,
+        "segments": 0,
+        "quotes_verified": null
+      },
+      {
+        "id": "q021",
+        "expected_state": "answerable",
+        "abstained": true,
+        "cited_ids": [],
+        "target_cited": false,
+        "segments": 0,
+        "quotes_verified": null
+      },
+      {
+        "id": "q022",
+        "expected_state": "answerable",
+        "abstained": true,
+        "cited_ids": [],
+        "target_cited": false,
+        "segments": 0,
+        "quotes_verified": null
+      },
+      {
+        "id": "q027",
+        "expected_state": "answerable",
+        "abstained": true,
+        "cited_ids": [],
+        "target_cited": false,
+        "segments": 0,
+        "quotes_verified": null
+      },
+      {
+        "id": "q028",
+        "expected_state": "answerable",
+        "abstained": true,
+        "cited_ids": [],
+        "target_cited": false,
+        "segments": 0,
+        "quotes_verified": null
+      },
+      {
+        "id": "q029",
+        "expected_state": "answerable",
+        "abstained": true,
+        "cited_ids": [],
+        "target_cited": false,
+        "segments": 0,
+        "quotes_verified": null
+      },
+      {
+        "id": "q030",
+        "expected_state": "answerable",
+        "abstained": true,
+        "cited_ids": [],
+        "target_cited": false,
+        "segments": 0,
+        "quotes_verified": null
+      },
+      {
+        "id": "q034",
+        "expected_state": "answerable",
+        "abstained": true,
+        "cited_ids": [],
+        "target_cited": false,
+        "segments": 0,
+        "quotes_verified": null
+      },
+      {
+        "id": "q035",
+        "expected_state": "answerable",
+        "abstained": true,
+        "cited_ids": [],
+        "target_cited": false,
+        "segments": 0,
+        "quotes_verified": null
+      },
+      {
+        "id": "q036",
+        "expected_state": "answerable",
+        "abstained": false,
+        "cited_ids": [
+          "claim:triceratops-horridus:triceratops-horn-and-frill-shape:1.2.0"
+        ],
+        "target_cited": true,
+        "segments": 2,
+        "quotes_verified": true
+      },
+      {
+        "id": "q041",
+        "expected_state": "answerable",
+        "abstained": true,
+        "cited_ids": [],
+        "target_cited": false,
+        "segments": 0,
+        "quotes_verified": null
+      },
+      {
+        "id": "q055",
+        "expected_state": "insufficient_evidence",
+        "abstained": true,
+        "cited_ids": [],
+        "target_cited": false,
+        "segments": 0,
+        "quotes_verified": null
+      },
+      {
+        "id": "q056",
+        "expected_state": "insufficient_evidence",
+        "abstained": true,
+        "cited_ids": [],
+        "target_cited": false,
+        "segments": 0,
+        "quotes_verified": null
+      },
+      {
+        "id": "q058",
+        "expected_state": "insufficient_evidence",
+        "abstained": true,
+        "cited_ids": [],
+        "target_cited": false,
+        "segments": 0,
+        "quotes_verified": null
+      },
+      {
+        "id": "q063",
+        "expected_state": "insufficient_evidence",
+        "abstained": true,
+        "cited_ids": [],
+        "target_cited": false,
+        "segments": 0,
+        "quotes_verified": null
+      },
+      {
+        "id": "q078",
+        "expected_state": "insufficient_evidence",
+        "abstained": true,
+        "cited_ids": [],
+        "target_cited": false,
+        "segments": 0,
+        "quotes_verified": null
+      },
+      {
+        "id": "q085",
+        "expected_state": "answerable",
+        "abstained": true,
+        "cited_ids": [],
+        "target_cited": false,
+        "segments": 0,
+        "quotes_verified": null
+      }
+    ],
+    "bge": [
+      {
+        "id": "q019",
+        "expected_state": "answerable",
+        "abstained": true,
+        "cited_ids": [],
+        "target_cited": false,
+        "segments": 0,
+        "quotes_verified": null
+      },
+      {
+        "id": "q020",
+        "expected_state": "answerable",
+        "abstained": false,
+        "cited_ids": [
+          "claim:triceratops-horridus:triceratops-horn-and-frill-shape:1.2.0"
+        ],
+        "target_cited": false,
+        "segments": 2,
+        "quotes_verified": true
+      },
+      {
+        "id": "q021",
+        "expected_state": "answerable",
+        "abstained": true,
+        "cited_ids": [],
+        "target_cited": false,
+        "segments": 0,
+        "quotes_verified": null
+      },
+      {
+        "id": "q022",
+        "expected_state": "answerable",
+        "abstained": true,
+        "cited_ids": [],
+        "target_cited": false,
+        "segments": 0,
+        "quotes_verified": null
+      },
+      {
+        "id": "q027",
+        "expected_state": "answerable",
+        "abstained": true,
+        "cited_ids": [],
+        "target_cited": false,
+        "segments": 0,
+        "quotes_verified": null
+      },
+      {
+        "id": "q028",
+        "expected_state": "answerable",
+        "abstained": true,
+        "cited_ids": [],
+        "target_cited": false,
+        "segments": 0,
+        "quotes_verified": null
+      },
+      {
+        "id": "q029",
+        "expected_state": "answerable",
+        "abstained": true,
+        "cited_ids": [],
+        "target_cited": false,
+        "segments": 0,
+        "quotes_verified": null
+      },
+      {
+        "id": "q030",
+        "expected_state": "answerable",
+        "abstained": true,
+        "cited_ids": [],
+        "target_cited": false,
+        "segments": 0,
+        "quotes_verified": null
+      },
+      {
+        "id": "q034",
+        "expected_state": "answerable",
+        "abstained": true,
+        "cited_ids": [],
+        "target_cited": false,
+        "segments": 0,
+        "quotes_verified": null
+      },
+      {
+        "id": "q035",
+        "expected_state": "answerable",
+        "abstained": true,
+        "cited_ids": [],
+        "target_cited": false,
+        "segments": 0,
+        "quotes_verified": null
+      },
+      {
+        "id": "q036",
+        "expected_state": "answerable",
+        "abstained": false,
+        "cited_ids": [
+          "claim:triceratops-horridus:triceratops-horn-and-frill-shape:1.2.0"
+        ],
+        "target_cited": true,
+        "segments": 2,
+        "quotes_verified": true
+      },
+      {
+        "id": "q041",
+        "expected_state": "answerable",
+        "abstained": true,
+        "cited_ids": [],
+        "target_cited": false,
+        "segments": 0,
+        "quotes_verified": null
+      },
+      {
+        "id": "q055",
+        "expected_state": "insufficient_evidence",
+        "abstained": true,
+        "cited_ids": [],
+        "target_cited": false,
+        "segments": 0,
+        "quotes_verified": null
+      },
+      {
+        "id": "q056",
+        "expected_state": "insufficient_evidence",
+        "abstained": true,
+        "cited_ids": [],
+        "target_cited": false,
+        "segments": 0,
+        "quotes_verified": null
+      },
+      {
+        "id": "q058",
+        "expected_state": "insufficient_evidence",
+        "abstained": true,
+        "cited_ids": [],
+        "target_cited": false,
+        "segments": 0,
+        "quotes_verified": null
+      },
+      {
+        "id": "q063",
+        "expected_state": "insufficient_evidence",
+        "abstained": false,
+        "cited_ids": [
+          "field:triceratops-horridus:summary:1.2.0",
+          "claim:triceratops-horridus:triceratops-horn-and-frill-shape:1.2.0"
+        ],
+        "target_cited": false,
+        "segments": 3,
+        "quotes_verified": true
+      },
+      {
+        "id": "q078",
+        "expected_state": "insufficient_evidence",
+        "abstained": true,
+        "cited_ids": [],
+        "target_cited": false,
+        "segments": 0,
+        "quotes_verified": null
+      },
+      {
+        "id": "q085",
+        "expected_state": "answerable",
+        "abstained": true,
+        "cited_ids": [],
+        "target_cited": false,
+        "segments": 0,
+        "quotes_verified": null
+      }
+    ]
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "corpus_version": "3cd072f8b179453b6750fd9e6e804a1305f6362eb7b2224f8875bf67fde4d278",
+  "format": 1,
+  "parents": [
+    {
+      "id": "marcel-schanz-tyrant-king",
+      "family_id": "marcel-schanz-tyrant-king",
+      "taxon": "tyrannosaurus-rex",
+      "role": "illustrative_life",
+      "evidence_status": "Illustrative reconstruction",
+      "geometry": "public/specimens/tyrannosaurus-rex/tyrant-king.glb",
+      "geometry_sha256": "2466628770eb0d2faf755106f924fab954e8b878956f3d28705f2917a24a43af",
+      "license": "CC BY 4.0",
+      "attribution": "Tyrant King – Tyrannosaurus by Marcel Schanz · adapted by Paleo Sphere",
+      "source_url": "https://sketchfab.com/3d-models/tyrant-king-tyrannosaurus-6465a297fa784598adc49f6e0042d449",
+      "rights_note": "Retain original creator and adaptation credits.",
+      "views": {},
+      "exclusion": "Blender 5.2.2 rejected required extension KHR_texture_basisu."
+    }
+  ]
+}

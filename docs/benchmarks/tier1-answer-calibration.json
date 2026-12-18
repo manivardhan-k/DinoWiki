@@ -1,0 +1,719 @@
+{
+  "corpus_version": "d88fb943d87ead50315e3a1fd5f5dd4ec83d6cba37228512241dbab54d5adf04",
+  "dev_sha256": "cbbc95c03018c44334a734d17978cec6ed0d99dc1e64afe2eeadfcf7c6a28b72",
+  "review_status": "ai_draft_pending_human_review",
+  "model_revisions": {
+    "minilm": "1110a243fdf4706b3f48f1d95db1a4f5529b4d41",
+    "bge": "5c38ec7c405ec4b44b94cc5a9bb96e735b38267a"
+  },
+  "gate": {
+    "prominence": 0.1,
+    "separation": 0.03
+  },
+  "calibration": [
+    {
+      "model": "minilm",
+      "prominence": 0.1,
+      "separation": 0.0,
+      "summary": {
+        "unsupported": 5,
+        "unsupported_answered": 0,
+        "abstained": 7,
+        "correct_abstentions": 5,
+        "abstention_precision": 0.7142857142857143,
+        "abstention_recall": 1.0,
+        "answerable": 13,
+        "answerable_answered": 11,
+        "answerable_target_cited": 10
+      }
+    },
+    {
+      "model": "minilm",
+      "prominence": 0.1,
+      "separation": 0.03,
+      "summary": {
+        "unsupported": 5,
+        "unsupported_answered": 0,
+        "abstained": 8,
+        "correct_abstentions": 5,
+        "abstention_precision": 0.625,
+        "abstention_recall": 1.0,
+        "answerable": 13,
+        "answerable_answered": 10,
+        "answerable_target_cited": 10
+      }
+    },
+    {
+      "model": "minilm",
+      "prominence": 0.15,
+      "separation": 0.0,
+      "summary": {
+        "unsupported": 5,
+        "unsupported_answered": 0,
+        "abstained": 11,
+        "correct_abstentions": 5,
+        "abstention_precision": 0.45454545454545453,
+        "abstention_recall": 1.0,
+        "answerable": 13,
+        "answerable_answered": 7,
+        "answerable_target_cited": 7
+      }
+    },
+    {
+      "model": "minilm",
+      "prominence": 0.15,
+      "separation": 0.03,
+      "summary": {
+        "unsupported": 5,
+        "unsupported_answered": 0,
+        "abstained": 11,
+        "correct_abstentions": 5,
+        "abstention_precision": 0.45454545454545453,
+        "abstention_recall": 1.0,
+        "answerable": 13,
+        "answerable_answered": 7,
+        "answerable_target_cited": 7
+      }
+    },
+    {
+      "model": "minilm",
+      "prominence": 0.2,
+      "separation": 0.0,
+      "summary": {
+        "unsupported": 5,
+        "unsupported_answered": 0,
+        "abstained": 15,
+        "correct_abstentions": 5,
+        "abstention_precision": 0.3333333333333333,
+        "abstention_recall": 1.0,
+        "answerable": 13,
+        "answerable_answered": 3,
+        "answerable_target_cited": 3
+      }
+    },
+    {
+      "model": "minilm",
+      "prominence": 0.2,
+      "separation": 0.03,
+      "summary": {
+        "unsupported": 5,
+        "unsupported_answered": 0,
+        "abstained": 15,
+        "correct_abstentions": 5,
+        "abstention_precision": 0.3333333333333333,
+        "abstention_recall": 1.0,
+        "answerable": 13,
+        "answerable_answered": 3,
+        "answerable_target_cited": 3
+      }
+    },
+    {
+      "model": "bge",
+      "prominence": 0.1,
+      "separation": 0.0,
+      "summary": {
+        "unsupported": 5,
+        "unsupported_answered": 0,
+        "abstained": 12,
+        "correct_abstentions": 5,
+        "abstention_precision": 0.4166666666666667,
+        "abstention_recall": 1.0,
+        "answerable": 13,
+        "answerable_answered": 6,
+        "answerable_target_cited": 5
+      }
+    },
+    {
+      "model": "bge",
+      "prominence": 0.1,
+      "separation": 0.03,
+      "summary": {
+        "unsupported": 5,
+        "unsupported_answered": 0,
+        "abstained": 13,
+        "correct_abstentions": 5,
+        "abstention_precision": 0.38461538461538464,
+        "abstention_recall": 1.0,
+        "answerable": 13,
+        "answerable_answered": 5,
+        "answerable_target_cited": 5
+      }
+    },
+    {
+      "model": "bge",
+      "prominence": 0.15,
+      "separation": 0.0,
+      "summary": {
+        "unsupported": 5,
+        "unsupported_answered": 0,
+        "abstained": 17,
+        "correct_abstentions": 5,
+        "abstention_precision": 0.29411764705882354,
+        "abstention_recall": 1.0,
+        "answerable": 13,
+        "answerable_answered": 1,
+        "answerable_target_cited": 1
+      }
+    },
+    {
+      "model": "bge",
+      "prominence": 0.15,
+      "separation": 0.03,
+      "summary": {
+        "unsupported": 5,
+        "unsupported_answered": 0,
+        "abstained": 17,
+        "correct_abstentions": 5,
+        "abstention_precision": 0.29411764705882354,
+        "abstention_recall": 1.0,
+        "answerable": 13,
+        "answerable_answered": 1,
+        "answerable_target_cited": 1
+      }
+    },
+    {
+      "model": "bge",
+      "prominence": 0.2,
+      "separation": 0.0,
+      "summary": {
+        "unsupported": 5,
+        "unsupported_answered": 0,
+        "abstained": 18,
+        "correct_abstentions": 5,
+        "abstention_precision": 0.2777777777777778,
+        "abstention_recall": 1.0,
+        "answerable": 13,
+        "answerable_answered": 0,
+        "answerable_target_cited": 0
+      }
+    },
+    {
+      "model": "bge",
+      "prominence": 0.2,
+      "separation": 0.03,
+      "summary": {
+        "unsupported": 5,
+        "unsupported_answered": 0,
+        "abstained": 18,
+        "correct_abstentions": 5,
+        "abstention_precision": 0.2777777777777778,
+        "abstention_recall": 1.0,
+        "answerable": 13,
+        "answerable_answered": 0,
+        "answerable_target_cited": 0
+      }
+    }
+  ],
+  "ask": {
+    "minilm": {
+      "unsupported": 5,
+      "unsupported_answered": 0,
+      "abstained": 8,
+      "correct_abstentions": 5,
+      "abstention_precision": 0.625,
+      "abstention_recall": 1.0,
+      "answerable": 13,
+      "answerable_answered": 10,
+      "answerable_target_cited": 10
+    },
+    "bge": {
+      "unsupported": 5,
+      "unsupported_answered": 0,
+      "abstained": 13,
+      "correct_abstentions": 5,
+      "abstention_precision": 0.38461538461538464,
+      "abstention_recall": 1.0,
+      "answerable": 13,
+      "answerable_answered": 5,
+      "answerable_target_cited": 5
+    }
+  },
+  "ask_by_query": {
+    "minilm": [
+      {
+        "id": "q019",
+        "expected_state": "answerable",
+        "abstained": false,
+        "cited_ids": [
+          "claim:tyrannosaurus-rex:trex-scaled-skin:1.4.0"
+        ],
+        "target_cited": true,
+        "segments": 2,
+        "quotes_verified": true
+      },
+      {
+        "id": "q020",
+        "expected_state": "answerable",
+        "abstained": false,
+        "cited_ids": [
+          "claim:tyrannosaurus-rex:trex-scaled-skin:1.4.0"
+        ],
+        "target_cited": true,
+        "segments": 2,
+        "quotes_verified": true
+      },
+      {
+        "id": "q021",
+        "expected_state": "answerable",
+        "abstained": false,
+        "cited_ids": [
+          "claim:tyrannosaurus-rex:trex-color-unknown:1.4.0"
+        ],
+        "target_cited": true,
+        "segments": 1,
+        "quotes_verified": true
+      },
+      {
+        "id": "q022",
+        "expected_state": "answerable",
+        "abstained": false,
+        "cited_ids": [
+          "claim:tyrannosaurus-rex:trex-color-unknown:1.4.0"
+        ],
+        "target_cited": true,
+        "segments": 1,
+        "quotes_verified": true
+      },
+      {
+        "id": "q027",
+        "expected_state": "answerable",
+        "abstained": false,
+        "cited_ids": [
+          "field:tyrannosaurus-rex:measurements/0:1.4.0"
+        ],
+        "target_cited": true,
+        "segments": 1,
+        "quotes_verified": true
+      },
+      {
+        "id": "q028",
+        "expected_state": "answerable",
+        "abstained": true,
+        "cited_ids": [],
+        "target_cited": false,
+        "segments": 0,
+        "quotes_verified": null
+      },
+      {
+        "id": "q029",
+        "expected_state": "answerable",
+        "abstained": false,
+        "cited_ids": [
+          "field:tyrannosaurus-rex:temporalRange:1.4.0"
+        ],
+        "target_cited": true,
+        "segments": 1,
+        "quotes_verified": true
+      },
+      {
+        "id": "q030",
+        "expected_state": "answerable",
+        "abstained": true,
+        "cited_ids": [],
+        "target_cited": false,
+        "segments": 0,
+        "quotes_verified": null
+      },
+      {
+        "id": "q034",
+        "expected_state": "answerable",
+        "abstained": false,
+        "cited_ids": [
+          "claim:triceratops-horridus:triceratops-horn-use:1.2.0"
+        ],
+        "target_cited": true,
+        "segments": 2,
+        "quotes_verified": true
+      },
+      {
+        "id": "q035",
+        "expected_state": "answerable",
+        "abstained": false,
+        "cited_ids": [
+          "claim:triceratops-horridus:triceratops-horn-use:1.2.0"
+        ],
+        "target_cited": true,
+        "segments": 2,
+        "quotes_verified": true
+      },
+      {
+        "id": "q036",
+        "expected_state": "answerable",
+        "abstained": false,
+        "cited_ids": [
+          "claim:triceratops-horridus:triceratops-horn-and-frill-shape:1.2.0"
+        ],
+        "target_cited": true,
+        "segments": 2,
+        "quotes_verified": true
+      },
+      {
+        "id": "q041",
+        "expected_state": "answerable",
+        "abstained": false,
+        "cited_ids": [
+          "claim:triceratops-horridus:triceratops-scaled-skin:1.2.0"
+        ],
+        "target_cited": true,
+        "segments": 2,
+        "quotes_verified": true
+      },
+      {
+        "id": "q055",
+        "expected_state": "insufficient_evidence",
+        "abstained": true,
+        "cited_ids": [],
+        "target_cited": false,
+        "segments": 0,
+        "quotes_verified": null
+      },
+      {
+        "id": "q056",
+        "expected_state": "insufficient_evidence",
+        "abstained": true,
+        "cited_ids": [],
+        "target_cited": false,
+        "segments": 0,
+        "quotes_verified": null
+      },
+      {
+        "id": "q058",
+        "expected_state": "insufficient_evidence",
+        "abstained": true,
+        "cited_ids": [],
+        "target_cited": false,
+        "segments": 0,
+        "quotes_verified": null
+      },
+      {
+        "id": "q063",
+        "expected_state": "insufficient_evidence",
+        "abstained": true,
+        "cited_ids": [],
+        "target_cited": false,
+        "segments": 0,
+        "quotes_verified": null
+      },
+      {
+        "id": "q078",
+        "expected_state": "insufficient_evidence",
+        "abstained": true,
+        "cited_ids": [],
+        "target_cited": false,
+        "segments": 0,
+        "quotes_verified": null
+      },
+      {
+        "id": "q085",
+        "expected_state": "answerable",
+        "abstained": true,
+        "cited_ids": [],
+        "target_cited": false,
+        "segments": 0,
+        "quotes_verified": null
+      }
+    ],
+    "bge": [
+      {
+        "id": "q019",
+        "expected_state": "answerable",
+        "abstained": false,
+        "cited_ids": [
+          "claim:tyrannosaurus-rex:trex-scaled-skin:1.4.0"
+        ],
+        "target_cited": true,
+        "segments": 2,
+        "quotes_verified": true
+      },
+      {
+        "id": "q020",
+        "expected_state": "answerable",
+        "abstained": true,
+        "cited_ids": [],
+        "target_cited": false,
+        "segments": 0,
+        "quotes_verified": null
+      },
+      {
+        "id": "q021",
+        "expected_state": "answerable",
+        "abstained": true,
+        "cited_ids": [],
+        "target_cited": false,
+        "segments": 0,
+        "quotes_verified": null
+      },
+      {
+        "id": "q022",
+        "expected_state": "answerable",
+        "abstained": false,
+        "cited_ids": [
+          "claim:tyrannosaurus-rex:trex-color-unknown:1.4.0"
+        ],
+        "target_cited": true,
+        "segments": 1,
+        "quotes_verified": true
+      },
+      {
+        "id": "q027",
+        "expected_state": "answerable",
+        "abstained": true,
+        "cited_ids": [],
+        "target_cited": false,
+        "segments": 0,
+        "quotes_verified": null
+      },
+      {
+        "id": "q028",
+        "expected_state": "answerable",
+        "abstained": true,
+        "cited_ids": [],
+        "target_cited": false,
+        "segments": 0,
+        "quotes_verified": null
+      },
+      {
+        "id": "q029",
+        "expected_state": "answerable",
+        "abstained": true,
+        "cited_ids": [],
+        "target_cited": false,
+        "segments": 0,
+        "quotes_verified": null
+      },
+      {
+        "id": "q030",
+        "expected_state": "answerable",
+        "abstained": true,
+        "cited_ids": [],
+        "target_cited": false,
+        "segments": 0,
+        "quotes_verified": null
+      },
+      {
+        "id": "q034",
+        "expected_state": "answerable",
+        "abstained": true,
+        "cited_ids": [],
+        "target_cited": false,
+        "segments": 0,
+        "quotes_verified": null
+      },
+      {
+        "id": "q035",
+        "expected_state": "answerable",
+        "abstained": true,
+        "cited_ids": [],
+        "target_cited": false,
+        "segments": 0,
+        "quotes_verified": null
+      },
+      {
+        "id": "q036",
+        "expected_state": "answerable",
+        "abstained": false,
+        "cited_ids": [
+          "claim:triceratops-horridus:triceratops-horn-and-frill-shape:1.2.0"
+        ],
+        "target_cited": true,
+        "segments": 2,
+        "quotes_verified": true
+      },
+      {
+        "id": "q041",
+        "expected_state": "answerable",
+        "abstained": false,
+        "cited_ids": [
+          "claim:triceratops-horridus:triceratops-scaled-skin:1.2.0"
+        ],
+        "target_cited": true,
+        "segments": 2,
+        "quotes_verified": true
+      },
+      {
+        "id": "q055",
+        "expected_state": "insufficient_evidence",
+        "abstained": true,
+        "cited_ids": [],
+        "target_cited": false,
+        "segments": 0,
+        "quotes_verified": null
+      },
+      {
+        "id": "q056",
+        "expected_state": "insufficient_evidence",
+        "abstained": true,
+        "cited_ids": [],
+        "target_cited": false,
+        "segments": 0,
+        "quotes_verified": null
+      },
+      {
+        "id": "q058",
+        "expected_state": "insufficient_evidence",
+        "abstained": true,
+        "cited_ids": [],
+        "target_cited": false,
+        "segments": 0,
+        "quotes_verified": null
+      },
+      {
+        "id": "q063",
+        "expected_state": "insufficient_evidence",
+        "abstained": true,
+        "cited_ids": [],
+        "target_cited": false,
+        "segments": 0,
+        "quotes_verified": null
+      },
+      {
+        "id": "q078",
+        "expected_state": "insufficient_evidence",
+        "abstained": true,
+        "cited_ids": [],
+        "target_cited": false,
+        "segments": 0,
+        "quotes_verified": null
+      },
+      {
+        "id": "q085",
+        "expected_state": "answerable",
+        "abstained": false,
+        "cited_ids": [
+          "claim:tyrannosaurus-rex:trex-short-forelimbs:1.4.0"
+        ],
+        "target_cited": true,
+        "segments": 2,
+        "quotes_verified": true
+      }
+    ]
+  },
+  "without_topic_check": {
+    "minilm": {
+      "unsupported": 5,
+      "unsupported_answered": 1,
+      "abstained": 4,
+      "correct_abstentions": 4,
+      "abstention_precision": 1.0,
+      "abstention_recall": 0.8,
+      "answerable": 13,
+      "answerable_answered": 13,
+      "answerable_target_cited": 11
+    },
+    "bge": {
+      "unsupported": 5,
+      "unsupported_answered": 1,
+      "abstained": 4,
+      "correct_abstentions": 4,
+      "abstention_precision": 1.0,
+      "abstention_recall": 0.8,
+      "answerable": 13,
+      "answerable_answered": 13,
+      "answerable_target_cited": 9
+    }
+  },
+  "public_smoke": {
+    "minilm": {
+      "answers": [
+        {
+          "target": "trex-scaled-skin",
+          "mode": "extractive",
+          "target_cited": true
+        },
+        {
+          "target": "triceratops-horn-use",
+          "mode": "extractive",
+          "target_cited": true
+        },
+        {
+          "target": "trex-color-unknown",
+          "mode": "extractive",
+          "target_cited": true
+        }
+      ],
+      "fixed": [
+        {
+          "id": "s001",
+          "abstained": true,
+          "closest_count": 3
+        },
+        {
+          "id": "s002",
+          "abstained": true,
+          "closest_count": 3
+        },
+        {
+          "id": "s003",
+          "abstained": true,
+          "closest_count": 1
+        },
+        {
+          "id": "s004",
+          "abstained": true,
+          "closest_count": 1
+        },
+        {
+          "id": "s005",
+          "abstained": true,
+          "closest_count": 3
+        },
+        {
+          "id": "s006",
+          "abstained": true,
+          "closest_count": 1
+        }
+      ]
+    },
+    "bge": {
+      "answers": [
+        {
+          "target": "trex-scaled-skin",
+          "mode": "extractive",
+          "target_cited": true
+        },
+        {
+          "target": "triceratops-horn-use",
+          "mode": "insufficient_evidence",
+          "target_cited": false
+        },
+        {
+          "target": "trex-color-unknown",
+          "mode": "extractive",
+          "target_cited": true
+        }
+      ],
+      "fixed": [
+        {
+          "id": "s001",
+          "abstained": true,
+          "closest_count": 3
+        },
+        {
+          "id": "s002",
+          "abstained": true,
+          "closest_count": 3
+        },
+        {
+          "id": "s003",
+          "abstained": true,
+          "closest_count": 1
+        },
+        {
+          "id": "s004",
+          "abstained": true,
+          "closest_count": 1
+        },
+        {
+          "id": "s005",
+          "abstained": true,
+          "closest_count": 3
+        },
+        {
+          "id": "s006",
+          "abstained": true,
+          "closest_count": 1
+        }
+      ]
+    }
+  }
+}

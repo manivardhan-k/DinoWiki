@@ -1,0 +1,105 @@
+{
+  "slug": "triceratops-horridus",
+  "scientificName": "Triceratops horridus",
+  "commonName": "Triceratops",
+  "aliases": ["Hatcher", "T. horridus"],
+  "status": "research_available",
+  "taxonomicStatus": "valid",
+  "acceptedSlug": null,
+  "summary": "A large, four-legged plant eater from the end of the Cretaceous in western North America. Two long brow horns, a shorter nose horn, and a broad bony frill gave its skull a distinctive outline.",
+  "classification": ["Dinosauria", "Ornithischia", "Ceratopsia", "Ceratopsidae", "Chasmosaurinae"],
+  "temporalRange": {
+    "minMa": 66,
+    "maxMa": 68,
+    "label": "Late Cretaceous · approximate Hell Creek interval"
+  },
+  "localities": ["Hell Creek Formation, Montana", "Niobrara County, Wyoming"],
+  "diet": "Herbivore",
+  "measurements": [
+    { "label": "Estimated body length", "value": "Approximately 6–8.5 m", "confidence": "medium" },
+    { "label": "Hatcher mount length", "value": "Approximately 6.4 m (21 ft)", "confidence": "high" }
+  ],
+  "discovery": "Othniel Charles Marsh named the species in 1889. The Smithsonian first exhibited Hatcher in 1905. Its preparators later revised the composite mount using casts and digital models of individual bones.",
+  "fossilBasis": "Skulls from the Hell Creek Formation document variation in the horns and frill. The Smithsonian’s Hatcher exhibit assembles casts and reconstructed elements from multiple individuals. Its digital model records that museum mount.",
+  "claims": [
+    {
+      "id": "triceratops-horn-and-frill-shape",
+      "topic": "Horns and frill",
+      "claim": "The skull has two long bony horn cores above the eyes, a smaller nasal horn core, and a broad frill. In adult Triceratops skulls, the brow horn cores curve forward and the edge of the frill becomes smoother with age.",
+      "evidenceClass": "direct",
+      "confidence": "high",
+      "referenceIds": ["smithsonian-hatcher-3d", "scannella-2014-triceratops", "horner-goodwin-2006-triceratops-skull"],
+      "competingInterpretation": "The fossil preserves the bony cores. The exact outline and length of the outer horn coverings in life are uncertain.",
+      "reviewedAt": "2026-11-27"
+    },
+    {
+      "id": "triceratops-hell-creek-range",
+      "topic": "Fossil distribution",
+      "claim": "A survey of more than 50 Triceratops skulls from Montana found T. horridus lower in the Hell Creek Formation and T. prorsus in the upper third, with intermediate skull forms in the middle.",
+      "evidenceClass": "direct",
+      "confidence": "high",
+      "referenceIds": ["scannella-2014-triceratops"],
+      "competingInterpretation": "The ages shown describe the approximate formation interval. The surveyed skulls establish relative position within it, and the evolutionary relationship between the forms remains an interpretation.",
+      "reviewedAt": "2026-11-26"
+    },
+    {
+      "id": "triceratops-slicing-dentition",
+      "topic": "Feeding",
+      "claim": "Triceratops had closely packed groups of teeth. Differences in how their tissues wore helped keep sharp slicing edges for processing plants.",
+      "evidenceClass": "biomechanical_inference",
+      "confidence": "high",
+      "referenceIds": ["erickson-2015-triceratops-dentition"],
+      "competingInterpretation": "Tooth structure and wear constrain how it fed. Its exact diet is uncertain.",
+      "reviewedAt": "2026-11-26"
+    },
+    {
+      "id": "triceratops-horn-use",
+      "topic": "Horn use",
+      "claim": "A comparison of skull injuries in Triceratops and Centrosaurus found a pattern consistent with Triceratops using its brow horns in encounters with others of its kind.",
+      "evidenceClass": "biomechanical_inference",
+      "confidence": "medium",
+      "referenceIds": ["farke-2009-triceratops-combat"],
+      "competingInterpretation": "Injury patterns leave room for other explanations and for other uses of the horns and frill, including display.",
+      "reviewedAt": "2026-11-26"
+    },
+    {
+      "id": "triceratops-estimated-length",
+      "topic": "Body size",
+      "claim": "The American Museum of Natural History gives an estimated length of 6–8.5 m for T. horridus. The Smithsonian’s Hatcher composite measures about 6.4 m as mounted.",
+      "evidenceClass": "biomechanical_inference",
+      "confidence": "medium",
+      "referenceIds": ["amnh-triceratops-horridus", "smithsonian-hatcher-3d"],
+      "reviewedAt": "2026-11-26"
+    },
+    {
+      "id": "triceratops-scaled-skin",
+      "topic": "Skin covering",
+      "claim": "Skin impressions from the flank of Triceratops horridus specimen HMNS PV.1506 preserve large polygonal scales among smaller scales.",
+      "evidenceClass": "direct",
+      "confidence": "high",
+      "referenceIds": ["bell-2022-ceratopsian-skin"],
+      "competingInterpretation": "The impressions document patches of skin. The illustration extrapolates a scaly covering and uses imagined colors, soft-tissue contours, and horn sheath shapes.",
+      "reviewedAt": "2026-11-27"
+    }
+  ],
+  "referenceIds": [
+    "smithsonian-hatcher-3d",
+    "smithsonian-hatcher-history",
+    "amnh-triceratops-horridus",
+    "scannella-2014-triceratops",
+    "horner-goodwin-2006-triceratops-skull",
+    "erickson-2015-triceratops-dentition",
+    "farke-2009-triceratops-combat",
+    "bell-2022-ceratopsian-skin"
+  ],
+  "reviewedAt": "2026-11-27",
+  "recordVersion": "1.2.0",
+  "assets": {
+    "exterior": null,
+    "skeleton": null,
+    "evidenceSkeleton": null,
+    "colorVariants": [],
+    "hotspots": [],
+    "reviewedAgainstBrief": false
+  }
+}

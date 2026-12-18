@@ -1,0 +1,1392 @@
+{
+  "started_utc": "2026-12-05T13:55:51.724662+00:00",
+  "finished_utc": "2026-12-05T13:56:15.449676+00:00",
+  "head": "4ad58f6c8c9b3b88ccb2366a27b660c4901fae04",
+  "backend_sha256": {
+    "__init__.py": "b059ca8a3f5156f349d22be65713097989959be995e46c7ca0f6ff139fe8740e",
+    "answers.py": "fc812e089752f109c9ab526a93660688143be861eda46d64cf27dc8f2313b629",
+    "contracts.py": "87c27736a96a1cb1a57a5bfb8b306cbdcbdb110a49d665b2fd6228fd4dc78ce6",
+    "corpus.py": "503505ecb53fee69ca52eb012427e4e91ccf6924779c8d33de7c9c38ca753b26",
+    "embeddings.py": "2a4de0e961acc7d16928f7159f7f78bfd1c8c3c0b15873ed905ade36bad6df7f",
+    "evidence.py": "87a1520143eaf14f37dce31598a1d5da26898f245c0ccd7d54300b9404b6b863",
+    "main.py": "dfb50ed45c092fb24f79e5f796573c5c3915e579bfd730caa1189dfec8f38089",
+    "retrieval.py": "3cac3f5e0878c0ee06665a125c1ae047c57bd5fc3159f1a601869f0822c9091e"
+  },
+  "hardware": {
+    "os": "macOS-27.2.1-arm64-arm-64bit",
+    "arch": "arm64",
+    "cores": 10,
+    "cpu": "Apple M2 Pro",
+    "memory_bytes": "17179869184",
+    "loadavg_start": [
+      3.69873046875,
+      4.9375,
+      4.39306640625
+    ],
+    "loadavg_end": [
+      3.458984375,
+      4.78076171875,
+      4.3515625
+    ]
+  },
+  "dependencies": {
+    "onnxruntime": "1.32.0",
+    "tokenizers": "0.23.3",
+    "numpy": "2.5.5",
+    "fastapi": "0.165.1",
+    "httpx": "0.29.0"
+  },
+  "python": "3.12.13",
+  "queries": [
+    "Were tyrannosaur scales preserved everywhere?",
+    "Did horns prove combat?",
+    "Do we know the original color of T. rex?",
+    "What is known about Velociraptor skin?"
+  ],
+  "top_k": 6,
+  "warm_cycles": 8,
+  "cold_repeats": 3,
+  "percentiles": "nearest rank",
+  "timer": "perf_counter_ns",
+  "corpus_version": "d88fb943d87ead50315e3a1fd5f5dd4ec83d6cba37228512241dbab54d5adf04",
+  "records": 88,
+  "bytes_on_disk": {
+    ".artifacts/tier1.json": 71595,
+    ".artifacts/dense-bge.npz": 175844,
+    ".artifacts/dense-minilm.npz": 175912,
+    ".models/bge/5c38ec7c405ec4b44b94cc5a9bb96e735b38267a/model.onnx": 133093490,
+    ".models/minilm/1110a243fdf4706b3f48f1d95db1a4f5529b4d41/model.onnx": 90405214,
+    ".models/bge/5c38ec7c405ec4b44b94cc5a9bb96e735b38267a/tokenizer.json": 711396,
+    ".models/minilm/1110a243fdf4706b3f48f1d95db1a4f5529b4d41/tokenizer.json": 466247
+  },
+  "cold": {
+    "import/none": {
+      "n": 3,
+      "p50_ms": 162.761792,
+      "p95_ms": 255.093458,
+      "ms": [
+        255.093458,
+        156.695208,
+        162.761792
+      ],
+      "peak_rss_mib": [
+        45.296875,
+        45.25,
+        45.59375
+      ]
+    },
+    "health/minilm": {
+      "n": 3,
+      "p50_ms": 274.762834,
+      "p95_ms": 390.208042,
+      "ms": [
+        390.208042,
+        274.762834,
+        256.671042
+      ],
+      "peak_rss_mib": [
+        362.90625,
+        372.5,
+        358.703125
+      ]
+    },
+    "health/bge": {
+      "n": 3,
+      "p50_ms": 421.398833,
+      "p95_ms": 427.35975,
+      "ms": [
+        421.398833,
+        427.35975,
+        403.526459
+      ],
+      "peak_rss_mib": [
+        528.671875,
+        532.21875,
+        544.375
+      ]
+    },
+    "keyword": {
+      "n": 3,
+      "p50_ms": 5.370208,
+      "p95_ms": 7.506041,
+      "ms": [
+        7.506041,
+        5.356375,
+        5.370208
+      ],
+      "peak_rss_mib": [
+        49.296875,
+        49.453125,
+        49.265625
+      ]
+    },
+    "semantic/minilm": {
+      "n": 3,
+      "p50_ms": 276.168458,
+      "p95_ms": 295.620625,
+      "ms": [
+        269.107959,
+        295.620625,
+        276.168458
+      ],
+      "peak_rss_mib": [
+        361.09375,
+        370.03125,
+        375.421875
+      ]
+    },
+    "hybrid/minilm": {
+      "n": 3,
+      "p50_ms": 269.653375,
+      "p95_ms": 338.796417,
+      "ms": [
+        269.653375,
+        251.288167,
+        338.796417
+      ],
+      "peak_rss_mib": [
+        367.546875,
+        372.453125,
+        365.671875
+      ]
+    },
+    "ask/minilm": {
+      "n": 3,
+      "p50_ms": 307.738167,
+      "p95_ms": 322.306625,
+      "ms": [
+        306.989875,
+        307.738167,
+        322.306625
+      ],
+      "peak_rss_mib": [
+        365.625,
+        365.53125,
+        369.25
+      ]
+    },
+    "semantic/bge": {
+      "n": 3,
+      "p50_ms": 368.937916,
+      "p95_ms": 410.257792,
+      "ms": [
+        410.257792,
+        362.818875,
+        368.937916
+      ],
+      "peak_rss_mib": [
+        534.484375,
+        558.328125,
+        534.90625
+      ]
+    },
+    "hybrid/bge": {
+      "n": 3,
+      "p50_ms": 393.560542,
+      "p95_ms": 396.535333,
+      "ms": [
+        388.51875,
+        396.535333,
+        393.560542
+      ],
+      "peak_rss_mib": [
+        558.15625,
+        558.453125,
+        558.28125
+      ]
+    },
+    "ask/bge": {
+      "n": 3,
+      "p50_ms": 411.924792,
+      "p95_ms": 483.246333,
+      "ms": [
+        483.246333,
+        411.924792,
+        410.9265
+      ],
+      "peak_rss_mib": [
+        534.796875,
+        553.875,
+        538.171875
+      ]
+    }
+  },
+  "warm": {
+    "keyword": {
+      "n": 32,
+      "p50_ms": 2.496459,
+      "p95_ms": 2.731042,
+      "samples": [
+        {
+          "query_index": 0,
+          "ms": 2.731042,
+          "outcome": "keyword"
+        },
+        {
+          "query_index": 1,
+          "ms": 2.506291,
+          "outcome": "keyword"
+        },
+        {
+          "query_index": 2,
+          "ms": 2.607,
+          "outcome": "keyword"
+        },
+        {
+          "query_index": 3,
+          "ms": 2.52925,
+          "outcome": "keyword"
+        },
+        {
+          "query_index": 0,
+          "ms": 2.554083,
+          "outcome": "keyword"
+        },
+        {
+          "query_index": 1,
+          "ms": 2.521708,
+          "outcome": "keyword"
+        },
+        {
+          "query_index": 2,
+          "ms": 2.566167,
+          "outcome": "keyword"
+        },
+        {
+          "query_index": 3,
+          "ms": 2.449708,
+          "outcome": "keyword"
+        },
+        {
+          "query_index": 0,
+          "ms": 2.403916,
+          "outcome": "keyword"
+        },
+        {
+          "query_index": 1,
+          "ms": 2.49425,
+          "outcome": "keyword"
+        },
+        {
+          "query_index": 2,
+          "ms": 2.50175,
+          "outcome": "keyword"
+        },
+        {
+          "query_index": 3,
+          "ms": 2.510916,
+          "outcome": "keyword"
+        },
+        {
+          "query_index": 0,
+          "ms": 2.47425,
+          "outcome": "keyword"
+        },
+        {
+          "query_index": 1,
+          "ms": 2.483417,
+          "outcome": "keyword"
+        },
+        {
+          "query_index": 2,
+          "ms": 2.555167,
+          "outcome": "keyword"
+        },
+        {
+          "query_index": 3,
+          "ms": 2.494875,
+          "outcome": "keyword"
+        },
+        {
+          "query_index": 0,
+          "ms": 2.4765,
+          "outcome": "keyword"
+        },
+        {
+          "query_index": 1,
+          "ms": 2.472125,
+          "outcome": "keyword"
+        },
+        {
+          "query_index": 2,
+          "ms": 2.491166,
+          "outcome": "keyword"
+        },
+        {
+          "query_index": 3,
+          "ms": 2.471208,
+          "outcome": "keyword"
+        },
+        {
+          "query_index": 0,
+          "ms": 2.470417,
+          "outcome": "keyword"
+        },
+        {
+          "query_index": 1,
+          "ms": 2.527291,
+          "outcome": "keyword"
+        },
+        {
+          "query_index": 2,
+          "ms": 2.496459,
+          "outcome": "keyword"
+        },
+        {
+          "query_index": 3,
+          "ms": 2.510791,
+          "outcome": "keyword"
+        },
+        {
+          "query_index": 0,
+          "ms": 2.493167,
+          "outcome": "keyword"
+        },
+        {
+          "query_index": 1,
+          "ms": 2.969583,
+          "outcome": "keyword"
+        },
+        {
+          "query_index": 2,
+          "ms": 2.517917,
+          "outcome": "keyword"
+        },
+        {
+          "query_index": 3,
+          "ms": 2.493333,
+          "outcome": "keyword"
+        },
+        {
+          "query_index": 0,
+          "ms": 2.469875,
+          "outcome": "keyword"
+        },
+        {
+          "query_index": 1,
+          "ms": 2.611209,
+          "outcome": "keyword"
+        },
+        {
+          "query_index": 2,
+          "ms": 2.484792,
+          "outcome": "keyword"
+        },
+        {
+          "query_index": 3,
+          "ms": 2.501458,
+          "outcome": "keyword"
+        }
+      ],
+      "peak_rss_mib": 50.5625
+    },
+    "semantic/minilm": {
+      "n": 32,
+      "p50_ms": 7.479917,
+      "p95_ms": 8.468541,
+      "samples": [
+        {
+          "query_index": 0,
+          "ms": 8.460833,
+          "outcome": "semantic"
+        },
+        {
+          "query_index": 1,
+          "ms": 6.763709,
+          "outcome": "semantic"
+        },
+        {
+          "query_index": 2,
+          "ms": 7.902,
+          "outcome": "semantic"
+        },
+        {
+          "query_index": 3,
+          "ms": 7.958958,
+          "outcome": "semantic"
+        },
+        {
+          "query_index": 0,
+          "ms": 7.7925,
+          "outcome": "semantic"
+        },
+        {
+          "query_index": 1,
+          "ms": 7.479917,
+          "outcome": "semantic"
+        },
+        {
+          "query_index": 2,
+          "ms": 8.177042,
+          "outcome": "semantic"
+        },
+        {
+          "query_index": 3,
+          "ms": 8.468541,
+          "outcome": "semantic"
+        },
+        {
+          "query_index": 0,
+          "ms": 8.742083,
+          "outcome": "semantic"
+        },
+        {
+          "query_index": 1,
+          "ms": 7.850834,
+          "outcome": "semantic"
+        },
+        {
+          "query_index": 2,
+          "ms": 8.314084,
+          "outcome": "semantic"
+        },
+        {
+          "query_index": 3,
+          "ms": 7.62725,
+          "outcome": "semantic"
+        },
+        {
+          "query_index": 0,
+          "ms": 7.187167,
+          "outcome": "semantic"
+        },
+        {
+          "query_index": 1,
+          "ms": 6.293458,
+          "outcome": "semantic"
+        },
+        {
+          "query_index": 2,
+          "ms": 7.987833,
+          "outcome": "semantic"
+        },
+        {
+          "query_index": 3,
+          "ms": 7.487292,
+          "outcome": "semantic"
+        },
+        {
+          "query_index": 0,
+          "ms": 7.138375,
+          "outcome": "semantic"
+        },
+        {
+          "query_index": 1,
+          "ms": 7.179209,
+          "outcome": "semantic"
+        },
+        {
+          "query_index": 2,
+          "ms": 7.453292,
+          "outcome": "semantic"
+        },
+        {
+          "query_index": 3,
+          "ms": 7.46075,
+          "outcome": "semantic"
+        },
+        {
+          "query_index": 0,
+          "ms": 7.89775,
+          "outcome": "semantic"
+        },
+        {
+          "query_index": 1,
+          "ms": 6.339417,
+          "outcome": "semantic"
+        },
+        {
+          "query_index": 2,
+          "ms": 7.936583,
+          "outcome": "semantic"
+        },
+        {
+          "query_index": 3,
+          "ms": 7.373167,
+          "outcome": "semantic"
+        },
+        {
+          "query_index": 0,
+          "ms": 6.964875,
+          "outcome": "semantic"
+        },
+        {
+          "query_index": 1,
+          "ms": 6.144875,
+          "outcome": "semantic"
+        },
+        {
+          "query_index": 2,
+          "ms": 7.123625,
+          "outcome": "semantic"
+        },
+        {
+          "query_index": 3,
+          "ms": 7.982,
+          "outcome": "semantic"
+        },
+        {
+          "query_index": 0,
+          "ms": 6.97875,
+          "outcome": "semantic"
+        },
+        {
+          "query_index": 1,
+          "ms": 6.151208,
+          "outcome": "semantic"
+        },
+        {
+          "query_index": 2,
+          "ms": 7.884542,
+          "outcome": "semantic"
+        },
+        {
+          "query_index": 3,
+          "ms": 7.16,
+          "outcome": "semantic"
+        }
+      ],
+      "peak_rss_mib": 367.015625
+    },
+    "hybrid/minilm": {
+      "n": 32,
+      "p50_ms": 7.879792,
+      "p95_ms": 13.659625,
+      "samples": [
+        {
+          "query_index": 0,
+          "ms": 9.672583,
+          "outcome": "hybrid"
+        },
+        {
+          "query_index": 1,
+          "ms": 8.067625,
+          "outcome": "hybrid"
+        },
+        {
+          "query_index": 2,
+          "ms": 9.256667,
+          "outcome": "hybrid"
+        },
+        {
+          "query_index": 3,
+          "ms": 9.1355,
+          "outcome": "hybrid"
+        },
+        {
+          "query_index": 0,
+          "ms": 8.239833,
+          "outcome": "hybrid"
+        },
+        {
+          "query_index": 1,
+          "ms": 7.260083,
+          "outcome": "hybrid"
+        },
+        {
+          "query_index": 2,
+          "ms": 8.324958,
+          "outcome": "hybrid"
+        },
+        {
+          "query_index": 3,
+          "ms": 7.965417,
+          "outcome": "hybrid"
+        },
+        {
+          "query_index": 0,
+          "ms": 7.568416,
+          "outcome": "hybrid"
+        },
+        {
+          "query_index": 1,
+          "ms": 6.812375,
+          "outcome": "hybrid"
+        },
+        {
+          "query_index": 2,
+          "ms": 7.800416,
+          "outcome": "hybrid"
+        },
+        {
+          "query_index": 3,
+          "ms": 16.393,
+          "outcome": "hybrid"
+        },
+        {
+          "query_index": 0,
+          "ms": 8.071042,
+          "outcome": "hybrid"
+        },
+        {
+          "query_index": 1,
+          "ms": 13.343417,
+          "outcome": "hybrid"
+        },
+        {
+          "query_index": 2,
+          "ms": 7.958042,
+          "outcome": "hybrid"
+        },
+        {
+          "query_index": 3,
+          "ms": 7.879792,
+          "outcome": "hybrid"
+        },
+        {
+          "query_index": 0,
+          "ms": 7.3725,
+          "outcome": "hybrid"
+        },
+        {
+          "query_index": 1,
+          "ms": 6.865584,
+          "outcome": "hybrid"
+        },
+        {
+          "query_index": 2,
+          "ms": 13.659625,
+          "outcome": "hybrid"
+        },
+        {
+          "query_index": 3,
+          "ms": 7.678084,
+          "outcome": "hybrid"
+        },
+        {
+          "query_index": 0,
+          "ms": 9.9685,
+          "outcome": "hybrid"
+        },
+        {
+          "query_index": 1,
+          "ms": 7.23325,
+          "outcome": "hybrid"
+        },
+        {
+          "query_index": 2,
+          "ms": 8.043875,
+          "outcome": "hybrid"
+        },
+        {
+          "query_index": 3,
+          "ms": 8.07375,
+          "outcome": "hybrid"
+        },
+        {
+          "query_index": 0,
+          "ms": 7.27625,
+          "outcome": "hybrid"
+        },
+        {
+          "query_index": 1,
+          "ms": 6.648791,
+          "outcome": "hybrid"
+        },
+        {
+          "query_index": 2,
+          "ms": 7.790625,
+          "outcome": "hybrid"
+        },
+        {
+          "query_index": 3,
+          "ms": 7.892208,
+          "outcome": "hybrid"
+        },
+        {
+          "query_index": 0,
+          "ms": 7.259208,
+          "outcome": "hybrid"
+        },
+        {
+          "query_index": 1,
+          "ms": 6.421292,
+          "outcome": "hybrid"
+        },
+        {
+          "query_index": 2,
+          "ms": 7.583375,
+          "outcome": "hybrid"
+        },
+        {
+          "query_index": 3,
+          "ms": 7.473292,
+          "outcome": "hybrid"
+        }
+      ],
+      "peak_rss_mib": 366.375
+    },
+    "ask/minilm": {
+      "n": 32,
+      "p50_ms": 7.288,
+      "p95_ms": 8.686083,
+      "samples": [
+        {
+          "query_index": 0,
+          "ms": 8.686083,
+          "outcome": "extractive"
+        },
+        {
+          "query_index": 1,
+          "ms": 7.676292,
+          "outcome": "insufficient_evidence"
+        },
+        {
+          "query_index": 2,
+          "ms": 13.853875,
+          "outcome": "extractive"
+        },
+        {
+          "query_index": 3,
+          "ms": 7.663833,
+          "outcome": "insufficient_evidence"
+        },
+        {
+          "query_index": 0,
+          "ms": 7.792958,
+          "outcome": "extractive"
+        },
+        {
+          "query_index": 1,
+          "ms": 6.697666,
+          "outcome": "insufficient_evidence"
+        },
+        {
+          "query_index": 2,
+          "ms": 7.337958,
+          "outcome": "extractive"
+        },
+        {
+          "query_index": 3,
+          "ms": 7.08225,
+          "outcome": "insufficient_evidence"
+        },
+        {
+          "query_index": 0,
+          "ms": 7.280167,
+          "outcome": "extractive"
+        },
+        {
+          "query_index": 1,
+          "ms": 6.511334,
+          "outcome": "insufficient_evidence"
+        },
+        {
+          "query_index": 2,
+          "ms": 7.533083,
+          "outcome": "extractive"
+        },
+        {
+          "query_index": 3,
+          "ms": 7.105458,
+          "outcome": "insufficient_evidence"
+        },
+        {
+          "query_index": 0,
+          "ms": 7.345792,
+          "outcome": "extractive"
+        },
+        {
+          "query_index": 1,
+          "ms": 6.794625,
+          "outcome": "insufficient_evidence"
+        },
+        {
+          "query_index": 2,
+          "ms": 7.315709,
+          "outcome": "extractive"
+        },
+        {
+          "query_index": 3,
+          "ms": 7.061625,
+          "outcome": "insufficient_evidence"
+        },
+        {
+          "query_index": 0,
+          "ms": 7.890666,
+          "outcome": "extractive"
+        },
+        {
+          "query_index": 1,
+          "ms": 7.353625,
+          "outcome": "insufficient_evidence"
+        },
+        {
+          "query_index": 2,
+          "ms": 7.532542,
+          "outcome": "extractive"
+        },
+        {
+          "query_index": 3,
+          "ms": 7.256917,
+          "outcome": "insufficient_evidence"
+        },
+        {
+          "query_index": 0,
+          "ms": 7.437917,
+          "outcome": "extractive"
+        },
+        {
+          "query_index": 1,
+          "ms": 6.644792,
+          "outcome": "insufficient_evidence"
+        },
+        {
+          "query_index": 2,
+          "ms": 7.288,
+          "outcome": "extractive"
+        },
+        {
+          "query_index": 3,
+          "ms": 6.975625,
+          "outcome": "insufficient_evidence"
+        },
+        {
+          "query_index": 0,
+          "ms": 7.289166,
+          "outcome": "extractive"
+        },
+        {
+          "query_index": 1,
+          "ms": 6.44775,
+          "outcome": "insufficient_evidence"
+        },
+        {
+          "query_index": 2,
+          "ms": 7.1915,
+          "outcome": "extractive"
+        },
+        {
+          "query_index": 3,
+          "ms": 6.946334,
+          "outcome": "insufficient_evidence"
+        },
+        {
+          "query_index": 0,
+          "ms": 7.336875,
+          "outcome": "extractive"
+        },
+        {
+          "query_index": 1,
+          "ms": 6.470041,
+          "outcome": "insufficient_evidence"
+        },
+        {
+          "query_index": 2,
+          "ms": 7.2455,
+          "outcome": "extractive"
+        },
+        {
+          "query_index": 3,
+          "ms": 7.502583,
+          "outcome": "insufficient_evidence"
+        }
+      ],
+      "peak_rss_mib": 371.875
+    },
+    "semantic/bge": {
+      "n": 32,
+      "p50_ms": 13.419875,
+      "p95_ms": 15.231959,
+      "samples": [
+        {
+          "query_index": 0,
+          "ms": 15.427792,
+          "outcome": "semantic"
+        },
+        {
+          "query_index": 1,
+          "ms": 12.779125,
+          "outcome": "semantic"
+        },
+        {
+          "query_index": 2,
+          "ms": 14.718167,
+          "outcome": "semantic"
+        },
+        {
+          "query_index": 3,
+          "ms": 14.64025,
+          "outcome": "semantic"
+        },
+        {
+          "query_index": 0,
+          "ms": 13.573,
+          "outcome": "semantic"
+        },
+        {
+          "query_index": 1,
+          "ms": 12.058125,
+          "outcome": "semantic"
+        },
+        {
+          "query_index": 2,
+          "ms": 13.78675,
+          "outcome": "semantic"
+        },
+        {
+          "query_index": 3,
+          "ms": 14.101,
+          "outcome": "semantic"
+        },
+        {
+          "query_index": 0,
+          "ms": 13.61075,
+          "outcome": "semantic"
+        },
+        {
+          "query_index": 1,
+          "ms": 11.978417,
+          "outcome": "semantic"
+        },
+        {
+          "query_index": 2,
+          "ms": 13.929917,
+          "outcome": "semantic"
+        },
+        {
+          "query_index": 3,
+          "ms": 15.231959,
+          "outcome": "semantic"
+        },
+        {
+          "query_index": 0,
+          "ms": 13.3115,
+          "outcome": "semantic"
+        },
+        {
+          "query_index": 1,
+          "ms": 11.536333,
+          "outcome": "semantic"
+        },
+        {
+          "query_index": 2,
+          "ms": 13.419875,
+          "outcome": "semantic"
+        },
+        {
+          "query_index": 3,
+          "ms": 13.565875,
+          "outcome": "semantic"
+        },
+        {
+          "query_index": 0,
+          "ms": 13.201875,
+          "outcome": "semantic"
+        },
+        {
+          "query_index": 1,
+          "ms": 11.61425,
+          "outcome": "semantic"
+        },
+        {
+          "query_index": 2,
+          "ms": 13.391792,
+          "outcome": "semantic"
+        },
+        {
+          "query_index": 3,
+          "ms": 13.624708,
+          "outcome": "semantic"
+        },
+        {
+          "query_index": 0,
+          "ms": 13.134042,
+          "outcome": "semantic"
+        },
+        {
+          "query_index": 1,
+          "ms": 11.520208,
+          "outcome": "semantic"
+        },
+        {
+          "query_index": 2,
+          "ms": 13.435334,
+          "outcome": "semantic"
+        },
+        {
+          "query_index": 3,
+          "ms": 13.595333,
+          "outcome": "semantic"
+        },
+        {
+          "query_index": 0,
+          "ms": 13.237833,
+          "outcome": "semantic"
+        },
+        {
+          "query_index": 1,
+          "ms": 11.656959,
+          "outcome": "semantic"
+        },
+        {
+          "query_index": 2,
+          "ms": 13.394459,
+          "outcome": "semantic"
+        },
+        {
+          "query_index": 3,
+          "ms": 13.605791,
+          "outcome": "semantic"
+        },
+        {
+          "query_index": 0,
+          "ms": 13.133417,
+          "outcome": "semantic"
+        },
+        {
+          "query_index": 1,
+          "ms": 11.625583,
+          "outcome": "semantic"
+        },
+        {
+          "query_index": 2,
+          "ms": 13.446541,
+          "outcome": "semantic"
+        },
+        {
+          "query_index": 3,
+          "ms": 13.627208,
+          "outcome": "semantic"
+        }
+      ],
+      "peak_rss_mib": 539.125
+    },
+    "hybrid/bge": {
+      "n": 32,
+      "p50_ms": 13.586667,
+      "p95_ms": 14.920041,
+      "samples": [
+        {
+          "query_index": 0,
+          "ms": 15.576583,
+          "outcome": "hybrid"
+        },
+        {
+          "query_index": 1,
+          "ms": 12.976542,
+          "outcome": "hybrid"
+        },
+        {
+          "query_index": 2,
+          "ms": 14.920041,
+          "outcome": "hybrid"
+        },
+        {
+          "query_index": 3,
+          "ms": 14.657291,
+          "outcome": "hybrid"
+        },
+        {
+          "query_index": 0,
+          "ms": 13.657667,
+          "outcome": "hybrid"
+        },
+        {
+          "query_index": 1,
+          "ms": 13.057708,
+          "outcome": "hybrid"
+        },
+        {
+          "query_index": 2,
+          "ms": 14.021,
+          "outcome": "hybrid"
+        },
+        {
+          "query_index": 3,
+          "ms": 14.258708,
+          "outcome": "hybrid"
+        },
+        {
+          "query_index": 0,
+          "ms": 13.646,
+          "outcome": "hybrid"
+        },
+        {
+          "query_index": 1,
+          "ms": 11.763791,
+          "outcome": "hybrid"
+        },
+        {
+          "query_index": 2,
+          "ms": 13.5785,
+          "outcome": "hybrid"
+        },
+        {
+          "query_index": 3,
+          "ms": 14.585333,
+          "outcome": "hybrid"
+        },
+        {
+          "query_index": 0,
+          "ms": 12.943334,
+          "outcome": "hybrid"
+        },
+        {
+          "query_index": 1,
+          "ms": 11.776458,
+          "outcome": "hybrid"
+        },
+        {
+          "query_index": 2,
+          "ms": 14.366209,
+          "outcome": "hybrid"
+        },
+        {
+          "query_index": 3,
+          "ms": 13.919583,
+          "outcome": "hybrid"
+        },
+        {
+          "query_index": 0,
+          "ms": 13.325792,
+          "outcome": "hybrid"
+        },
+        {
+          "query_index": 1,
+          "ms": 11.785333,
+          "outcome": "hybrid"
+        },
+        {
+          "query_index": 2,
+          "ms": 13.586667,
+          "outcome": "hybrid"
+        },
+        {
+          "query_index": 3,
+          "ms": 14.456292,
+          "outcome": "hybrid"
+        },
+        {
+          "query_index": 0,
+          "ms": 13.406459,
+          "outcome": "hybrid"
+        },
+        {
+          "query_index": 1,
+          "ms": 11.82325,
+          "outcome": "hybrid"
+        },
+        {
+          "query_index": 2,
+          "ms": 14.273959,
+          "outcome": "hybrid"
+        },
+        {
+          "query_index": 3,
+          "ms": 13.293708,
+          "outcome": "hybrid"
+        },
+        {
+          "query_index": 0,
+          "ms": 13.394875,
+          "outcome": "hybrid"
+        },
+        {
+          "query_index": 1,
+          "ms": 11.768333,
+          "outcome": "hybrid"
+        },
+        {
+          "query_index": 2,
+          "ms": 13.646209,
+          "outcome": "hybrid"
+        },
+        {
+          "query_index": 3,
+          "ms": 13.848333,
+          "outcome": "hybrid"
+        },
+        {
+          "query_index": 0,
+          "ms": 13.45175,
+          "outcome": "hybrid"
+        },
+        {
+          "query_index": 1,
+          "ms": 11.774959,
+          "outcome": "hybrid"
+        },
+        {
+          "query_index": 2,
+          "ms": 14.437584,
+          "outcome": "hybrid"
+        },
+        {
+          "query_index": 3,
+          "ms": 13.871334,
+          "outcome": "hybrid"
+        }
+      ],
+      "peak_rss_mib": 558.484375
+    },
+    "ask/bge": {
+      "n": 32,
+      "p50_ms": 13.791875,
+      "p95_ms": 15.037708,
+      "samples": [
+        {
+          "query_index": 0,
+          "ms": 15.868292,
+          "outcome": "extractive"
+        },
+        {
+          "query_index": 1,
+          "ms": 13.612417,
+          "outcome": "extractive"
+        },
+        {
+          "query_index": 2,
+          "ms": 15.037708,
+          "outcome": "extractive"
+        },
+        {
+          "query_index": 3,
+          "ms": 14.734083,
+          "outcome": "insufficient_evidence"
+        },
+        {
+          "query_index": 0,
+          "ms": 14.177375,
+          "outcome": "extractive"
+        },
+        {
+          "query_index": 1,
+          "ms": 12.498708,
+          "outcome": "extractive"
+        },
+        {
+          "query_index": 2,
+          "ms": 14.057958,
+          "outcome": "extractive"
+        },
+        {
+          "query_index": 3,
+          "ms": 14.112292,
+          "outcome": "insufficient_evidence"
+        },
+        {
+          "query_index": 0,
+          "ms": 14.100666,
+          "outcome": "extractive"
+        },
+        {
+          "query_index": 1,
+          "ms": 12.488666,
+          "outcome": "extractive"
+        },
+        {
+          "query_index": 2,
+          "ms": 13.739458,
+          "outcome": "extractive"
+        },
+        {
+          "query_index": 3,
+          "ms": 13.667792,
+          "outcome": "insufficient_evidence"
+        },
+        {
+          "query_index": 0,
+          "ms": 13.779708,
+          "outcome": "extractive"
+        },
+        {
+          "query_index": 1,
+          "ms": 12.170333,
+          "outcome": "extractive"
+        },
+        {
+          "query_index": 2,
+          "ms": 13.881042,
+          "outcome": "extractive"
+        },
+        {
+          "query_index": 3,
+          "ms": 13.791875,
+          "outcome": "insufficient_evidence"
+        },
+        {
+          "query_index": 0,
+          "ms": 13.85125,
+          "outcome": "extractive"
+        },
+        {
+          "query_index": 1,
+          "ms": 12.17875,
+          "outcome": "extractive"
+        },
+        {
+          "query_index": 2,
+          "ms": 13.800416,
+          "outcome": "extractive"
+        },
+        {
+          "query_index": 3,
+          "ms": 13.852834,
+          "outcome": "insufficient_evidence"
+        },
+        {
+          "query_index": 0,
+          "ms": 13.82775,
+          "outcome": "extractive"
+        },
+        {
+          "query_index": 1,
+          "ms": 12.052667,
+          "outcome": "extractive"
+        },
+        {
+          "query_index": 2,
+          "ms": 13.848,
+          "outcome": "extractive"
+        },
+        {
+          "query_index": 3,
+          "ms": 13.702875,
+          "outcome": "insufficient_evidence"
+        },
+        {
+          "query_index": 0,
+          "ms": 13.655458,
+          "outcome": "extractive"
+        },
+        {
+          "query_index": 1,
+          "ms": 12.198625,
+          "outcome": "extractive"
+        },
+        {
+          "query_index": 2,
+          "ms": 13.959208,
+          "outcome": "extractive"
+        },
+        {
+          "query_index": 3,
+          "ms": 13.828625,
+          "outcome": "insufficient_evidence"
+        },
+        {
+          "query_index": 0,
+          "ms": 13.783375,
+          "outcome": "extractive"
+        },
+        {
+          "query_index": 1,
+          "ms": 12.226917,
+          "outcome": "extractive"
+        },
+        {
+          "query_index": 2,
+          "ms": 13.878792,
+          "outcome": "extractive"
+        },
+        {
+          "query_index": 3,
+          "ms": 13.775042,
+          "outcome": "insufficient_evidence"
+        }
+      ],
+      "peak_rss_mib": 531.359375
+    }
+  }
+}

@@ -1,0 +1,54 @@
+{
+  "limbHeading": "(?:(?:type|holotype) )?(fore[ -]?limb|hind[ -]?limb|limb) bone(?: of the type)?",
+  "limbBones": {
+    "forelimb": ["humerus", "radius", "ulna"],
+    "hindlimb": ["femur", "tibia", "fibula", "patella", "metatarsal"]
+  },
+  "dimensions": {
+    "length": "lengths?|longer|longest|long|shorter|shortest|outstretch(?:ed)?",
+    "width": "widths?|wide(?:r|st)?|breadth",
+    "depth": "depths?|deep(?:er|est)?",
+    "height": "heights?|tall(?:er|est)?|high(?:er|est)?",
+    "thickness": "thickness|thick(?:er|est)?",
+    "circumference": "circumferences?|girth"
+  },
+  "parts": {
+    "skull": "skulls?|head",
+    "tail": "tails?|caudals?",
+    "trunk": "trunks?|torso",
+    "neck": "necks?",
+    "femur": "fem(?:ur|ora|oral)|thigh[ -]?bones?",
+    "radius": "radi(?:us|i|al)|forearm bones?",
+    "humerus": "humer(?:us|i|al)|upper arm bones?",
+    "tibia": "tibias?|tibiae|shin[ -]?bones?",
+    "fibula": "fibul(?:a|ae|as|ar)|calf[ -]?bones?",
+    "ulna": "uln(?:a|ae|as|ar)",
+    "scapula": "scapul(?:a|ae|as|ar)|shoulder blades?",
+    "ilium": "ili(?:um|a|ac)",
+    "rib": "ribs?",
+    "vertebra": "vertebr(?:a|ae|as)",
+    "metatarsal": "metatarsals?",
+    "patella": "patell(?:a|ae|as|ar)|kneecaps?",
+    "forelimb": "fore[ -]?limbs?|front legs?|arms?",
+    "hindlimb": "hind[ -]?limbs?|hind legs?|back legs?|(?<!front )leg\\b",
+    "claw": "claws?|unguals?",
+    "horn": "horns?(?: cores?)?",
+    "frill": "frills?",
+    "tooth": "teeth|tooth|dental",
+    "sail": "sails?|neural spines?",
+    "squamosal": "squamosals?",
+    "parietal": "parietals?",
+    "plate": "plates?|osteoderms?",
+    "dome": "domes?",
+    "scale": "(?:feature )?scales?",
+    "egg": "eggs?",
+    "eggshell": "egg[ -]?shells?"
+  },
+  "stages": {
+    "adult": "adults?|full(?:y)?[ -]grown|skeletally mature",
+    "juvenile": "juveniles?|young|immature",
+    "subadult": "sub[ -]?adults?",
+    "hatchling": "hatchlings?|new[ -]?borns?|(?:newly|just|freshly)[ -](?:hatched|born)|at (?:birth|hatching)|(?:immediately |right |just )?after hatching|bab(?:y|ies)|infants?|neonat(?:al|es?)",
+    "embryo": "embryos?|embryonic|unhatched|before hatching"
+  }
+}

@@ -1,0 +1,157 @@
+[
+  {
+    "id": "pbdb-tyrannosaurus-rex",
+    "type": "database",
+    "title": "Paleobiology Database taxon record: Tyrannosaurus rex",
+    "authors": ["Paleobiology Database contributors"],
+    "year": 2026,
+    "url": "https://paleobiodb.org/data1.2/taxa/list.json?name=Tyrannosaurus%20rex&show=attr,parent"
+  },
+  {
+    "id": "cullen-2023-theropod-lips",
+    "type": "paper",
+    "title": "Theropod dinosaur facial reconstruction and the importance of soft tissues in paleobiology",
+    "authors": ["Thomas M. Cullen", "Derek W. Larson", "Mark P. Witton", "Diane Scott", "Tea Maho", "Kirstin S. Brink", "David C. Evans", "Robert R. Reisz"],
+    "year": 2023,
+    "url": "https://pubmed.ncbi.nlm.nih.gov/36996202/",
+    "doi": "10.1126/science.abo7877"
+  },
+  {
+    "id": "hutchinson-2011-trex-mass",
+    "type": "paper",
+    "title": "A Computational Analysis of Limb and Body Dimensions in Tyrannosaurus rex with Implications for Locomotion, Ontogeny, and Growth",
+    "authors": ["John R. Hutchinson", "Karl T. Bates", "Julia Molnar", "Vivian Allen", "Peter J. Makovicky"],
+    "year": 2011,
+    "url": "https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0026037",
+    "doi": "10.1371/journal.pone.0026037"
+  },
+  {
+    "id": "bell-2017-tyrannosauroid-integument",
+    "type": "paper",
+    "title": "Tyrannosauroid integument reveals conflicting patterns of gigantism and feather evolution",
+    "authors": ["Phil R. Bell", "Nicolás E. Campione", "W. Scott Persons IV", "Philip J. Currie", "Peter L. Larson", "Darren H. Tanke", "Robert T. Bakker"],
+    "year": 2017,
+    "url": "https://pubmed.ncbi.nlm.nih.gov/28592520/",
+    "doi": "10.1098/rsbl.2017.0092"
+  },
+  {
+    "id": "smithsonian-usnm-pal555000",
+    "type": "museum",
+    "title": "Tyrannosaurus rex Osborn, 1905 (USNM PAL 555000)",
+    "authors": ["Smithsonian National Museum of Natural History"],
+    "year": 2026,
+    "url": "https://naturalhistory.si.edu/object/nmnhpaleobiology_10250729"
+  },
+  {
+    "id": "smithsonian-nations-trex",
+    "type": "institutional",
+    "title": "The Nation's T. rex",
+    "authors": ["Smithsonian National Museum of Natural History"],
+    "year": 2026,
+    "url": "https://naturalhistory.si.edu/explore/dinosaurs-fossils/nations-t-rex"
+  },
+  {
+    "id": "johnson-ransom-2026-cranial-biomechanics",
+    "type": "paper",
+    "title": "Comparative cranial biomechanics reveal macroevolutionary trends in theropod dinosaurs, with emphasis on Tyrannosauroidea",
+    "authors": ["Evan Johnson-Ransom", "Paul Gignac", "Daniel E. Barta", "Ryan N. Felice", "Eric Snively"],
+    "year": 2026,
+    "url": "https://doi.org/10.1002/ar.70126",
+    "doi": "10.1002/ar.70126"
+  },
+  {
+    "id": "snively-russell-2007-neck-muscles",
+    "type": "paper",
+    "title": "Functional variation of neck muscles and their relation to feeding style in Tyrannosauridae and other large theropod dinosaurs",
+    "authors": ["Eric Snively", "Anthony P. Russell"],
+    "year": 2007,
+    "url": "https://pubmed.ncbi.nlm.nih.gov/17654673/",
+    "doi": "10.1002/ar.20563"
+  },
+  {
+    "id": "boeye-2026-tyrannosaurus-foot",
+    "type": "paper",
+    "title": "Evidence of bird-like foot function in Tyrannosaurus",
+    "authors": ["Adrian Tussel Boeye", "Kyle Logan Atkins-Weltman", "J. Logan King", "Scott Swann"],
+    "year": 2026,
+    "url": "https://doi.org/10.1098/rsos.252139",
+    "doi": "10.1098/rsos.252139"
+  },
+  {
+    "id": "field-museum-sue-3d",
+    "type": "institutional",
+    "title": "Tyrannosaurus Rex full cast 3D scan (PR 2081)",
+    "authors": ["Field Museum of Natural History"],
+    "year": 2026,
+    "url": "https://mm.fieldmuseum.org/b363f2cf-2958-4229-88fa-6b9e7a2e8bc7"
+  },
+  {
+    "id": "smithsonian-hatcher-3d",
+    "type": "museum",
+    "title": "Triceratops horridus Marsh, 1889 (Hatcher, USNM PAL 500000)",
+    "authors": ["Smithsonian National Museum of Natural History"],
+    "year": 2026,
+    "url": "https://3d.si.edu/object/3d/triceratops-horridus-marsh-1889%3Ad8c623be-4ebc-11ea-b77f-2e728ce88125"
+  },
+  {
+    "id": "smithsonian-hatcher-history",
+    "type": "institutional",
+    "title": "An Elegy for Hatcher the Triceratops",
+    "authors": ["Smithsonian National Museum of Natural History"],
+    "year": 2018,
+    "url": "https://www.smithsonianmag.com/blogs/national-museum-of-natural-history/2018/08/10/elegy-hatcher-triceratops/"
+  },
+  {
+    "id": "amnh-triceratops-horridus",
+    "type": "museum",
+    "title": "Triceratops horridus",
+    "authors": ["American Museum of Natural History"],
+    "year": null,
+    "url": "https://www.amnh.org/explore/ology/ology-cards/010-triceratops-horridus"
+  },
+  {
+    "id": "scannella-2014-triceratops",
+    "type": "paper",
+    "title": "Evolutionary trends in Triceratops from the Hell Creek Formation, Montana",
+    "authors": ["John B. Scannella", "Denver W. Fowler", "Mark B. Goodwin", "John R. Horner"],
+    "year": 2014,
+    "url": "https://pubmed.ncbi.nlm.nih.gov/24982159/",
+    "doi": "10.1073/pnas.1313334111"
+  },
+  {
+    "id": "erickson-2015-triceratops-dentition",
+    "type": "paper",
+    "title": "Wear biomechanics in the slicing dentition of the giant horned dinosaur Triceratops",
+    "authors": ["Gregory M. Erickson", "Mark A. Sidebottom", "David I. Kay", "Kevin T. Turner", "Nathan Ip", "Mark A. Norell", "W. Gregory Sawyer", "Brandon A. Krick"],
+    "year": 2015,
+    "url": "https://pubmed.ncbi.nlm.nih.gov/26601198/",
+    "doi": "10.1126/sciadv.1500055"
+  },
+  {
+    "id": "farke-2009-triceratops-combat",
+    "type": "paper",
+    "title": "Evidence of Combat in Triceratops",
+    "authors": ["Andrew A. Farke", "Ewan D. S. Wolff", "Darren H. Tanke"],
+    "year": 2009,
+    "url": "https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0004252",
+    "doi": "10.1371/journal.pone.0004252"
+  },
+  {
+    "id": "bell-2022-ceratopsian-skin",
+    "type": "paper",
+    "title": "The exquisitely preserved integument of Psittacosaurus and the scaly skin of ceratopsian dinosaurs",
+    "authors": ["Phil R. Bell", "Christophe Hendrickx", "Michael Pittman", "Thomas G. Kaye", "Gerald Mayr"],
+    "year": 2022,
+    "url": "https://pubmed.ncbi.nlm.nih.gov/35962036/",
+    "doi": "10.1038/s42003-022-03749-3"
+  },
+  {
+    "id": "horner-goodwin-2006-triceratops-skull",
+    "type": "paper",
+    "title": "Major cranial changes during Triceratops ontogeny",
+    "authors": ["John R. Horner", "Mark B. Goodwin"],
+    "year": 2006,
+    "url": "https://pubmed.ncbi.nlm.nih.gov/17015322/",
+    "doi": "10.1098/rspb.2006.3643"
+  }
+]

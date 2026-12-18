@@ -1,0 +1,27 @@
+{
+  "entries": {
+    "quill": {
+      "title": "Quill",
+      "aliases": ["quill", "quills", "calamus", "calami"],
+      "summary": "In feather anatomy, the quill is the hollow base of the feather shaft where it attaches to the skin. A quill is part of a feather. A bristle preserved on a fossil needs its own evidence before it can be identified as a feather.",
+      "sources": [
+        {"label": "U.S. Fish and Wildlife Service feather anatomy", "href": "https://wwwcf.fws.gov/lab/featheratlas/glossary.html"},
+        {"label": "Study of Psittacosaurus tail bristles", "href": "https://doi.org/10.1111/pala.12257"}
+      ]
+    },
+    "feather": {
+      "title": "Feather",
+      "aliases": ["feather", "feathers", "pennaceous feather", "pennaceous feathers"],
+      "summary": "A feather is the whole structure. A typical flight feather has a shaft with branching barbs. Simpler feathers have different arrangements.",
+      "sources": [
+        {"label": "Cornell Lab of Ornithology feather anatomy", "href": "https://academy.allaboutbirds.org/feathers-article/"}
+      ]
+    }
+  },
+  "phrases": [
+    "^what (?:is|are) (?:an? |the )?([a-z ]+)$",
+    "^what does ([a-z ]+) mean$",
+    "^(?:are|is) ([a-z ]+?) and ([a-z ]+?) (?:the same(?: thing)?|different)(?: (?:on|in) (?:an? |the )?(?:dinosaurs?|birds?))?$",
+    "^what (?:is|s) the difference between ([a-z ]+?) and ([a-z ]+)$"
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "dev_sha256": "cbbc95c03018c44334a734d17978cec6ed0d99dc1e64afe2eeadfcf7c6a28b72",
+  "corpus_version": "d88fb943d87ead50315e3a1fd5f5dd4ec83d6cba37228512241dbab54d5adf04",
+  "encoders": {
+    "minilm": {
+      "unsupported": 5,
+      "unsupported_answered": 2,
+      "abstained": 3,
+      "correct_abstentions": 3,
+      "abstention_precision": 1.0,
+      "abstention_recall": 0.6,
+      "answerable": 13,
+      "answerable_answered": 13,
+      "answerable_target_cited": 10
+    },
+    "bge": {
+      "unsupported": 5,
+      "unsupported_answered": 2,
+      "abstained": 3,
+      "correct_abstentions": 3,
+      "abstention_precision": 1.0,
+      "abstention_recall": 0.6,
+      "answerable": 13,
+      "answerable_answered": 13,
+      "answerable_target_cited": 10
+    }
+  }
+}

@@ -1,0 +1,179 @@
+{
+  "compsognathus-longipes": {
+    "id": "compsognathus-longipes-web-model",
+    "url": "/specimens/compsognathus-longipes/model.glb",
+    "format": "glb",
+    "sha256": "b74ca16efa863b0d9d0b55bb71aed5f1416a68826fea38320393683500d8781d",
+    "kind": "Life illustration",
+    "description": "A full-body life illustration of the slender theropod. Its colours and soft tissues are the artist’s interpretation.",
+    "attribution": "Leon Made This / s010s",
+    "sourceUrl": "https://leon-made-this.work/lowpoly-vault/models/compsognathus/",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "downloadUrl": "https://raw.githubusercontent.com/s010s/lowpoly-vault/ef2587c0b6c1faad7c0e9d9a2c07e8ee4a7f20f9/assets/additions/compsognathus/phase3-metric-yaw-20261126/model.glb",
+    "initialDirection": [
+      1,
+      0.15,
+      0.27
+    ]
+  },
+  "gallimimus-bullatus": {
+    "id": "gallimimus-bullatus-web-model",
+    "url": "/specimens/gallimimus-bullatus/model.glb",
+    "format": "glb",
+    "sha256": "910452a1f727885b8160fa46d717ee647d77b654cb4f8111be87972c833f73df",
+    "kind": "Life illustration",
+    "description": "A life illustration showing the long legs and beak of Gallimimus. The pose and surface appearance are illustrative.",
+    "attribution": "Leon Made This / s010s",
+    "sourceUrl": "https://leon-made-this.work/lowpoly-vault/models/gallimimus/",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "downloadUrl": "https://raw.githubusercontent.com/s010s/lowpoly-vault/51e0335f4ba16490be541f94cd011cc04d96c2ab/assets/additions/gallimimus/phase3-metric-yaw-20261126/model.glb",
+    "initialDirection": [
+      1,
+      0.15,
+      0.27
+    ]
+  },
+  "brontosaurus-excelsus": {
+    "id": "brontosaurus-excelsus-web-model",
+    "url": "/specimens/brontosaurus-excelsus/model.glb",
+    "format": "glb",
+    "sha256": "1b14ab0c2c3b430a5a4dfc26ec216ed8737f12e1242431795e365da5685ca1ef",
+    "kind": "Life illustration",
+    "description": "A life illustration of the long-necked sauropod. Its colours and soft tissues are the artist’s interpretation.",
+    "attribution": "PAndras · adapted by Paleo Sphere",
+    "sourceUrl": "https://sketchfab.com/3d-models/brontosaurus-d6f0c59430c346c6adcfb07fb5424756",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "downloadUrl": "https://raw.githubusercontent.com/SubashRandika/paleo-sphere/dfddeeba398b4801b499847543646e24b54eb284/public/models/brontosaurus-excelsus/brontosaurus-excelsus-high.glb",
+    "adaptationUrl": "https://github.com/SubashRandika/paleo-sphere/blob/dfddeeba398b4801b499847543646e24b54eb284/src/content/species/brontosaurus-excelsus.ts"
+  },
+  "borealopelta-markmitchelli": {
+    "id": "borealopelta-markmitchelli-web-model",
+    "url": "/specimens/borealopelta-markmitchelli/model.glb",
+    "format": "glb",
+    "sha256": "661d3cddb06b1a9bfba9e52c47330b86aadb646c48b67754382b1e5819d6b588",
+    "kind": "Life illustration",
+    "description": "An artist’s interpretation of Borealopelta with overlapping body armor and shoulder spikes. The fossil provides evidence for some armor and pigmentation details.",
+    "attribution": "Leon Made This / s010s",
+    "sourceUrl": "https://leon-made-this.work/lowpoly-vault/models/borealopelta/",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "downloadUrl": "https://raw.githubusercontent.com/s010s/lowpoly-vault/a7f787cf424f783c9956810cfaeaca4156417261/assets/additions/borealopelta/phase3-metric-yaw-20261126/model.glb",
+    "initialDirection": [
+      1,
+      0.15,
+      0.27
+    ]
+  },
+  "styracosaurus-albertensis": {
+    "id": "styracosaurus-albertensis-web-model",
+    "url": "/specimens/styracosaurus-albertensis/model.glb",
+    "format": "glb",
+    "sha256": "f61ccf75bebfb94975c2b10d703dbaab65e641a5b587fd7aba3bb3c0401d90e1",
+    "kind": "Life illustration",
+    "description": "An artist’s reconstruction with a prominent nose horn and long frill spikes. Its colours and soft tissues remain illustrative.",
+    "attribution": "Leon Made This / s010s",
+    "sourceUrl": "https://leon-made-this.work/lowpoly-vault/models/styracosaurus/",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "downloadUrl": "https://raw.githubusercontent.com/s010s/lowpoly-vault/1425ee101ad266c336bc2e9b5a4d3e4a733ece23/assets/additions/styracosaurus/phase3-metric-yaw-20261126/model.glb",
+    "initialDirection": [
+      1,
+      0.15,
+      0.27
+    ]
+  },
+  "ankylosaurus-magniventris": {
+    "id": "ankylosaurus-magniventris-web-model",
+    "url": "/specimens/ankylosaurus-magniventris/model.glb",
+    "format": "glb",
+    "sha256": "cb9d70f6efcb17707a981ff3a006b9aef3586781f56a51110961b5d20356f9e7",
+    "kind": "Life illustration",
+    "description": "A full-body sculpture of Ankylosaurus. The artist depicts the genus with a broad back and a clubbed tail.",
+    "attribution": "pikabobalex · material adapted by DinoWiki",
+    "sourceUrl": "https://sketchfab.com/3d-models/dino-ankylosaurus-55b9adcbcf7846e8a833bfc77eaf3d3f",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "downloadUrl": "https://huggingface.co/datasets/allenai/objaverse/resolve/main/glbs/000-044/55b9adcbcf7846e8a833bfc77eaf3d3f.glb"
+  },
+  "brachiosaurus-altithorax": {
+    "id": "brachiosaurus-altithorax-web-model",
+    "url": "/specimens/brachiosaurus-altithorax/model.glb",
+    "format": "glb",
+    "sha256": "2e35cfa82e8ffdb294847bc91631d6eb309d5281815778be9c4c1854aa482c2a",
+    "kind": "Life illustration",
+    "description": "An artist’s view of Brachiosaurus. The colours and markings are illustrative.",
+    "attribution": "Nazar Striletskyj · adapted by Paleo Sphere",
+    "sourceUrl": "https://sketchfab.com/3d-models/brachiosaurus-realistic-0846c18d1b0e4fdfba4e9c528ae5ecac",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "downloadUrl": "https://raw.githubusercontent.com/SubashRandika/paleo-sphere/dfddeeba398b4801b499847543646e24b54eb284/public/models/brachiosaurus-altithorax/brachiosaurus-altithorax-high.glb",
+    "adaptationUrl": "https://github.com/SubashRandika/paleo-sphere/blob/dfddeeba398b4801b499847543646e24b54eb284/src/content/species/brachiosaurus-altithorax.ts"
+  },
+  "carnotaurus-sastrei": {
+    "id": "carnotaurus-sastrei-web-model",
+    "url": "/specimens/carnotaurus-sastrei/model.glb",
+    "format": "glb",
+    "sha256": "60cef552003deebe6f19e7ecde294564e8549e5be7680b2134a81c27a4dca471",
+    "kind": "Skeletal reconstruction",
+    "description": "A digital reconstruction of the Carnotaurus skeleton. Look for the pair of horns above the eyes.",
+    "attribution": "Magorius",
+    "sourceUrl": "https://sketchfab.com/3d-models/carnotaurus-sastrei-skeleton-04c8d6e0e1794091aeae0d2f54cca43b",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "downloadUrl": "https://huggingface.co/datasets/allenai/objaverse/resolve/main/glbs/000-057/04c8d6e0e1794091aeae0d2f54cca43b.glb",
+    "initialDirection": [
+      0.16,
+      0.15,
+      1
+    ]
+  },
+  "dilophosaurus-wetherilli": {
+    "id": "dilophosaurus-wetherilli-web-model",
+    "url": "/specimens/dilophosaurus-wetherilli/model.glb",
+    "format": "glb",
+    "sha256": "e637dc61b16da53b0ae1f8652a11310c914917b96cb043a0fc7cfdfd6a979a11",
+    "kind": "Life illustration",
+    "description": "An artist’s view of Dilophosaurus. The colours and markings are illustrative.",
+    "attribution": "Marcel Schanz · adapted by Paleo Sphere",
+    "sourceUrl": "https://sketchfab.com/3d-models/dilophosaurus-d09b3aa874db4e1cbf29a14797ca351f",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "downloadUrl": "https://raw.githubusercontent.com/SubashRandika/paleo-sphere/dfddeeba398b4801b499847543646e24b54eb284/public/models/dilophosaurus-wetherilli/dilophosaurus-wetherilli-high.glb",
+    "adaptationUrl": "https://github.com/SubashRandika/paleo-sphere/blob/dfddeeba398b4801b499847543646e24b54eb284/src/content/species/dilophosaurus-wetherilli.ts"
+  },
+  "parasaurolophus-walkeri": {
+    "id": "leon-parasaurolophus",
+    "url": "/specimens/parasaurolophus-walkeri/leon-parasaurolophus.glb",
+    "format": "glb",
+    "sha256": "90384ddff83e9d9cd1a0c9267cf41d90bdc8ad4443c373af4be37351fe440e98",
+    "kind": "Life illustration",
+    "description": "An artist’s view of the genus Parasaurolophus, showing its duck-like bill and long, curved crest.",
+    "attribution": "Parasaurolophus by Leon Made This / s010s",
+    "sourceUrl": "https://leon-made-this.work/lowpoly-vault/models/parasaurolophus/",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "downloadUrl": "https://raw.githubusercontent.com/s010s/lowpoly-vault/5cb3519dbbfb12fd9913b3127dc2122037be2676/assets/revisions/creature36-20261031/parasaurolophus/model.glb",
+    "initialDirection": [
+      1,
+      0.2,
+      0.23
+    ]
+  },
+  "stegosaurus-stenops": {
+    "id": "stegosaurus-stenops-web-model",
+    "url": "/specimens/stegosaurus-stenops/model.glb",
+    "format": "glb",
+    "sha256": "70106d610043640251911df3ddc899c5821007a2144c1a86095c93989b0aa902",
+    "kind": "Life illustration",
+    "description": "An artist’s view of Stegosaurus. The colours and markings are illustrative.",
+    "attribution": "PAndras · adapted by Paleo Sphere",
+    "sourceUrl": "https://sketchfab.com/3d-models/stegosaurus-b2545ed6031e49939b823b1c8435989e",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "downloadUrl": "https://raw.githubusercontent.com/SubashRandika/paleo-sphere/dfddeeba398b4801b499847543646e24b54eb284/public/models/stegosaurus-stenops/stegosaurus-stenops-high.glb",
+    "adaptationUrl": "https://github.com/SubashRandika/paleo-sphere/blob/dfddeeba398b4801b499847543646e24b54eb284/src/content/species/stegosaurus-stenops.ts"
+  }
+}

@@ -1,0 +1,170 @@
+{
+  "slug": "tyrannosaurus-rex",
+  "scientificName": "Tyrannosaurus rex",
+  "commonName": "T. rex",
+  "aliases": ["Tyrannosaurus", "T-Rex", "T rex", "Tyranosaurus rex"],
+  "status": "research_available",
+  "taxonomicStatus": "valid",
+  "acceptedSlug": null,
+  "summary": "A giant, deep-skulled tyrannosaurid from the latest Cretaceous of western North America, known from multiple partial skeletons and several unusually complete individuals.",
+  "classification": ["Dinosauria", "Saurischia", "Theropoda", "Coelurosauria", "Tyrannosauridae", "Tyrannosaurinae"],
+  "temporalRange": {
+    "minMa": 66,
+    "maxMa": 68,
+    "label": "Late Cretaceous · late Maastrichtian"
+  },
+  "localities": ["Western North America", "Hell Creek Formation", "Lance Formation", "Frenchman Formation", "Scollard Formation"],
+  "diet": "Carnivore",
+  "measurements": [
+    { "label": "Adult length", "value": "Approximately 12–13 m", "confidence": "medium" },
+    { "label": "Adult mass", "value": "Commonly reconstructed around 6,000–8,000 kg; the largest individuals may have exceeded this", "confidence": "medium" },
+    { "label": "Geological age", "value": "Approximately 68–66 million years ago", "confidence": "high" }
+  ],
+  "discovery": "Barnum Brown discovered the material used to establish Tyrannosaurus rex in eastern Montana. Henry Fairfield Osborn named the species in 1905. The comparatively complete Wankel specimen, now USNM PAL 555000, was discovered by Kathy Wankel in 1988.",
+  "fossilBasis": "The reconstruction basis includes multiple partial skeletons and skulls. USNM PAL 555000 preserves a comparatively complete skeleton and the first complete T. rex forelimb, while other major specimens constrain body proportions and individual variation.",
+  "claims": [
+    {
+      "id": "trex-egg-laying",
+      "topic": "Inferred egg laying",
+      "claim": "T. rex likely hatched from an egg. Embryonic bones of other tyrannosaurids support that inference.",
+      "evidenceClass": "phylogenetic_inference",
+      "confidence": "medium",
+      "referenceIds": ["rom-funston-trex-reproduction"],
+      "competingInterpretation": "The evidence does not identify an egg of T. rex or establish the properties of its shell.",
+      "reviewedAt": "2026-12-13"
+    },
+    {
+      "id": "trex-horizontal-posture",
+      "topic": "Posture",
+      "claim": "T. rex walked on two legs. The body balanced roughly horizontally over the hips, with the tail counterbalancing the head and trunk.",
+      "evidenceClass": "biomechanical_inference",
+      "confidence": "high",
+      "referenceIds": ["smithsonian-nations-trex", "hutchinson-2011-trex-mass", "carrano-hutchinson-2002-hindlimb"],
+      "reviewedAt": "2026-12-09"
+    },
+    {
+      "id": "trex-adult-mass",
+      "topic": "Body size",
+      "claim": "Specimen-based volumetric models place many large adults near 6,000–8,000 kg, with larger estimates for the biggest known individuals and meaningful uncertainty from soft-tissue reconstruction.",
+      "evidenceClass": "biomechanical_inference",
+      "confidence": "medium",
+      "referenceIds": ["hutchinson-2011-trex-mass"],
+      "reviewedAt": "2026-08-11"
+    },
+    {
+      "id": "trex-oral-tissues",
+      "topic": "Oral tissues",
+      "claim": "When the mouth was closed, extraoral tissues likely covered the marginal teeth rather than leaving them permanently exposed.",
+      "evidenceClass": "phylogenetic_inference",
+      "confidence": "medium",
+      "referenceIds": ["cullen-2023-theropod-lips"],
+      "competingInterpretation": "The exact thickness, mobility, and external appearance of these tissues are not directly fossilized in T. rex.",
+      "reviewedAt": "2026-08-11"
+    },
+    {
+      "id": "trex-scaled-skin",
+      "topic": "Integument",
+      "claim": "Preserved patches from the neck, pelvic region, and tail directly support small scales in those sampled areas.",
+      "evidenceClass": "direct",
+      "confidence": "high",
+      "referenceIds": ["bell-2017-tyrannosauroid-integument"],
+      "competingInterpretation": "The fossils do not sample the whole animal, so they cannot by themselves rule out localized filamentous covering elsewhere.",
+      "reviewedAt": "2026-08-11"
+    },
+    {
+      "id": "trex-color-unknown",
+      "topic": "Color",
+      "claim": "Known skin impressions constrain surface texture but not the animal's original pigment; displayed palettes must therefore be labeled plausible rather than known.",
+      "evidenceClass": "plausible",
+      "confidence": "low",
+      "referenceIds": ["bell-2017-tyrannosauroid-integument"],
+      "reviewedAt": "2026-08-11"
+    },
+    {
+      "id": "trex-short-forelimbs",
+      "topic": "Forelimbs",
+      "claim": "The forelimbs were proportionally short but had substantial muscle attachment areas; their specific behavior remains uncertain.",
+      "evidenceClass": "direct",
+      "confidence": "high",
+      "referenceIds": ["smithsonian-usnm-pal555000", "smithsonian-nations-trex"],
+      "competingInterpretation": "Proposed uses such as rising from rest or clasping a mate remain speculative.",
+      "reviewedAt": "2026-08-11"
+    },
+    {
+      "id": "trex-robust-adult-skull",
+      "topic": "Cranial form",
+      "claim": "Adult T. rex had a deep, robust cranium with structural reinforcement suited to resisting high feeding loads; a life reconstruction should preserve that breadth and depth rather than use a narrow, gracile skull.",
+      "evidenceClass": "biomechanical_inference",
+      "confidence": "high",
+      "referenceIds": ["johnson-ransom-2026-cranial-biomechanics", "smithsonian-usnm-pal555000"],
+      "competingInterpretation": "Biomechanical performance does not determine the exact external thickness of every facial soft-tissue region.",
+      "reviewedAt": "2026-08-12"
+    },
+    {
+      "id": "trex-muscular-neck",
+      "topic": "Neck musculature",
+      "claim": "Adult T. rex had proportionally large neck-muscle attachment areas, supporting a deep, muscular neck rather than a narrow shrink-wrapped connection between skull and torso.",
+      "evidenceClass": "biomechanical_inference",
+      "confidence": "high",
+      "referenceIds": ["snively-russell-2007-neck-muscles", "johnson-ransom-2026-cranial-biomechanics"],
+      "competingInterpretation": "Muscle attachment and comparative anatomy constrain bulk and function but not a unique external neck outline.",
+      "reviewedAt": "2026-08-12"
+    },
+    {
+      "id": "trex-birdlike-foot-function",
+      "topic": "Feet and stance",
+      "claim": "The foot was digitigrade, with three main forward weight-bearing digits; trackway-informed modelling supports distal, toe-first contact and bird-like foot function rather than a flat plantigrade stance.",
+      "evidenceClass": "biomechanical_inference",
+      "confidence": "medium",
+      "referenceIds": ["boeye-2026-tyrannosaurus-foot", "smithsonian-usnm-pal555000"],
+      "competingInterpretation": "The 2026 model evaluates foot-strike consequences and broader tyrannosaur trackways; exact soft-tissue pad thickness in T. rex remains incompletely constrained.",
+      "reviewedAt": "2026-08-12"
+    },
+    {
+      "id": "trex-sue-mounted-skeleton-scan",
+      "topic": "Fossil evidence model",
+      "claim": "The Field Museum's public 3D asset records the museum's mounted full cast of SUE (PR 2081) and can be explored as skeletal evidence.",
+      "evidenceClass": "direct",
+      "confidence": "high",
+      "referenceIds": ["field-museum-sue-3d"],
+      "competingInterpretation": "A mounted cast records bones and their museum arrangement; it does not preserve the living animal's soft-tissue outline, color, or a uniquely correct life pose, and specimen-specific pathology must not be generalized to the species.",
+      "reviewedAt": "2026-08-12"
+    }
+  ],
+  "referenceIds": [
+    "pbdb-tyrannosaurus-rex",
+    "cullen-2023-theropod-lips",
+    "hutchinson-2011-trex-mass",
+    "carrano-hutchinson-2002-hindlimb",
+    "bell-2017-tyrannosauroid-integument",
+    "smithsonian-usnm-pal555000",
+    "smithsonian-nations-trex",
+    "johnson-ransom-2026-cranial-biomechanics",
+    "snively-russell-2007-neck-muscles",
+    "boeye-2026-tyrannosaurus-foot",
+    "field-museum-sue-3d",
+    "benson-2014-body-mass",
+    "rom-funston-trex-reproduction"
+  ],
+  "reviewedAt": "2026-12-13",
+  "recordVersion": "1.4.2",
+  "assets": {
+    "exterior": null,
+    "skeleton": null,
+    "evidenceSkeleton": null,
+    "illustrativeLife": {
+      "id": "marcel-schanz-tyrant-king",
+      "url": "/specimens/tyrannosaurus-rex/tyrant-king.glb",
+      "format": "glb",
+      "sha256": "2466628770eb0d2faf755106f924fab954e8b878956f3d28705f2917a24a43af",
+      "sourceUrl": "https://sketchfab.com/3d-models/tyrant-king-tyrannosaurus-6465a297fa784598adc49f6e0042d449",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "attribution": "Tyrant King – Tyrannosaurus by Marcel Schanz · adapted by Paleo Sphere",
+      "coveringClaimId": "trex-scaled-skin"
+    },
+    "colorVariants": [],
+    "hotspots": [],
+    "reviewedAgainstBrief": false
+  }
+}
