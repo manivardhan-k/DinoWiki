@@ -259,10 +259,12 @@ test("snaps and drags the model with the 3D orientation gizmo", async ({ page })
     width: Math.round(bounds.width * 0.6),
     height: Math.round(bounds.height * 0.5),
   };
+  // A single software WebGL capture can outlast the default five-second assertion.
+  const screenshotPoll = process.env.GITHUB_ACTIONS ? { timeout: 15_000 } : {};
   const original = await page.screenshot({ clip });
   await top.click();
   await expect(top).toHaveAttribute("aria-pressed", "true");
-  await expect.poll(async () => (await page.screenshot({ clip })).equals(original)).toBe(false);
+  await expect.poll(async () => (await page.screenshot({ clip })).equals(original), screenshotPoll).toBe(false);
 
   const topView = await page.screenshot({ clip });
   const marker = (await top.boundingBox())!;
@@ -273,11 +275,11 @@ test("snaps and drags the model with the 3D orientation gizmo", async ({ page })
   await page.mouse.move(x - 60, y - 27, { steps: 4 });
   await page.mouse.up();
   await expect(gizmo.getByRole("button", { pressed: true })).toHaveCount(0);
-  await expect.poll(async () => (await page.screenshot({ clip })).equals(topView)).toBe(false);
+  await expect.poll(async () => (await page.screenshot({ clip })).equals(topView), screenshotPoll).toBe(false);
 
   const draggedView = await page.screenshot({ clip });
   await canvas.press("ArrowDown");
-  await expect.poll(async () => (await page.screenshot({ clip })).equals(draggedView)).toBe(false);
+  await expect.poll(async () => (await page.screenshot({ clip })).equals(draggedView), screenshotPoll).toBe(false);
 
   const resume = page.getByRole("button", { name: "Resume rotation" });
   await resume.click();
