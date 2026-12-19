@@ -44,6 +44,20 @@ describe("SearchDialog", () => {
     }));
   });
 
+  it("sends one reader request per submission in Strict Mode, including a deliberate retry", async () => {
+    const request = vi.fn(async () => new Response(null, { status: 503 }));
+    vi.stubGlobal("fetch", request);
+    const user = userEvent.setup();
+    render(<SearchDialog taxa={listTaxa()} open onOpenChange={() => {}} />, { reactStrictMode: true });
+
+    await user.type(screen.getByRole("combobox"), "How big was T. rex?");
+    for (const attempt of [1, 2]) {
+      await user.keyboard("{Enter}");
+      await screen.findByText(/evidence service is unavailable/i);
+      expect(request).toHaveBeenCalledTimes(attempt);
+    }
+  });
+
   it("shows identical sourced excerpts once without hiding a separate gap", async () => {
     const quote = { type: "quote", citation: { evidence_id: skinEvidence.id, field: "text", quote: skinEvidence.text } };
     const parts = ["Did Tyrannosaurus have scales", "What did its skin look like", "What color were its eyes"].map((span, i) => ({

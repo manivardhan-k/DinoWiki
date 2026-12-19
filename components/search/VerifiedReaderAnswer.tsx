@@ -45,7 +45,10 @@ export function VerifiedReaderAnswer({ query, request, local, onNavigate }: Prop
         window.clearTimeout(timer);
       }
     }
-    void load();
+    // Strict Mode can clean up the first effect before this microtask runs.
+    queueMicrotask(() => {
+      if (!controller.signal.aborted) void load();
+    });
     return () => {
       window.clearTimeout(timer);
       controller.abort();
