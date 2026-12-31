@@ -1,7 +1,7 @@
 """Render six neutral orthographic audit views of a GLB with Blender.
 
 Usage:
-  blender --background --python scripts/reconstruction/render_audit.py -- INPUT.glb OUTPUT_DIR
+  blender --background --python scripts/reconstruction/render_audit.py -- INPUT.glb OUTPUT_DIR [--shape-only]
 """
 
 from __future__ import annotations
@@ -15,13 +15,13 @@ import bpy
 from mathutils import Vector
 
 
-def arguments() -> tuple[Path, Path]:
+def arguments() -> tuple[Path, Path, bool]:
     if "--" not in sys.argv:
         raise SystemExit("Expected INPUT.glb and OUTPUT_DIR after --")
     values = sys.argv[sys.argv.index("--") + 1 :]
-    if len(values) != 2:
-        raise SystemExit("Expected exactly INPUT.glb and OUTPUT_DIR")
-    return Path(values[0]).resolve(), Path(values[1]).resolve()
+    if len(values) < 2 or values[2:] not in ([], ["--shape-only"]):
+        raise SystemExit("Expected INPUT.glb OUTPUT_DIR [--shape-only]")
+    return Path(values[0]).resolve(), Path(values[1]).resolve(), bool(values[2:])
 
 
 def look_at(camera: bpy.types.Object, target: Vector, up: Vector) -> None:
@@ -46,7 +46,7 @@ def display_path(path: Path) -> str:
 
 
 def main() -> None:
-    source, output_dir = arguments()
+    source, output_dir, shape_only = arguments()
     if not source.is_file():
         raise SystemExit(f"Missing GLB: {source}")
     output_dir.mkdir(parents=True, exist_ok=True)
@@ -103,6 +103,15 @@ def main() -> None:
     scene.render.image_settings.file_format = "PNG"
     scene.render.film_transparent = False
     scene.view_settings.look = "AgX - Medium High Contrast"
+    if shape_only:
+        # Studio lights are independent of GLB units and ignore source textures.
+        scene.render.engine = "BLENDER_WORKBENCH"
+        shading = scene.display.shading
+        shading.light = "STUDIO"
+        shading.color_type = "SINGLE"
+        shading.single_color = (0.68, 0.68, 0.68)
+        shading.background_type = "VIEWPORT"
+        shading.background_color = (0.035, 0.035, 0.035)
 
     views = {
         "x-positive": (Vector((1, 0, 0)), Vector((0, 0, 1))),
@@ -126,6 +135,8 @@ def main() -> None:
         "extents": list(extents),
         "views": [f"{name}.png" for name in views],
     }
+    if shape_only:
+        manifest.update(profile="shape-only-studio-v1", blender=bpy.app.version_string)
     (output_dir / "audit-manifest.json").write_text(json.dumps(manifest, indent=2) + "\n")
 
 

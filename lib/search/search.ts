@@ -1,6 +1,7 @@
 import type { PublicationStatus, SearchTaxon } from "../content/schemas";
 
 export interface SearchResult extends SearchTaxon {
+  spellingSuggestion?: boolean;
   matchedOn: "scientificName" | "commonName" | "alias";
   score: number;
 }
@@ -82,6 +83,18 @@ function bestMatch(taxon: SearchTaxon, query: string): Pick<SearchResult, "match
   return best;
 }
 
+// Use a single unambiguous spelling correction only after normal name matching.
+export function oneEditApart(left: string, right: string): boolean {
+  if (left === right || Math.abs(left.length - right.length) > 1) return false;
+  const [shorter, longer] = left.length <= right.length ? [left, right] : [right, left];
+  let index = 0;
+  while (index < shorter.length && shorter[index] === longer[index]) index++;
+  if (shorter.length !== longer.length) return shorter.slice(index) === longer.slice(index + 1);
+  if (left.slice(index + 1) === right.slice(index + 1)) return true;
+  return left[index] === right[index + 1] && left[index + 1] === right[index]
+    && left.slice(index + 2) === right.slice(index + 2);
+}
+
 export function searchTaxa(
   query: string,
   taxa: SearchTaxon[],
@@ -94,7 +107,7 @@ export function searchTaxa(
 
   if (!normalizedQuery || normalizedLimit === 0) return [];
 
-  return taxa
+  const matches = taxa
     .flatMap((taxon) => {
       const match = bestMatch(taxon, normalizedQuery);
       return match ? [{ ...taxon, ...match }] : [];
@@ -109,4 +122,8 @@ export function searchTaxa(
       return nameDifference || left.slug.localeCompare(right.slug);
     })
     .slice(0, normalizedLimit);
+  if (matches.length || !/^[a-z]{5,}$/.test(normalizedQuery)) return matches;
+  const suggestions = taxa.filter(taxon => oneEditApart(normalizedQuery, normalizeSearchText(taxon.scientificName.split(" ")[0])));
+  if (suggestions.length !== 1) return [];
+  return [{ ...suggestions[0], matchedOn: "scientificName", score: 1, spellingSuggestion: true }];
 }

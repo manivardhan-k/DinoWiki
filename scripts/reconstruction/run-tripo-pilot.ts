@@ -12,11 +12,8 @@ import {
   resolveTurnaroundViews,
   TRIPO_CLI_VERSION,
   TRIPO_MODEL_REVISION,
-  verifyReferenceDigest,
 } from "../../lib/reconstruction/tripo";
 
-const DEFAULT_SOURCE = "production/tyrannosaurus-rex/references/trex-reference-v2.png";
-const DEFAULT_SOURCE_SHA256 = "24ca98e0e57b1c6b8d74e8eb1cd5919c5338ebd9e38590f9403332208497fe5f";
 const DEFAULT_OUTPUT_DIRECTORY = ".local-tools/tripo-runs/tyrannosaurus-rex";
 const DEFAULT_SEED = 260812;
 const MAX_INPUT_BYTES = 20 * 1024 * 1024;
@@ -30,7 +27,7 @@ type Options = {
 
 function parseArguments(args: string[]): Options {
   const options: Options = {
-    source: DEFAULT_SOURCE,
+    source: "",
     outputDirectory: DEFAULT_OUTPUT_DIRECTORY,
     seed: DEFAULT_SEED,
     dryRun: false,
@@ -55,6 +52,7 @@ function parseArguments(args: string[]): Options {
   if (!Number.isSafeInteger(options.seed) || options.seed < 0) {
     throw new Error("--seed must be a non-negative safe integer");
   }
+  if (!options.source) throw new Error("Provide your own --source image");
   return options;
 }
 
@@ -105,9 +103,6 @@ async function main() {
   if (!sourceStats.isFile()) throw new Error(`Reference input is not a file: ${source}`);
   if (sourceStats.size > MAX_INPUT_BYTES) throw new Error("Reference input exceeds Tripo's 20 MB image limit");
   const sourceSha256 = await digestFile(source);
-  if (path.relative(process.cwd(), source) === DEFAULT_SOURCE) {
-    verifyReferenceDigest(sourceSha256, DEFAULT_SOURCE_SHA256);
-  }
 
   const turnaroundArgs = buildTripoTurnaroundArgs({ source, outputDirectory });
   if (options.dryRun) {

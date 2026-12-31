@@ -46,6 +46,14 @@ describe("taxon search", () => {
     expect(results[0].slug).toBe("velociraptor-mongoliensis");
   });
 
+  it("suggests a unique genus for an omitted or transposed letter", () => {
+    for (const query of ["Velocraptor", "Veloicraptor"]) {
+      expect(searchTaxa(query, fixtureTaxa)).toMatchObject([{ slug: "velociraptor-mongoliensis", spellingSuggestion: true }]);
+    }
+    expect(searchTaxa("Veloicraptor", [...fixtureTaxa, { ...fixtureTaxa[0], scientificName: "Velociraptor example" }])).toEqual([]);
+    expect(searchTaxa("unknown", fixtureTaxa)).toEqual([]);
+  });
+
   it("retains index-only results and their status", () => {
     const results = searchTaxa("Apatosaurus", fixtureTaxa);
 

@@ -1,37 +1,34 @@
 import { describe, expect, it } from "vitest";
 import { deriveViewerCapabilities } from "../../lib/specimen/capabilities";
-import type { SpecimenAssetManifest } from "../../lib/content/schemas";
-import { makeAssetFile } from "../fixtures/taxa";
-
-const emptyManifest: SpecimenAssetManifest = {
-  exterior: null,
-  skeleton: null,
-  evidenceSkeleton: null,
-  colorVariants: [],
-  hotspots: [],
-  reviewedAgainstBrief: false,
-};
+import {
+  makeAssetFile,
+  makeValidTaxonRecord,
+  reconstructionApprovalFixture,
+  trexResearchOnlyFixture,
+} from "../fixtures/taxa";
 
 describe("viewer capabilities", () => {
   it("does not expose skeleton mode without an aligned licensed asset", () => {
-    expect(deriveViewerCapabilities(emptyManifest).canShowSkeleton).toBe(false);
+    expect(deriveViewerCapabilities(trexResearchOnlyFixture).canShowSkeleton).toBe(false);
   });
 
   it("keeps the primary viewer unavailable for an unreviewed exterior", () => {
-    const capabilities = deriveViewerCapabilities({
-      ...emptyManifest,
-      exterior: makeAssetFile(),
-      reviewedAgainstBrief: false,
-    });
+    const taxon = makeValidTaxonRecord();
+    taxon.assets.reviewedAgainstBrief = false;
+
+    const capabilities = deriveViewerCapabilities(taxon, reconstructionApprovalFixture);
 
     expect(capabilities.hasReviewedExterior).toBe(false);
   });
 
   it("derives every control from a reviewed, aligned manifest", () => {
-    const capabilities = deriveViewerCapabilities({
-      exterior: makeAssetFile(),
+    const taxon = makeValidTaxonRecord();
+    taxon.assets = {
+      ...taxon.assets,
       skeleton: makeAssetFile({
         id: "trex-skeleton-v1",
+        url: "/specimens/tyrannosaurus-rex/skeleton.glb",
+        sha256: "b".repeat(64),
         alignedToExterior: true,
       }),
       evidenceSkeleton: null,
@@ -51,26 +48,23 @@ describe("viewer capabilities", () => {
           nodeName: "forelimb-left",
         },
       ],
-      reviewedAgainstBrief: true,
-    });
+    };
 
-    expect(capabilities).toEqual({
+    expect(deriveViewerCapabilities(taxon, reconstructionApprovalFixture)).toEqual({
       hasReviewedExterior: true,
       canShowSkeleton: true,
-      canExploreEvidenceSkeleton: false,
       canChangeColor: true,
       hasHotspots: true,
     });
   });
 
-  it("exposes a standalone evidence skeleton without opening the life-reconstruction gate", () => {
-    const capabilities = deriveViewerCapabilities({
-      ...emptyManifest,
-      evidenceSkeleton: makeAssetFile({ id: "sue-full-cast-scan" }),
-    });
+  it("keeps an archived cast out of the viewer", () => {
+    const taxon = structuredClone(trexResearchOnlyFixture);
+    taxon.assets.evidenceSkeleton = makeAssetFile({ id: "sample-cast" });
 
-    expect(capabilities.hasReviewedExterior).toBe(false);
-    expect(capabilities.canExploreEvidenceSkeleton).toBe(true);
-    expect(capabilities.canShowSkeleton).toBe(false);
+    expect(deriveViewerCapabilities(taxon)).toMatchObject({
+      hasReviewedExterior: false,
+      canShowSkeleton: false,
+    });
   });
 });

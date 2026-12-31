@@ -1,23 +1,25 @@
+import { matchesPublication, type PublicationBinding } from "../../lib/content/publication";
 import type { ReferenceRecord, TaxonRecord } from "../../lib/content/schemas";
+import { getModelViews, modelKindsLabel } from "../../lib/specimen/model-views";
 import { EvidenceClaim } from "./EvidenceClaim";
 import { ReferenceList } from "./ReferenceList";
 
 interface ResearchPanelProps {
+  approval?: PublicationBinding;
   taxon: TaxonRecord;
   references: ReferenceRecord[];
 }
 
-export function ResearchPanel({ taxon, references }: ResearchPanelProps) {
+export function ResearchPanel({ approval, taxon, references }: ResearchPanelProps) {
   const referenceMap = new Map(references.map((reference) => [reference.id, reference]));
+  const modelLabels = matchesPublication(taxon, approval)
+    ? "Reviewed reconstruction"
+    : modelKindsLabel(getModelViews(taxon.assets));
 
   return (
-    <aside aria-label={`${taxon.scientificName} research record`} className="research-panel research-rail">
+    <aside aria-label={`${taxon.scientificName} research record`} className="research-panel research-rail" id="research-pane">
       <header className="research-panel__masthead">
-        <div>
-          <p className="eyebrow">Evidence record</p>
-          <p className="research-panel__identity"><em>{taxon.scientificName}</em></p>
-        </div>
-        <a href="#references">Sources {references.length}</a>
+        <p>Research record</p>
       </header>
 
       <nav aria-label="Research record sections" className="research-panel__nav">
@@ -28,14 +30,11 @@ export function ResearchPanel({ taxon, references }: ResearchPanelProps) {
 
       <div className="research-panel__scroll">
         <section className="research-section research-section--lead" id="overview">
-          <p className="section-number">01</p>
           <h2>Overview</h2>
-          <p className="research-summary">{taxon.summary}</p>
-          <p className="classification-line">{taxon.classification.join(" / ")}</p>
+          <p className="classification-line"><strong>Classification</strong> {taxon.classification.join(" › ")}</p>
         </section>
 
         <section className="research-section" id="measurements">
-          <p className="section-number">02</p>
           <h2>Key measurements</h2>
           <dl className="measurement-list">
             {taxon.measurements.map((measurement) => (
@@ -43,7 +42,10 @@ export function ResearchPanel({ taxon, references }: ResearchPanelProps) {
                 <dt>{measurement.label}</dt>
                 <dd>
                   <span className="measurement-value">{measurement.value}</span>
-                  <small>{measurement.confidence} confidence</small>
+                  {measurement.scopeNote && <small>{measurement.scopeNote}</small>}
+                  <small>{measurement.confidence} confidence{measurement.referenceId && <> · <a
+                    href={referenceMap.get(measurement.referenceId)?.url} target="_blank" rel="noreferrer"
+                    aria-label={"Source for " + measurement.label}>Source</a></>}</small>
                 </dd>
               </div>
             ))}
@@ -51,7 +53,6 @@ export function ResearchPanel({ taxon, references }: ResearchPanelProps) {
         </section>
 
         <section className="research-section" id="time-place">
-          <p className="section-number">03</p>
           <h2>Time and place</h2>
           <dl className="time-place-grid">
             <div>
@@ -73,13 +74,11 @@ export function ResearchPanel({ taxon, references }: ResearchPanelProps) {
         </section>
 
         <section className="research-section" id="fossil-basis">
-          <p className="section-number">04</p>
           <h2>Fossil basis</h2>
           <p>{taxon.fossilBasis}</p>
         </section>
 
         <section className="research-section research-section--evidence" id="evidence">
-          <p className="section-number">05</p>
           <h2>Reconstruction evidence</h2>
           <p className="section-intro">
             Claims are separated by evidence type. Confidence describes the reconstruction decision,
@@ -93,24 +92,21 @@ export function ResearchPanel({ taxon, references }: ResearchPanelProps) {
         </section>
 
         <section className="research-section" id="discovery">
-          <p className="section-number">06</p>
           <h2>Discovery</h2>
           <p>{taxon.discovery}</p>
         </section>
 
         <section className="research-section" id="references">
-          <p className="section-number">07</p>
           <h2>References</h2>
           <ReferenceList references={references} />
         </section>
 
         <section className="research-section research-section--meta" id="record-details">
-          <p className="section-number">08</p>
           <h2>Record details</h2>
           <dl>
             <div><dt>Record version</dt><dd>{taxon.recordVersion}</dd></div>
-            <div><dt>Scientific review</dt><dd>{taxon.reviewedAt}</dd></div>
-            <div><dt>Publication state</dt><dd>Research available; reconstruction pending</dd></div>
+            <div><dt>Record updated</dt><dd>{taxon.reviewedAt}</dd></div>
+            <div><dt>Available views</dt><dd>{modelLabels || "Research record"}</dd></div>
           </dl>
           <a href="/methodology">How reconstructions are reviewed</a>
         </section>

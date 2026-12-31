@@ -1,0 +1,1364 @@
+{
+  "split": "dev",
+  "review_status": "ai_draft_pending_human_review",
+  "dev_sha256": "cbbc95c03018c44334a734d17978cec6ed0d99dc1e64afe2eeadfcf7c6a28b72",
+  "encoder": "minilm",
+  "model_revision": "1110a243fdf4706b3f48f1d95db1a4f5529b4d41",
+  "corpora": {
+    "tier1": {
+      "version": "d88fb943d87ead50315e3a1fd5f5dd4ec83d6cba37228512241dbab54d5adf04",
+      "records": 88
+    },
+    "atlas": {
+      "version": "86e657e22b50a8ece98d90f4ea19ec55e682662b6840d0d3f0b13974873cb9d2",
+      "records": 136
+    }
+  },
+  "frozen_questions": 21,
+  "default_constant": 60,
+  "retrieval": {
+    "all_positive": {
+      "tier1": {
+        "queries": 16,
+        "hits_at_5": 13,
+        "macro_recall_at_5": 0.8125,
+        "mrr_at_10": 0.7682291666666666
+      },
+      "atlas": {
+        "queries": 16,
+        "hits_at_5": 14,
+        "macro_recall_at_5": 0.875,
+        "mrr_at_10": 0.7703125
+      },
+      "atlas_k10": {
+        "queries": 16,
+        "hits_at_5": 14,
+        "macro_recall_at_5": 0.875,
+        "mrr_at_10": 0.7786458333333334
+      },
+      "atlas_k100": {
+        "queries": 16,
+        "hits_at_5": 14,
+        "macro_recall_at_5": 0.875,
+        "mrr_at_10": 0.7703125
+      }
+    },
+    "answerable": {
+      "tier1": {
+        "queries": 13,
+        "hits_at_5": 10,
+        "macro_recall_at_5": 0.7692307692307693,
+        "mrr_at_10": 0.7147435897435898
+      },
+      "atlas": {
+        "queries": 13,
+        "hits_at_5": 11,
+        "macro_recall_at_5": 0.8461538461538461,
+        "mrr_at_10": 0.7173076923076923
+      },
+      "atlas_k10": {
+        "queries": 13,
+        "hits_at_5": 11,
+        "macro_recall_at_5": 0.8461538461538461,
+        "mrr_at_10": 0.7275641025641025
+      },
+      "atlas_k100": {
+        "queries": 13,
+        "hits_at_5": 11,
+        "macro_recall_at_5": 0.8461538461538461,
+        "mrr_at_10": 0.7173076923076923
+      }
+    },
+    "taxon_lookup": {
+      "tier1": {
+        "queries": 3,
+        "hits_at_5": 3,
+        "macro_recall_at_5": 1.0,
+        "mrr_at_10": 1.0
+      },
+      "atlas": {
+        "queries": 3,
+        "hits_at_5": 3,
+        "macro_recall_at_5": 1.0,
+        "mrr_at_10": 1.0
+      },
+      "atlas_k10": {
+        "queries": 3,
+        "hits_at_5": 3,
+        "macro_recall_at_5": 1.0,
+        "mrr_at_10": 1.0
+      },
+      "atlas_k100": {
+        "queries": 3,
+        "hits_at_5": 3,
+        "macro_recall_at_5": 1.0,
+        "mrr_at_10": 1.0
+      }
+    }
+  },
+  "paired_atlas_minus_tier1": {
+    "recall_at_5": {
+      "queries": 16,
+      "groups": 9,
+      "seed": 42,
+      "query_differences": [
+        {
+          "id": "q001",
+          "difference": 0.0
+        },
+        {
+          "id": "q003",
+          "difference": 0.0
+        },
+        {
+          "id": "q090",
+          "difference": 0.0
+        },
+        {
+          "id": "q019",
+          "difference": 0.0
+        },
+        {
+          "id": "q020",
+          "difference": 0.0
+        },
+        {
+          "id": "q021",
+          "difference": 0.0
+        },
+        {
+          "id": "q022",
+          "difference": 0.0
+        },
+        {
+          "id": "q027",
+          "difference": 0.0
+        },
+        {
+          "id": "q028",
+          "difference": 0.0
+        },
+        {
+          "id": "q029",
+          "difference": 0.0
+        },
+        {
+          "id": "q030",
+          "difference": 1.0
+        },
+        {
+          "id": "q034",
+          "difference": 0.0
+        },
+        {
+          "id": "q035",
+          "difference": 0.0
+        },
+        {
+          "id": "q036",
+          "difference": 0.0
+        },
+        {
+          "id": "q041",
+          "difference": 0.0
+        },
+        {
+          "id": "q085",
+          "difference": 0.0
+        }
+      ],
+      "wins": 1,
+      "ties": 15,
+      "losses": 0,
+      "mean_difference": 0.0625,
+      "interval_95": [
+        0.0,
+        0.13636363636363635
+      ],
+      "draws": 2000
+    },
+    "rr_at_10": {
+      "queries": 16,
+      "groups": 9,
+      "seed": 42,
+      "query_differences": [
+        {
+          "id": "q001",
+          "difference": 0.0
+        },
+        {
+          "id": "q003",
+          "difference": 0.0
+        },
+        {
+          "id": "q090",
+          "difference": 0.0
+        },
+        {
+          "id": "q019",
+          "difference": 0.0
+        },
+        {
+          "id": "q020",
+          "difference": 0.0
+        },
+        {
+          "id": "q021",
+          "difference": 0.0
+        },
+        {
+          "id": "q022",
+          "difference": 0.0
+        },
+        {
+          "id": "q027",
+          "difference": 0.0
+        },
+        {
+          "id": "q028",
+          "difference": 0.0
+        },
+        {
+          "id": "q029",
+          "difference": 0.0
+        },
+        {
+          "id": "q030",
+          "difference": 0.033333333333333354
+        },
+        {
+          "id": "q034",
+          "difference": 0.0
+        },
+        {
+          "id": "q035",
+          "difference": 0.0
+        },
+        {
+          "id": "q036",
+          "difference": 0.0
+        },
+        {
+          "id": "q041",
+          "difference": 0
+        },
+        {
+          "id": "q085",
+          "difference": 0.0
+        }
+      ],
+      "wins": 1,
+      "ties": 15,
+      "losses": 0,
+      "mean_difference": 0.0020833333333333346,
+      "interval_95": [
+        0.0,
+        0.004545454545454548
+      ],
+      "draws": 2000
+    }
+  },
+  "paired_vs_atlas_default": {
+    "atlas_k10": {
+      "recall_at_5": {
+        "queries": 16,
+        "groups": 9,
+        "seed": 42,
+        "query_differences": [
+          {
+            "id": "q001",
+            "difference": 0.0
+          },
+          {
+            "id": "q003",
+            "difference": 0.0
+          },
+          {
+            "id": "q090",
+            "difference": 0.0
+          },
+          {
+            "id": "q019",
+            "difference": 0.0
+          },
+          {
+            "id": "q020",
+            "difference": 0.0
+          },
+          {
+            "id": "q021",
+            "difference": 0.0
+          },
+          {
+            "id": "q022",
+            "difference": 0.0
+          },
+          {
+            "id": "q027",
+            "difference": 0.0
+          },
+          {
+            "id": "q028",
+            "difference": 0.0
+          },
+          {
+            "id": "q029",
+            "difference": 0.0
+          },
+          {
+            "id": "q030",
+            "difference": 0.0
+          },
+          {
+            "id": "q034",
+            "difference": 0.0
+          },
+          {
+            "id": "q035",
+            "difference": 0.0
+          },
+          {
+            "id": "q036",
+            "difference": 0.0
+          },
+          {
+            "id": "q041",
+            "difference": 0.0
+          },
+          {
+            "id": "q085",
+            "difference": 0.0
+          }
+        ],
+        "wins": 0,
+        "ties": 16,
+        "losses": 0,
+        "mean_difference": 0.0,
+        "interval_95": [
+          0.0,
+          0.0
+        ],
+        "draws": 2000
+      },
+      "rr_at_10": {
+        "queries": 16,
+        "groups": 9,
+        "seed": 42,
+        "query_differences": [
+          {
+            "id": "q001",
+            "difference": 0.0
+          },
+          {
+            "id": "q003",
+            "difference": 0.0
+          },
+          {
+            "id": "q090",
+            "difference": 0.0
+          },
+          {
+            "id": "q019",
+            "difference": 0.0
+          },
+          {
+            "id": "q020",
+            "difference": 0.0
+          },
+          {
+            "id": "q021",
+            "difference": 0.0
+          },
+          {
+            "id": "q022",
+            "difference": 0.0
+          },
+          {
+            "id": "q027",
+            "difference": 0.0
+          },
+          {
+            "id": "q028",
+            "difference": 0.0
+          },
+          {
+            "id": "q029",
+            "difference": 0.0
+          },
+          {
+            "id": "q030",
+            "difference": 0.1333333333333333
+          },
+          {
+            "id": "q034",
+            "difference": 0.0
+          },
+          {
+            "id": "q035",
+            "difference": 0.0
+          },
+          {
+            "id": "q036",
+            "difference": 0.0
+          },
+          {
+            "id": "q041",
+            "difference": 0
+          },
+          {
+            "id": "q085",
+            "difference": 0.0
+          }
+        ],
+        "wins": 1,
+        "ties": 15,
+        "losses": 0,
+        "mean_difference": 0.008333333333333331,
+        "interval_95": [
+          0.0,
+          0.018181818181818177
+        ],
+        "draws": 2000
+      }
+    },
+    "atlas_k100": {
+      "recall_at_5": {
+        "queries": 16,
+        "groups": 9,
+        "seed": 42,
+        "query_differences": [
+          {
+            "id": "q001",
+            "difference": 0.0
+          },
+          {
+            "id": "q003",
+            "difference": 0.0
+          },
+          {
+            "id": "q090",
+            "difference": 0.0
+          },
+          {
+            "id": "q019",
+            "difference": 0.0
+          },
+          {
+            "id": "q020",
+            "difference": 0.0
+          },
+          {
+            "id": "q021",
+            "difference": 0.0
+          },
+          {
+            "id": "q022",
+            "difference": 0.0
+          },
+          {
+            "id": "q027",
+            "difference": 0.0
+          },
+          {
+            "id": "q028",
+            "difference": 0.0
+          },
+          {
+            "id": "q029",
+            "difference": 0.0
+          },
+          {
+            "id": "q030",
+            "difference": 0.0
+          },
+          {
+            "id": "q034",
+            "difference": 0.0
+          },
+          {
+            "id": "q035",
+            "difference": 0.0
+          },
+          {
+            "id": "q036",
+            "difference": 0.0
+          },
+          {
+            "id": "q041",
+            "difference": 0.0
+          },
+          {
+            "id": "q085",
+            "difference": 0.0
+          }
+        ],
+        "wins": 0,
+        "ties": 16,
+        "losses": 0,
+        "mean_difference": 0.0,
+        "interval_95": [
+          0.0,
+          0.0
+        ],
+        "draws": 2000
+      },
+      "rr_at_10": {
+        "queries": 16,
+        "groups": 9,
+        "seed": 42,
+        "query_differences": [
+          {
+            "id": "q001",
+            "difference": 0.0
+          },
+          {
+            "id": "q003",
+            "difference": 0.0
+          },
+          {
+            "id": "q090",
+            "difference": 0.0
+          },
+          {
+            "id": "q019",
+            "difference": 0.0
+          },
+          {
+            "id": "q020",
+            "difference": 0.0
+          },
+          {
+            "id": "q021",
+            "difference": 0.0
+          },
+          {
+            "id": "q022",
+            "difference": 0.0
+          },
+          {
+            "id": "q027",
+            "difference": 0.0
+          },
+          {
+            "id": "q028",
+            "difference": 0.0
+          },
+          {
+            "id": "q029",
+            "difference": 0.0
+          },
+          {
+            "id": "q030",
+            "difference": 0.0
+          },
+          {
+            "id": "q034",
+            "difference": 0.0
+          },
+          {
+            "id": "q035",
+            "difference": 0.0
+          },
+          {
+            "id": "q036",
+            "difference": 0.0
+          },
+          {
+            "id": "q041",
+            "difference": 0
+          },
+          {
+            "id": "q085",
+            "difference": 0.0
+          }
+        ],
+        "wins": 0,
+        "ties": 16,
+        "losses": 0,
+        "mean_difference": 0.0,
+        "interval_95": [
+          0.0,
+          0.0
+        ],
+        "draws": 2000
+      }
+    }
+  },
+  "displayed_cards": 96,
+  "supplementary_cards": 1,
+  "queries_showing_supplementary": 1,
+  "queries": [
+    {
+      "id": "q001",
+      "split_group": "taxon/tyrannosaurus-rex",
+      "expected_state": "taxon_lookup",
+      "methods": {
+        "tier1": {
+          "target_ranks_at_10": [
+            1
+          ],
+          "hit_at_5": 1,
+          "recall_at_5": 1.0,
+          "rr_at_10": 1.0
+        },
+        "atlas": {
+          "target_ranks_at_10": [
+            1
+          ],
+          "hit_at_5": 1,
+          "recall_at_5": 1.0,
+          "rr_at_10": 1.0
+        },
+        "atlas_k10": {
+          "target_ranks_at_10": [
+            1
+          ],
+          "hit_at_5": 1,
+          "recall_at_5": 1.0,
+          "rr_at_10": 1.0
+        },
+        "atlas_k100": {
+          "target_ranks_at_10": [
+            1
+          ],
+          "hit_at_5": 1,
+          "recall_at_5": 1.0,
+          "rr_at_10": 1.0
+        }
+      },
+      "atlas_card_ids": [
+        "taxon:tyrannosaurus-rex",
+        "field:tyrannosaurus-rex:diet:1.4.0",
+        "field:tyrannosaurus-rex:localities/0:1.4.0",
+        "field:tyrannosaurus-rex:localities/2:1.4.0",
+        "field:tyrannosaurus-rex:localities/3:1.4.0",
+        "field:tyrannosaurus-rex:localities/4:1.4.0"
+      ],
+      "supplementary_cards": 0
+    },
+    {
+      "id": "q003",
+      "split_group": "taxon/ankylosaurus-magniventris",
+      "expected_state": "taxon_lookup",
+      "methods": {
+        "tier1": {
+          "target_ranks_at_10": [
+            1
+          ],
+          "hit_at_5": 1,
+          "recall_at_5": 1.0,
+          "rr_at_10": 1.0
+        },
+        "atlas": {
+          "target_ranks_at_10": [
+            1
+          ],
+          "hit_at_5": 1,
+          "recall_at_5": 1.0,
+          "rr_at_10": 1.0
+        },
+        "atlas_k10": {
+          "target_ranks_at_10": [
+            1
+          ],
+          "hit_at_5": 1,
+          "recall_at_5": 1.0,
+          "rr_at_10": 1.0
+        },
+        "atlas_k100": {
+          "target_ranks_at_10": [
+            1
+          ],
+          "hit_at_5": 1,
+          "recall_at_5": 1.0,
+          "rr_at_10": 1.0
+        }
+      },
+      "atlas_card_ids": [
+        "taxon:ankylosaurus-magniventris",
+        "description:ankylosaurus-magniventris:pbdb:52793",
+        "taxon:amargasaurus-cazaui",
+        "taxon:dilophosaurus-wetherilli",
+        "taxon:carnotaurus-sastrei",
+        "taxon:psittacosaurus-mongoliensis"
+      ],
+      "supplementary_cards": 1
+    },
+    {
+      "id": "q090",
+      "split_group": "taxon/edmontosaurus-annectens",
+      "expected_state": "taxon_lookup",
+      "methods": {
+        "tier1": {
+          "target_ranks_at_10": [
+            1
+          ],
+          "hit_at_5": 1,
+          "recall_at_5": 1.0,
+          "rr_at_10": 1.0
+        },
+        "atlas": {
+          "target_ranks_at_10": [
+            1
+          ],
+          "hit_at_5": 1,
+          "recall_at_5": 1.0,
+          "rr_at_10": 1.0
+        },
+        "atlas_k10": {
+          "target_ranks_at_10": [
+            1
+          ],
+          "hit_at_5": 1,
+          "recall_at_5": 1.0,
+          "rr_at_10": 1.0
+        },
+        "atlas_k100": {
+          "target_ranks_at_10": [
+            1
+          ],
+          "hit_at_5": 1,
+          "recall_at_5": 1.0,
+          "rr_at_10": 1.0
+        }
+      },
+      "atlas_card_ids": [
+        "taxon:edmontosaurus-annectens",
+        "taxon:diplodocus-carnegii",
+        "taxon:amargasaurus-cazaui",
+        "taxon:carnotaurus-sastrei",
+        "taxon:ceratosaurus-nasicornis",
+        "taxon:maiasaura-peeblesorum"
+      ],
+      "supplementary_cards": 0
+    },
+    {
+      "id": "q019",
+      "split_group": "claim/tyrannosaurus-rex/trex-scaled-skin",
+      "expected_state": "answerable",
+      "methods": {
+        "tier1": {
+          "target_ranks_at_10": [
+            1
+          ],
+          "hit_at_5": 1,
+          "recall_at_5": 1.0,
+          "rr_at_10": 1.0
+        },
+        "atlas": {
+          "target_ranks_at_10": [
+            1
+          ],
+          "hit_at_5": 1,
+          "recall_at_5": 1.0,
+          "rr_at_10": 1.0
+        },
+        "atlas_k10": {
+          "target_ranks_at_10": [
+            1
+          ],
+          "hit_at_5": 1,
+          "recall_at_5": 1.0,
+          "rr_at_10": 1.0
+        },
+        "atlas_k100": {
+          "target_ranks_at_10": [
+            1
+          ],
+          "hit_at_5": 1,
+          "recall_at_5": 1.0,
+          "rr_at_10": 1.0
+        }
+      },
+      "atlas_card_ids": [
+        "claim:tyrannosaurus-rex:trex-scaled-skin:1.4.0",
+        "field:tyrannosaurus-rex:fossilBasis:1.4.0",
+        "claim:tyrannosaurus-rex:trex-robust-adult-skull:1.4.0",
+        "claim:tyrannosaurus-rex:trex-sue-mounted-skeleton-scan:1.4.0",
+        "claim:tyrannosaurus-rex:trex-oral-tissues:1.4.0",
+        "field:tyrannosaurus-rex:localities/4:1.4.0"
+      ],
+      "supplementary_cards": 0
+    },
+    {
+      "id": "q020",
+      "split_group": "claim/tyrannosaurus-rex/trex-scaled-skin",
+      "expected_state": "answerable",
+      "methods": {
+        "tier1": {
+          "target_ranks_at_10": [
+            1
+          ],
+          "hit_at_5": 1,
+          "recall_at_5": 1.0,
+          "rr_at_10": 1.0
+        },
+        "atlas": {
+          "target_ranks_at_10": [
+            1
+          ],
+          "hit_at_5": 1,
+          "recall_at_5": 1.0,
+          "rr_at_10": 1.0
+        },
+        "atlas_k10": {
+          "target_ranks_at_10": [
+            1
+          ],
+          "hit_at_5": 1,
+          "recall_at_5": 1.0,
+          "rr_at_10": 1.0
+        },
+        "atlas_k100": {
+          "target_ranks_at_10": [
+            1
+          ],
+          "hit_at_5": 1,
+          "recall_at_5": 1.0,
+          "rr_at_10": 1.0
+        }
+      },
+      "atlas_card_ids": [
+        "claim:tyrannosaurus-rex:trex-scaled-skin:1.4.0",
+        "claim:tyrannosaurus-rex:trex-sue-mounted-skeleton-scan:1.4.0",
+        "claim:triceratops-horridus:triceratops-horn-and-frill-shape:1.2.0",
+        "claim:tyrannosaurus-rex:trex-muscular-neck:1.4.0",
+        "claim:tyrannosaurus-rex:trex-robust-adult-skull:1.4.0",
+        "claim:triceratops-horridus:triceratops-scaled-skin:1.2.0"
+      ],
+      "supplementary_cards": 0
+    },
+    {
+      "id": "q021",
+      "split_group": "claim/tyrannosaurus-rex/trex-color-unknown",
+      "expected_state": "answerable",
+      "methods": {
+        "tier1": {
+          "target_ranks_at_10": [
+            8
+          ],
+          "hit_at_5": 0,
+          "recall_at_5": 0.0,
+          "rr_at_10": 0.125
+        },
+        "atlas": {
+          "target_ranks_at_10": [
+            8
+          ],
+          "hit_at_5": 0,
+          "recall_at_5": 0.0,
+          "rr_at_10": 0.125
+        },
+        "atlas_k10": {
+          "target_ranks_at_10": [
+            8
+          ],
+          "hit_at_5": 0,
+          "recall_at_5": 0.0,
+          "rr_at_10": 0.125
+        },
+        "atlas_k100": {
+          "target_ranks_at_10": [
+            8
+          ],
+          "hit_at_5": 0,
+          "recall_at_5": 0.0,
+          "rr_at_10": 0.125
+        }
+      },
+      "atlas_card_ids": [
+        "claim:tyrannosaurus-rex:trex-scaled-skin:1.4.0",
+        "field:tyrannosaurus-rex:fossilBasis:1.4.0",
+        "claim:tyrannosaurus-rex:trex-sue-mounted-skeleton-scan:1.4.0",
+        "field:triceratops-horridus:fossilBasis:1.2.0",
+        "claim:triceratops-horridus:triceratops-horn-and-frill-shape:1.2.0",
+        "claim:triceratops-horridus:triceratops-hell-creek-range:1.2.0"
+      ],
+      "supplementary_cards": 0
+    },
+    {
+      "id": "q022",
+      "split_group": "claim/tyrannosaurus-rex/trex-color-unknown",
+      "expected_state": "answerable",
+      "methods": {
+        "tier1": {
+          "target_ranks_at_10": [
+            1
+          ],
+          "hit_at_5": 1,
+          "recall_at_5": 1.0,
+          "rr_at_10": 1.0
+        },
+        "atlas": {
+          "target_ranks_at_10": [
+            1
+          ],
+          "hit_at_5": 1,
+          "recall_at_5": 1.0,
+          "rr_at_10": 1.0
+        },
+        "atlas_k10": {
+          "target_ranks_at_10": [
+            1
+          ],
+          "hit_at_5": 1,
+          "recall_at_5": 1.0,
+          "rr_at_10": 1.0
+        },
+        "atlas_k100": {
+          "target_ranks_at_10": [
+            1
+          ],
+          "hit_at_5": 1,
+          "recall_at_5": 1.0,
+          "rr_at_10": 1.0
+        }
+      },
+      "atlas_card_ids": [
+        "claim:tyrannosaurus-rex:trex-color-unknown:1.4.0",
+        "field:tyrannosaurus-rex:localities/0:1.4.0",
+        "field:tyrannosaurus-rex:diet:1.4.0",
+        "field:tyrannosaurus-rex:localities/4:1.4.0",
+        "claim:tyrannosaurus-rex:trex-robust-adult-skull:1.4.0",
+        "taxon:tyrannosaurus-rex"
+      ],
+      "supplementary_cards": 0
+    },
+    {
+      "id": "q027",
+      "split_group": "taxon/tyrannosaurus-rex",
+      "expected_state": "answerable",
+      "methods": {
+        "tier1": {
+          "target_ranks_at_10": [
+            1
+          ],
+          "hit_at_5": 1,
+          "recall_at_5": 1.0,
+          "rr_at_10": 1.0
+        },
+        "atlas": {
+          "target_ranks_at_10": [
+            1
+          ],
+          "hit_at_5": 1,
+          "recall_at_5": 1.0,
+          "rr_at_10": 1.0
+        },
+        "atlas_k10": {
+          "target_ranks_at_10": [
+            1
+          ],
+          "hit_at_5": 1,
+          "recall_at_5": 1.0,
+          "rr_at_10": 1.0
+        },
+        "atlas_k100": {
+          "target_ranks_at_10": [
+            1
+          ],
+          "hit_at_5": 1,
+          "recall_at_5": 1.0,
+          "rr_at_10": 1.0
+        }
+      },
+      "atlas_card_ids": [
+        "field:tyrannosaurus-rex:measurements/0:1.4.0",
+        "field:tyrannosaurus-rex:measurements/1:1.4.0",
+        "claim:tyrannosaurus-rex:trex-adult-mass:1.4.0",
+        "claim:tyrannosaurus-rex:trex-muscular-neck:1.4.0",
+        "field:tyrannosaurus-rex:measurements/2:1.4.0",
+        "field:tyrannosaurus-rex:temporalRange:1.4.0"
+      ],
+      "supplementary_cards": 0
+    },
+    {
+      "id": "q028",
+      "split_group": "taxon/tyrannosaurus-rex",
+      "expected_state": "answerable",
+      "methods": {
+        "tier1": {
+          "target_ranks_at_10": [
+            1
+          ],
+          "hit_at_5": 1,
+          "recall_at_5": 1.0,
+          "rr_at_10": 1.0
+        },
+        "atlas": {
+          "target_ranks_at_10": [
+            1
+          ],
+          "hit_at_5": 1,
+          "recall_at_5": 1.0,
+          "rr_at_10": 1.0
+        },
+        "atlas_k10": {
+          "target_ranks_at_10": [
+            1
+          ],
+          "hit_at_5": 1,
+          "recall_at_5": 1.0,
+          "rr_at_10": 1.0
+        },
+        "atlas_k100": {
+          "target_ranks_at_10": [
+            1
+          ],
+          "hit_at_5": 1,
+          "recall_at_5": 1.0,
+          "rr_at_10": 1.0
+        }
+      },
+      "atlas_card_ids": [
+        "field:tyrannosaurus-rex:localities/0:1.4.0",
+        "field:tyrannosaurus-rex:localities/4:1.4.0",
+        "field:tyrannosaurus-rex:localities/1:1.4.0",
+        "field:tyrannosaurus-rex:localities/3:1.4.0",
+        "field:tyrannosaurus-rex:localities/2:1.4.0",
+        "taxon:tyrannosaurus-rex"
+      ],
+      "supplementary_cards": 0
+    },
+    {
+      "id": "q029",
+      "split_group": "taxon/tyrannosaurus-rex",
+      "expected_state": "answerable",
+      "methods": {
+        "tier1": {
+          "target_ranks_at_10": [
+            1,
+            4
+          ],
+          "hit_at_5": 1,
+          "recall_at_5": 1.0,
+          "rr_at_10": 1.0
+        },
+        "atlas": {
+          "target_ranks_at_10": [
+            1,
+            4
+          ],
+          "hit_at_5": 1,
+          "recall_at_5": 1.0,
+          "rr_at_10": 1.0
+        },
+        "atlas_k10": {
+          "target_ranks_at_10": [
+            1,
+            2
+          ],
+          "hit_at_5": 1,
+          "recall_at_5": 1.0,
+          "rr_at_10": 1.0
+        },
+        "atlas_k100": {
+          "target_ranks_at_10": [
+            1,
+            4
+          ],
+          "hit_at_5": 1,
+          "recall_at_5": 1.0,
+          "rr_at_10": 1.0
+        }
+      },
+      "atlas_card_ids": [
+        "field:tyrannosaurus-rex:temporalRange:1.4.0",
+        "field:tyrannosaurus-rex:localities/0:1.4.0",
+        "field:tyrannosaurus-rex:localities/4:1.4.0",
+        "field:tyrannosaurus-rex:measurements/2:1.4.0",
+        "claim:tyrannosaurus-rex:trex-sue-mounted-skeleton-scan:1.4.0",
+        "field:tyrannosaurus-rex:localities/3:1.4.0"
+      ],
+      "supplementary_cards": 0
+    },
+    {
+      "id": "q030",
+      "split_group": "taxon/tyrannosaurus-rex",
+      "expected_state": "answerable",
+      "methods": {
+        "tier1": {
+          "target_ranks_at_10": [
+            6
+          ],
+          "hit_at_5": 0,
+          "recall_at_5": 0.0,
+          "rr_at_10": 0.16666666666666666
+        },
+        "atlas": {
+          "target_ranks_at_10": [
+            5
+          ],
+          "hit_at_5": 1,
+          "recall_at_5": 1.0,
+          "rr_at_10": 0.2
+        },
+        "atlas_k10": {
+          "target_ranks_at_10": [
+            3
+          ],
+          "hit_at_5": 1,
+          "recall_at_5": 1.0,
+          "rr_at_10": 0.3333333333333333
+        },
+        "atlas_k100": {
+          "target_ranks_at_10": [
+            5
+          ],
+          "hit_at_5": 1,
+          "recall_at_5": 1.0,
+          "rr_at_10": 0.2
+        }
+      },
+      "atlas_card_ids": [
+        "taxon:tyrannosaurus-rex",
+        "field:tyrannosaurus-rex:localities/0:1.4.0",
+        "field:tyrannosaurus-rex:localities/3:1.4.0",
+        "field:tyrannosaurus-rex:localities/4:1.4.0",
+        "field:tyrannosaurus-rex:discovery:1.4.0",
+        "field:tyrannosaurus-rex:diet:1.4.0"
+      ],
+      "supplementary_cards": 0
+    },
+    {
+      "id": "q034",
+      "split_group": "claim/triceratops-horridus/triceratops-horn-use",
+      "expected_state": "answerable",
+      "methods": {
+        "tier1": {
+          "target_ranks_at_10": [
+            1
+          ],
+          "hit_at_5": 1,
+          "recall_at_5": 1.0,
+          "rr_at_10": 1.0
+        },
+        "atlas": {
+          "target_ranks_at_10": [
+            1
+          ],
+          "hit_at_5": 1,
+          "recall_at_5": 1.0,
+          "rr_at_10": 1.0
+        },
+        "atlas_k10": {
+          "target_ranks_at_10": [
+            1
+          ],
+          "hit_at_5": 1,
+          "recall_at_5": 1.0,
+          "rr_at_10": 1.0
+        },
+        "atlas_k100": {
+          "target_ranks_at_10": [
+            1
+          ],
+          "hit_at_5": 1,
+          "recall_at_5": 1.0,
+          "rr_at_10": 1.0
+        }
+      },
+      "atlas_card_ids": [
+        "claim:triceratops-horridus:triceratops-horn-use:1.2.0",
+        "taxon:triceratops-horridus",
+        "field:triceratops-horridus:diet:1.2.0",
+        "field:triceratops-horridus:localities/0:1.2.0",
+        "claim:triceratops-horridus:triceratops-horn-and-frill-shape:1.2.0",
+        "claim:triceratops-horridus:triceratops-hell-creek-range:1.2.0"
+      ],
+      "supplementary_cards": 0
+    },
+    {
+      "id": "q035",
+      "split_group": "claim/triceratops-horridus/triceratops-horn-use",
+      "expected_state": "answerable",
+      "methods": {
+        "tier1": {
+          "target_ranks_at_10": [
+            2
+          ],
+          "hit_at_5": 1,
+          "recall_at_5": 1.0,
+          "rr_at_10": 0.5
+        },
+        "atlas": {
+          "target_ranks_at_10": [
+            2
+          ],
+          "hit_at_5": 1,
+          "recall_at_5": 1.0,
+          "rr_at_10": 0.5
+        },
+        "atlas_k10": {
+          "target_ranks_at_10": [
+            2
+          ],
+          "hit_at_5": 1,
+          "recall_at_5": 1.0,
+          "rr_at_10": 0.5
+        },
+        "atlas_k100": {
+          "target_ranks_at_10": [
+            2
+          ],
+          "hit_at_5": 1,
+          "recall_at_5": 1.0,
+          "rr_at_10": 0.5
+        }
+      },
+      "atlas_card_ids": [
+        "claim:tyrannosaurus-rex:trex-short-forelimbs:1.4.0",
+        "claim:triceratops-horridus:triceratops-horn-use:1.2.0",
+        "claim:tyrannosaurus-rex:trex-robust-adult-skull:1.4.0",
+        "claim:triceratops-horridus:triceratops-scaled-skin:1.2.0",
+        "taxon:giganotosaurus-carolinii",
+        "taxon:pachycephalosaurus-wyomingensis"
+      ],
+      "supplementary_cards": 0
+    },
+    {
+      "id": "q036",
+      "split_group": "claim/triceratops-horridus/triceratops-horn-and-frill-shape",
+      "expected_state": "answerable",
+      "methods": {
+        "tier1": {
+          "target_ranks_at_10": [
+            1
+          ],
+          "hit_at_5": 1,
+          "recall_at_5": 1.0,
+          "rr_at_10": 1.0
+        },
+        "atlas": {
+          "target_ranks_at_10": [
+            1
+          ],
+          "hit_at_5": 1,
+          "recall_at_5": 1.0,
+          "rr_at_10": 1.0
+        },
+        "atlas_k10": {
+          "target_ranks_at_10": [
+            1
+          ],
+          "hit_at_5": 1,
+          "recall_at_5": 1.0,
+          "rr_at_10": 1.0
+        },
+        "atlas_k100": {
+          "target_ranks_at_10": [
+            1
+          ],
+          "hit_at_5": 1,
+          "recall_at_5": 1.0,
+          "rr_at_10": 1.0
+        }
+      },
+      "atlas_card_ids": [
+        "claim:triceratops-horridus:triceratops-horn-and-frill-shape:1.2.0",
+        "claim:triceratops-horridus:triceratops-horn-use:1.2.0",
+        "field:triceratops-horridus:summary:1.2.0",
+        "field:triceratops-horridus:fossilBasis:1.2.0",
+        "claim:triceratops-horridus:triceratops-hell-creek-range:1.2.0",
+        "claim:triceratops-horridus:triceratops-scaled-skin:1.2.0"
+      ],
+      "supplementary_cards": 0
+    },
+    {
+      "id": "q041",
+      "split_group": "claim/triceratops-horridus/triceratops-scaled-skin",
+      "expected_state": "answerable",
+      "methods": {
+        "tier1": {
+          "target_ranks_at_10": [
+            null
+          ],
+          "hit_at_5": 0,
+          "recall_at_5": 0.0,
+          "rr_at_10": 0
+        },
+        "atlas": {
+          "target_ranks_at_10": [
+            null
+          ],
+          "hit_at_5": 0,
+          "recall_at_5": 0.0,
+          "rr_at_10": 0
+        },
+        "atlas_k10": {
+          "target_ranks_at_10": [
+            null
+          ],
+          "hit_at_5": 0,
+          "recall_at_5": 0.0,
+          "rr_at_10": 0
+        },
+        "atlas_k100": {
+          "target_ranks_at_10": [
+            null
+          ],
+          "hit_at_5": 0,
+          "recall_at_5": 0.0,
+          "rr_at_10": 0
+        }
+      },
+      "atlas_card_ids": [
+        "field:triceratops-horridus:fossilBasis:1.2.0",
+        "claim:triceratops-horridus:triceratops-hell-creek-range:1.2.0",
+        "taxon:triceratops-horridus",
+        "claim:triceratops-horridus:triceratops-horn-and-frill-shape:1.2.0",
+        "claim:tyrannosaurus-rex:trex-sue-mounted-skeleton-scan:1.4.0",
+        "claim:tyrannosaurus-rex:trex-scaled-skin:1.4.0"
+      ],
+      "supplementary_cards": 0
+    },
+    {
+      "id": "q085",
+      "split_group": "claim/tyrannosaurus-rex/trex-short-forelimbs",
+      "expected_state": "answerable",
+      "methods": {
+        "tier1": {
+          "target_ranks_at_10": [
+            2
+          ],
+          "hit_at_5": 1,
+          "recall_at_5": 1.0,
+          "rr_at_10": 0.5
+        },
+        "atlas": {
+          "target_ranks_at_10": [
+            2
+          ],
+          "hit_at_5": 1,
+          "recall_at_5": 1.0,
+          "rr_at_10": 0.5
+        },
+        "atlas_k10": {
+          "target_ranks_at_10": [
+            2
+          ],
+          "hit_at_5": 1,
+          "recall_at_5": 1.0,
+          "rr_at_10": 0.5
+        },
+        "atlas_k100": {
+          "target_ranks_at_10": [
+            2
+          ],
+          "hit_at_5": 1,
+          "recall_at_5": 1.0,
+          "rr_at_10": 0.5
+        }
+      },
+      "atlas_card_ids": [
+        "claim:tyrannosaurus-rex:trex-muscular-neck:1.4.0",
+        "claim:tyrannosaurus-rex:trex-short-forelimbs:1.4.0",
+        "claim:tyrannosaurus-rex:trex-scaled-skin:1.4.0",
+        "field:tyrannosaurus-rex:diet:1.4.0",
+        "field:tyrannosaurus-rex:measurements/0:1.4.0",
+        "claim:tyrannosaurus-rex:trex-horizontal-posture:1.4.0"
+      ],
+      "supplementary_cards": 0
+    }
+  ]
+}

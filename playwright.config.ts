@@ -1,5 +1,11 @@
 import { defineConfig, devices } from "@playwright/test";
 
+const baseURL = process.env.DINOWIKI_PLAYWRIGHT_URL || "http://127.0.0.1:4173";
+
+const serverCommand = process.env.CI && process.env.DINOWIKI_LIVE_TEST === "1"
+  ? "npm run start --"
+  : "npm run dev -- --webpack";
+
 export default defineConfig({
   testDir: "./tests/e2e",
   fullyParallel: true,
@@ -8,7 +14,7 @@ export default defineConfig({
   workers: process.env.CI ? 1 : undefined,
   reporter: [["list"], ["html", { open: "never" }]],
   use: {
-    baseURL: "http://127.0.0.1:4173",
+    baseURL,
     screenshot: "only-on-failure",
     trace: "on-first-retry",
   },
@@ -22,9 +28,9 @@ export default defineConfig({
     },
   ],
   webServer: {
-    command: "npm run dev -- --webpack --hostname 127.0.0.1 --port 4173",
+    command: `${serverCommand} --hostname 127.0.0.1 --port ${new URL(baseURL).port}`,
     reuseExistingServer: !process.env.CI,
     timeout: 120_000,
-    url: "http://127.0.0.1:4173/taxa/tyrannosaurus-rex",
+    url: baseURL + "/taxa/tyrannosaurus-rex",
   },
 });

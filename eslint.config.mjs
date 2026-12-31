@@ -9,6 +9,7 @@ export default defineConfig([
     ".next/**",
     ".local-tools/**",
     ".worktrees/**",
+    "services/ml/.*/**",
     "coverage/**",
     "playwright-report/**",
     "test-results/**",

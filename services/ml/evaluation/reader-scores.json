@@ -1,0 +1,99 @@
+{
+  "sha256": {
+    "reader-fixed.jsonl": "1cd591018fa60c83eea9be33346b2835a59d509978bda56fa9e025e99d974930",
+    "reader-consolidation-holdout.jsonl": "e0754cfdb1a93a26fa436af5cfd750fc85576944b7fa9a5cc9f2aece18d9b9df",
+    "reader-capture.jsonl": "601b0438209085d541a124ec3053a2a7d79cfeb353a0eedced2e5975d479ad2e"
+  },
+  "scores": {
+    "F-full": {
+      "cases": 60,
+      "passed": 54,
+      "checks": 264,
+      "met": 247
+    },
+    "F-partial": {
+      "cases": 20,
+      "passed": 20,
+      "checks": 70,
+      "met": 70
+    },
+    "F-unsupported": {
+      "cases": 20,
+      "passed": 20,
+      "checks": 20,
+      "met": 20
+    },
+    "M-complete": {
+      "cases": 6,
+      "passed": 4,
+      "checks": 31,
+      "met": 24
+    },
+    "M-mixed": {
+      "cases": 5,
+      "passed": 3,
+      "checks": 20,
+      "met": 12
+    },
+    "M-unsupported": {
+      "cases": 5,
+      "passed": 5,
+      "checks": 5,
+      "met": 5
+    }
+  },
+  "misses": {
+    "F002": [
+      "matching taxa",
+      "tyrannosaurus-rex"
+    ],
+    "F051": [
+      "crocodyl",
+      "source",
+      "gap"
+    ],
+    "F053": [
+      "three",
+      "source",
+      "gap"
+    ],
+    "F056": [
+      "injur",
+      "source",
+      "gap"
+    ],
+    "F057": [
+      "fish",
+      "source",
+      "gap"
+    ],
+    "F059": [
+      "pigment|countershading",
+      "source",
+      "gap"
+    ],
+    "M001": [
+      "gap"
+    ],
+    "M005": [
+      "fact two",
+      "fact bony",
+      "fact sheath",
+      "fact unknown",
+      "carnotaurus-sastrei#",
+      "gap"
+    ],
+    "M009": [
+      "fact Ankylosaurus",
+      "fact Fossil record",
+      "occs/single.json?id=",
+      "gap"
+    ],
+    "M010": [
+      "fact Sophie",
+      "fact 5.6 m",
+      "stegosaurus-stenops#measurements",
+      "gap"
+    ]
+  }
+}

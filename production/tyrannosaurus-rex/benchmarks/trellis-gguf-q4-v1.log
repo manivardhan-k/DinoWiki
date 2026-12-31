@@ -1,9 +1,0 @@
-Host assessment: Apple Silicon Mac, 16 GB unified memory, no NVIDIA CUDA device.
-Modly application revision: d2d100dd4364ad17f398e55a4a9ce529313352da
-TRELLIS.2 GGUF extension revision: d7073827b341081c26d383692786f14a99b59064
-
-The extension setup selects CUDA-specific PyTorch builds and installs required
-cumesh and flex-gemm CUDA wheels. Its generator and postprocessing code also
-contains explicit CUDA device operations. The extension was rejected for this
-host before model-weight download. This does not imply that Modly itself lacks
-Apple Silicon support.

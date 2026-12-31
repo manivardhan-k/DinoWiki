@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DinoWiki · Visual relevance review</title>
+<style>
+  :root { color-scheme: light; font: 16px/1.5 system-ui,sans-serif; background: #f7f5ee; color: #263128; }
+  * { box-sizing: border-box; }
+  body { margin: 0 auto; max-width: 66rem; padding: 1.5rem clamp(1rem,4vw,3rem) 3rem; }
+  h1,h2 { font: 500 clamp(1.7rem,4vw,2.6rem)/1.14 Georgia,serif; margin: .35rem 0 .75rem; }
+  h2 { font-size: clamp(1.4rem,3vw,2rem); }
+  p { margin: .45rem 0; }
+  .bar,.choices,.tools { display: flex; align-items: center; flex-wrap: wrap; gap: .6rem 1rem; }
+  .bar { justify-content: space-between; border-block: 1px solid #b9c2b1; margin: 1rem 0; padding: .7rem 0; }
+  .workspace { display: grid; grid-template-columns: minmax(0,1fr) minmax(16rem,.85fr); gap: 1.2rem; }
+  .viewer { min-width: 0; }
+  .viewer img { width: 100%; max-height: 23rem; object-fit: contain; background: #242424; display:block; }
+  .source { margin: .6rem 0; } .source img { width: 8rem; display:block; }
+  fieldset { margin: 0 0 .7rem; border: 1px solid #b9c2b1; padding: .6rem .85rem .8rem; }
+  button,select,input,textarea { font: inherit; color: inherit; max-width: 100%; }
+  button,select { border: 1px solid #60705d; border-radius: .2rem; padding: .32rem .66rem; background: #fffdf6; }
+  button { cursor: pointer; } button:disabled { opacity: .5; cursor: default; }
+  :focus-visible { outline: 3px solid #925032; outline-offset: 2px; }
+  input:not([type=radio]),textarea { border: 1px solid #899785; border-radius: .2rem; padding: .3rem .5rem; background: white; }
+  textarea { width:100%; min-height:4rem; display:block; }
+  details { margin: .7rem 0; } summary { cursor: pointer; }
+  .muted,footer { font-size:.88rem; color:#465544; }
+  .tools { border-top:1px solid #b9c2b1; padding-top:1rem; margin-top:1rem; }
+  #minutes { width:5rem; } #notice { min-height:1.5rem; }
+  dialog { width:min(90vw,51rem); padding:.5rem; border:1px solid #778070; }
+  dialog img { width:100%; height:auto; display:block; } dialog button { margin:.3rem; }
+  @media(max-width:680px) { .workspace { grid-template-columns:1fr; } .viewer img { max-height:18rem; } }
+</style>
+</head>
+<body>
+<header><h1>Visual relevance review</h1><p>Judge each neutral render against the question. Views are shuffled independently of search rankings.</p></header>
+<div class="bar">
+  <span><label for="question">Question</label> <select id="question"></select></span>
+  <span id="progress" aria-live="polite"></span>
+</div>
+<main>
+  <h2 id="prompt"></h2>
+  <div class="source" id="source" hidden><span>Query image</span><img id="source-image" alt="Reference view for this comparison"><button id="enlarge-source">Enlarge query image</button></div>
+  <div class="workspace">
+    <div class="viewer">
+      <img id="candidate" alt="Candidate neutral render for the current question">
+      <div class="bar"><span id="position"></span><button type="button" id="enlarge">Enlarge candidate</button></div>
+      <details id="metadata"><summary>Model, role and credit</summary><p id="description"></p><p id="credit" class="muted"></p></details>
+    </div>
+    <div>
+      <fieldset><legend>Does this view satisfy the question?</legend><div class="choices">
+        <label><input type="radio" name="verdict" value="yes"> Yes</label>
+        <label><input type="radio" name="verdict" value="no"> No</label>
+        <label><input type="radio" name="verdict" value="uncertain"> Uncertain</label>
+      </div></fieldset>
+      <label for="reason">Reason for this judgment</label><textarea id="reason" rows="3"></textarea>
+      <div class="bar"><button id="previous">Previous</button><button id="next">Next</button><button id="unfinished">Next unfinished</button></div>
+      <details><summary>Review criteria</summary>
+        <p>Match the named taxon, model or role. For anatomy, check that you can distinguish the feature at this angle. Use the model credit when the question names a particular specimen.</p>
+        <p>These shapes provide no direct evidence of original color or skin texture. For an image query, compare the reference with a candidate from a different model family.</p>
+      </details>
+    </div>
+  </div>
+</main>
+<footer>
+  <div class="tools"><label>Reviewer <input id="reviewer" autocomplete="off"></label>
+    <label>Minutes spent <input type="number" id="minutes" min="0" step="any"></label>
+    <button id="export">Export progress</button><label>Restore export <input id="restore" type="file" accept=".json,application/json"></label>
+  </div>
+  <p>Enter your name and total review time before submitting judgments. Export progress to keep a portable copy.</p>
+  <p id="notice" role="status"></p>
+</footer>
+<dialog id="zoom" aria-label="Full-size render"><button id="close-zoom" autofocus>Close</button><img id="large-image" alt="Full-size neutral render"></dialog>
+<script type="application/json" id="packet">__PACKET_JSON__</script>
+<script>
+"use strict";
+const packet = JSON.parse(document.querySelector("#packet").textContent);
+const $ = id => document.getElementById(id);
+const choices = Array.from(document.querySelectorAll('input[name="verdict"]'));
+const jobs = packet.questions.flatMap(q => q.eligible.map((view, n) => ({ q, view, n })));
+const lookup = new Map(packet.questions.map(q => [q.id, new Set(q.eligible)]));
+const storageKey = "dinowiki-visual-" + packet.packet_sha256;
+let at = 0, decisions = {}, storageOK = true;
+const decision = job => decisions[job.q.id]?.[job.view];
+const complete = job => Boolean(decision(job)?.judgment && decision(job)?.reason.trim());
+const imageURL = id => "data:image/png;base64," + packet.images[id];
+function progress() {
+  $("progress").textContent = jobs.filter(complete).length + " of " + jobs.length + " judgments complete";
+}
+function exported() {
+  return { format:1, packet_sha256:packet.packet_sha256, corpus_version:packet.corpus_version,
+    rubric_sha256:packet.rubric_sha256, cohort:packet.cohort, reviewer:$("reviewer").value,
+    minutes:$("minutes").value === "" ? null : Number($("minutes").value), position:at, decisions };
+}
+function save() {
+  try { localStorage.setItem(storageKey, JSON.stringify(exported())); }
+  catch { storageOK = false; $("notice").textContent = "Browser storage is unavailable. Export progress before closing."; }
+}
+function render() {
+  const {q, view, n} = jobs[at], meta = packet.views[view], saved = decision(jobs[at]);
+  $("question").value = q.id;
+  $("prompt").textContent = q.query;
+  $("source").hidden = !q.source_view;
+  if (q.source_view) $("source-image").src = imageURL(q.source_view);
+  $("candidate").src = imageURL(view);
+  $("position").textContent = "Candidate " + (n + 1) + " of " + q.eligible.length;
+  $("description").textContent = meta.taxon.replaceAll("-", " ") + " · " + meta.role.replaceAll("_"," ") + " · " + meta.view;
+  $("credit").textContent = meta.attribution + " · " + meta.license + ". " + meta.rights_note;
+  $("metadata").open = false;
+  choices.forEach(input => input.checked = input.value === saved?.judgment);
+  $("reason").value = saved?.reason || "";
+  $("previous").disabled = at === 0;
+  $("next").disabled = at === jobs.length - 1;
+  progress();
+}
+function edit() {
+  const {q, view} = jobs[at], reason = $("reason").value, judgment = choices.find(input => input.checked)?.value || "";
+  if (!decisions[q.id]) decisions[q.id] = {};
+  if (reason || judgment) decisions[q.id][view] = {judgment,reason};
+  else delete decisions[q.id][view];
+  progress(); save();
+}
+function move(n) { at = n; render(); save(); }
+function restore(value) {
+  const obj = v => v !== null && typeof v === "object" && !Array.isArray(v);
+  if (!obj(value) || value.format !== 1 || value.packet_sha256 !== packet.packet_sha256 ||
+      value.corpus_version !== packet.corpus_version || value.rubric_sha256 !== packet.rubric_sha256 ||
+      value.cohort !== packet.cohort || !obj(value.decisions) || typeof value.reviewer !== "string" ||
+      !(value.minutes === null || Number.isFinite(value.minutes) && value.minutes >= 0) ||
+      !Number.isInteger(value.position) || !jobs[value.position]) throw new Error("Invalid packet");
+  for (const [qid, group] of Object.entries(value.decisions)) {
+    if (!lookup.has(qid) || !obj(group)) throw new Error("Invalid question");
+    for (const [id, d] of Object.entries(group)) {
+      if (!lookup.get(qid).has(id) || !obj(d) || !["","yes","no","uncertain"].includes(d.judgment) ||
+          typeof d.reason !== "string") throw new Error("Invalid judgment");
+    }
+  }
+  decisions = value.decisions; $("reviewer").value = value.reviewer; $("minutes").value = value.minutes ?? "";
+  at = value.position; render();
+}
+for (const q of packet.questions) $("question").add(new Option(q.id + " · " + (q.source_view ? "Image comparison" : "Text query"),q.id));
+choices.forEach(input => input.addEventListener("change", edit));
+$("reason").oninput = edit; $("reviewer").oninput = save; $("minutes").oninput = save;
+$("previous").onclick = () => move(at - 1); $("next").onclick = () => move(at + 1);
+$("question").onchange = () => move(jobs.findIndex(job => job.q.id === $("question").value));
+$("unfinished").onclick = () => {
+  for (let n = 1; n <= jobs.length; n++) {
+    const idx = (at + n) % jobs.length;
+    if (!complete(jobs[idx])) { move(idx); return; }
+  }
+  $("notice").textContent = "Every candidate has a judgment and reason.";
+};
+$("enlarge").onclick = () => { $("large-image").src = $("candidate").src; $("zoom").showModal(); };
+$("enlarge-source").onclick = () => { $("large-image").src = $("source-image").src; $("zoom").showModal(); };
+$("close-zoom").onclick = () => $("zoom").close();
+$("export").onclick = () => {
+  const url = URL.createObjectURL(new Blob([JSON.stringify(exported(),null,2)],{type:"application/json"}));
+  const a = document.createElement("a"); a.href = url; a.download = "dinowiki-visual-judgments.json"; a.click();
+  setTimeout(() => URL.revokeObjectURL(url),1000);
+};
+$("restore").onchange = async event => {
+  try {
+    const file = event.target.files[0]; if (!file) return;
+    restore(JSON.parse(await file.text())); save();
+    if (storageOK) $("notice").textContent = "Restored progress.";
+  } catch { $("notice").textContent = "This export could not be opened for the current packet."; }
+  finally { event.target.value = ""; }
+};
+render();
+try { const backup = localStorage.getItem(storageKey); if (backup) restore(JSON.parse(backup)); }
+catch { $("notice").textContent = "Load an exported copy to restore prior progress."; }
+</script></body></html>

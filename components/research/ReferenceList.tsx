@@ -18,7 +18,7 @@ export function ReferenceList({ references }: { references: ReferenceRecord[] })
             rel="noreferrer"
             target="_blank"
           >
-            <strong>{shortAuthor(reference)} ({reference.year})</strong>
+            <strong>{shortAuthor(reference)}{reference.year === null ? "" : ` (${reference.year})`}</strong>
             <span>{reference.title}</span>
           </a>
           {reference.doi ? <small>DOI {reference.doi}</small> : null}

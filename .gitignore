@@ -2,8 +2,9 @@
 .local-tools/
 tripo-out/
 *.blend1
-node_modules/
+node_modules
 .next/
+/tsconfig.tsbuildinfo
 coverage/
 playwright-report/
 test-results/
@@ -12,3 +13,4 @@ playwright/.cache/
 .env*
 !.env.example
 .DS_Store
+/next-env.d.ts

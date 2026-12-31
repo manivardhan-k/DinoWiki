@@ -159,6 +159,7 @@ describe("reconstruction production schemas", () => {
       id: "candidate-review-v1",
       briefVersion: "1.0.0",
       candidateId: "trex-candidate-v1",
+      candidateSha256: "a".repeat(64),
       reviewedAt: "2026-08-12",
       reviewer: {
         type: "automated",

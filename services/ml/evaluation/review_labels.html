@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DinoWiki evidence review</title>
+<style>
+:root{font:16px/1.55 system-ui;color:#20362e;background:#faf9f5}body{max-width:800px;margin:2rem auto;padding:0 1rem 4rem}
+button,select,input,textarea{font:inherit}button,select,input{padding:.3rem .55rem}button{cursor:pointer}
+label{display:block;margin:.8rem 0 .3rem}textarea,select,input[type=text]{width:100%;box-sizing:border-box}summary{cursor:pointer;font-weight:600}
+section,details{padding:.8rem 0;border-top:1px solid #c3cdc5}pre{white-space:pre-wrap;font:inherit}h1,h2{line-height:1.2}
+nav{display:flex;gap:1em;align-items:center;margin:1em 0}small{color:#495950}#notice{min-height:1.5em}
+</style>
+<h1>DinoWiki evidence review</h1>
+<p>Decide what the atlas sources can answer. Check the source wording and its limitations before accepting the AI draft. Export progress before closing. Import that file to resume. Your decisions stay on this device.</p>
+<label for="reviewer">Reviewer name or initials</label><input id="reviewer" type="text">
+<nav><button id="prev">Previous</button><span id="position"></span><button id="next">Next</button></nav>
+<main><h2 id="question"></h2>
+<details id="sources"><summary>Browse the frozen atlas sources</summary><label for="source">Source record</label><select id="source"></select><pre id="excerpt"></pre></details>
+<details id="draft"><summary>Inspect the draft judgment and its sources</summary><pre id="proposal"></pre></details>
+<label for="action">Review decision</label><select id="action"><option value="">Awaiting review</option><option value="accept">Accept the draft</option><option value="correct">Correct the draft</option><option value="exclude">Exclude the question</option></select>
+<section id="editing" hidden><label for="outcome">Corrected outcome</label><select id="outcome"><option>answerable</option><option>insufficient_evidence</option><option>taxon_lookup</option></select>
+<label for="targets">Supporting source records</label><small>Use Command or Control to select multiple records. An insufficient-evidence judgment has zero targets.</small><select id="targets" size="7" multiple></select>
+<label for="requirements">What must a supported answer include? One requirement per line.</label><textarea id="requirements" rows="3"></textarea></section>
+<label for="note">Reviewer note (required for corrections and exclusions)</label><textarea id="note" rows="2"></textarea></main>
+<section><button id="save">Export progress</button><label for="restore">Import a previous export</label><input type="file" id="restore" accept=".json"><p id="notice" role="status"></p></section>
+<script type="application/json" id="payload">__PACKET_JSON__</script>
+<script>
+const p=JSON.parse(document.getElementById('payload').textContent), el=id=>document.getElementById(id);
+const fields=['source_id','taxon_slug','record_type','locator','record_version'];
+const key=t=>fields.map(f=>t[f]??'').join('|');
+let i=0, decisions={}; const qs=p.questions;
+for(const [k,v] of Object.entries(p.catalog)){const t=v.target;const name=t.taxon_slug+' · '+v.title+' · '+t.locator;
+ for(const id of ['source','targets'])el(id).add(new Option(name,k));}
+function source(){const v=p.catalog[el('source').value];el('excerpt').textContent=v.text;}
+function updatePosition(){const n=Object.keys(decisions).length;el('position').textContent=(i+1)+' of '+qs.length+' · '+n+(n===1?' decision':' decisions');}
+function remember(){const id=qs[i].id,action=el('action').value;if(!action){delete decisions[id];updatePosition();return;}
+ decisions[id]={action,note:el('note').value};
+ if(action==='correct')Object.assign(decisions[id],{outcome:el('outcome').value,target_keys:[...el('targets').selectedOptions].map(o=>o.value),requirements:el('requirements').value.split('\n').map(s=>s.trim()).filter(Boolean)});updatePosition();}
+function show(){const q=qs[i],d=decisions[q.id]||{},keys=d.target_keys??q.targets.map(key);
+ el('question').textContent=q.query;updatePosition();
+ el('prev').disabled=!i;el('next').disabled=i===qs.length-1;el('draft').open=false;el('sources').open=false;
+ el('proposal').textContent=[q.expected_state,...q.answer_requirements,...q.targets.map(t=>t.locator+'\n'+p.catalog[key(t)].text)].join('\n\n');
+ el('action').value=d.action??'';el('editing').hidden=d.action!=='correct';el('outcome').value=d.outcome??q.expected_state;
+ el('requirements').value=(d.requirements??q.answer_requirements).join('\n');el('note').value=d.note??'';
+ for(const o of el('targets').options)o.selected=keys.includes(o.value);
+ if(keys.length)el('source').value=keys[0];source();}
+el('prev').onclick=()=>{remember();i--;show();};el('next').onclick=()=>{remember();i++;show();};el('source').onchange=source;
+el('action').onchange=()=>{el('editing').hidden=el('action').value!=='correct';remember();};
+el('save').onclick=()=>{remember();const out={format:p.format,corpus_version:p.corpus_version,split_hashes:p.split_hashes,reviewer:el('reviewer').value,decisions};
+ const url=URL.createObjectURL(new Blob([JSON.stringify(out,null,2)],{type:'application/json'})),a=document.createElement('a');a.href=url;a.download='dinowiki-label-decisions.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);el('notice').textContent=Object.keys(decisions).length+' decisions exported.';};
+function validDecision(id, decision){
+ if(!qs.some(q=>q.id===id)||!decision||!['accept','correct','exclude'].includes(decision.action)||typeof decision.note!=='string')return false;
+ if(decision.action!=='correct')return true;
+ return ['answerable','taxon_lookup','insufficient_evidence'].includes(decision.outcome)
+   && Array.isArray(decision.target_keys)&&decision.target_keys.every(k=>Object.hasOwn(p.catalog,k))
+   && Array.isArray(decision.requirements)&&decision.requirements.every(r=>typeof r==='string');
+}
+el('restore').onchange=async()=>{try{const d=JSON.parse(await el('restore').files[0].text());
+ if(d.format!==p.format||d.corpus_version!==p.corpus_version||Object.keys(p.split_hashes).some(k=>d.split_hashes[k]!==p.split_hashes[k])
+   ||typeof d.reviewer!=='string'||!d.decisions||typeof d.decisions!=='object'||Array.isArray(d.decisions)
+   ||!Object.entries(d.decisions).every(([id,decision])=>validDecision(id,decision)))throw Error();
+ decisions=d.decisions;el('reviewer').value=d.reviewer??'';i=qs.findIndex(q=>!decisions[q.id]);if(i<0)i=0;show();el('notice').textContent='Progress imported.';}
+ catch{el('notice').textContent='This file could not be opened as a review for this corpus.';}};
+show();
+</script></html>

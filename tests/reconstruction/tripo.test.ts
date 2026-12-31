@@ -12,13 +12,13 @@ describe("Tripo reconstruction adapter", () => {
   it("builds a noninteractive single-image turnaround task", () => {
     expect(
       buildTripoTurnaroundArgs({
-        source: "production/tyrannosaurus-rex/references/trex-reference-v2.png",
+        source: "fixtures/input.png",
         outputDirectory: ".local-tools/tripo-runs/tyrannosaurus-rex",
       }),
     ).toEqual([
       "generate",
       "image-to-multiview",
-      "production/tyrannosaurus-rex/references/trex-reference-v2.png",
+      "fixtures/input.png",
       "--out",
       ".local-tools/tripo-runs/tyrannosaurus-rex",
       "--name",
@@ -33,10 +33,10 @@ describe("Tripo reconstruction adapter", () => {
     expect(
       buildTripoGeometryArgs({
         views: {
-          front: "/tmp/front_view.png",
-          left: "/tmp/left_view.png",
-          back: "/tmp/back_view.png",
-          right: "/tmp/right_view.png",
+          front: "fixtures/front_view.png",
+          left: "fixtures/left_view.png",
+          back: "fixtures/back_view.png",
+          right: "fixtures/right_view.png",
         },
         outputDirectory: ".local-tools/tripo-runs/tyrannosaurus-rex",
         seed: 260812,
@@ -44,10 +44,10 @@ describe("Tripo reconstruction adapter", () => {
     ).toEqual([
       "generate",
       "multiview-to-model",
-      "/tmp/front_view.png",
-      "/tmp/left_view.png",
-      "/tmp/back_view.png",
-      "/tmp/right_view.png",
+      "fixtures/front_view.png",
+      "fixtures/left_view.png",
+      "fixtures/back_view.png",
+      "fixtures/right_view.png",
       "--model",
       "tripo-v3.1",
       "--out",
@@ -72,26 +72,26 @@ describe("Tripo reconstruction adapter", () => {
 
   it("resolves exactly one downloaded file for every canonical view", () => {
     expect(
-      resolveTurnaroundViews("/tmp/turnaround", [
-        "/tmp/turnaround/right_view.png",
-        "/tmp/turnaround/back_view.webp",
-        "/tmp/turnaround/front_view.png",
-        "/tmp/turnaround/left_view.jpg",
-        "/tmp/turnaround/preview.png",
+      resolveTurnaroundViews("fixtures/turnaround", [
+        "fixtures/turnaround/right_view.png",
+        "fixtures/turnaround/back_view.webp",
+        "fixtures/turnaround/front_view.png",
+        "fixtures/turnaround/left_view.jpg",
+        "fixtures/turnaround/preview.png",
       ]),
     ).toEqual({
-      front: "/tmp/turnaround/front_view.png",
-      left: "/tmp/turnaround/left_view.jpg",
-      back: "/tmp/turnaround/back_view.webp",
-      right: "/tmp/turnaround/right_view.png",
+      front: "fixtures/turnaround/front_view.png",
+      left: "fixtures/turnaround/left_view.jpg",
+      back: "fixtures/turnaround/back_view.webp",
+      right: "fixtures/turnaround/right_view.png",
     });
   });
 
   it("rejects incomplete turnaround downloads before spending geometry credits", () => {
     expect(() =>
-      resolveTurnaroundViews("/tmp/turnaround", [
-        "/tmp/turnaround/front_view.png",
-        "/tmp/turnaround/left_view.png",
+      resolveTurnaroundViews("fixtures/turnaround", [
+        "fixtures/turnaround/front_view.png",
+        "fixtures/turnaround/left_view.png",
       ]),
     ).toThrow("missing canonical views: back, right");
   });
@@ -99,9 +99,9 @@ describe("Tripo reconstruction adapter", () => {
   it("parses the final JSON line while tolerating preceding CLI output", () => {
     expect(
       parseTripoResult(
-        'task created task_123\n{"task_id":"task_123","status":"success","output_dir":"/tmp/result"}\n',
+        'task created task_123\n{"task_id":"task_123","status":"success","output_dir":"fixtures/result"}\n',
       ),
-    ).toEqual({ task_id: "task_123", status: "success", output_dir: "/tmp/result" });
+    ).toEqual({ task_id: "task_123", status: "success", output_dir: "fixtures/result" });
   });
 
   it("builds a self-contained audit receipt without claiming scientific approval", () => {
@@ -109,14 +109,14 @@ describe("Tripo reconstruction adapter", () => {
       buildTripoCandidateReceipt({
         createdAt: "2026-08-12T14:00:00.000Z",
         source: {
-          file: "production/tyrannosaurus-rex/references/trex-reference-v2.png",
+          file: "fixtures/input.png",
           sha256: "a".repeat(64),
         },
         seed: 260812,
         turnaround: { taskId: "turnaround_123", creditsConsumed: 10 },
         geometry: { taskId: "geometry_456", creditsConsumed: 40 },
         output: {
-          file: "/tmp/model.glb",
+          file: "fixtures/model.glb",
           sha256: "b".repeat(64),
           inspection: {
             format: "glb",

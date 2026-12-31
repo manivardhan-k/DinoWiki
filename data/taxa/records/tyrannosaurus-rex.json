@@ -24,13 +24,23 @@
   "fossilBasis": "The reconstruction basis includes multiple partial skeletons and skulls. USNM PAL 555000 preserves a comparatively complete skeleton and the first complete T. rex forelimb, while other major specimens constrain body proportions and individual variation.",
   "claims": [
     {
+      "id": "trex-egg-laying",
+      "topic": "Inferred egg laying",
+      "claim": "T. rex likely hatched from an egg. Embryonic bones of other tyrannosaurids support that inference.",
+      "evidenceClass": "phylogenetic_inference",
+      "confidence": "medium",
+      "referenceIds": ["rom-funston-trex-reproduction"],
+      "competingInterpretation": "The evidence does not identify an egg of T. rex or establish the properties of its shell.",
+      "reviewedAt": "2026-12-13"
+    },
+    {
       "id": "trex-horizontal-posture",
       "topic": "Posture",
-      "claim": "The torso was balanced approximately horizontally over the hips, with the large tail counterbalancing the head and trunk.",
+      "claim": "T. rex walked on two legs. The body balanced roughly horizontally over the hips, with the tail counterbalancing the head and trunk.",
       "evidenceClass": "biomechanical_inference",
       "confidence": "high",
-      "referenceIds": ["smithsonian-nations-trex", "hutchinson-2011-trex-mass"],
-      "reviewedAt": "2026-08-11"
+      "referenceIds": ["smithsonian-nations-trex", "hutchinson-2011-trex-mass", "carrano-hutchinson-2002-hindlimb"],
+      "reviewedAt": "2026-12-09"
     },
     {
       "id": "trex-adult-mass",
@@ -125,27 +135,33 @@
     "pbdb-tyrannosaurus-rex",
     "cullen-2023-theropod-lips",
     "hutchinson-2011-trex-mass",
+    "carrano-hutchinson-2002-hindlimb",
     "bell-2017-tyrannosauroid-integument",
     "smithsonian-usnm-pal555000",
     "smithsonian-nations-trex",
     "johnson-ransom-2026-cranial-biomechanics",
     "snively-russell-2007-neck-muscles",
     "boeye-2026-tyrannosaurus-foot",
-    "field-museum-sue-3d"
+    "field-museum-sue-3d",
+    "benson-2014-body-mass",
+    "rom-funston-trex-reproduction"
   ],
-  "reviewedAt": "2026-08-12",
-  "recordVersion": "1.3.0",
+  "reviewedAt": "2026-12-13",
+  "recordVersion": "1.4.2",
   "assets": {
     "exterior": null,
     "skeleton": null,
-    "evidenceSkeleton": {
-      "id": "field-museum-sue-full-cast",
-      "url": "/specimens/tyrannosaurus-rex/sue-full-cast.glb",
+    "evidenceSkeleton": null,
+    "illustrativeLife": {
+      "id": "marcel-schanz-tyrant-king",
+      "url": "/specimens/tyrannosaurus-rex/tyrant-king.glb",
       "format": "glb",
-      "sha256": "6e69df36171d6d5adc301415017c1ff7a31ab06886f12026d362e361576e5a1e",
-      "sourceUrl": "https://mm.fieldmuseum.org/b363f2cf-2958-4229-88fa-6b9e7a2e8bc7",
-      "license": "CC BY-NC 4.0",
-      "attribution": "© Field Museum of Natural History · PR 2081"
+      "sha256": "2466628770eb0d2faf755106f924fab954e8b878956f3d28705f2917a24a43af",
+      "sourceUrl": "https://sketchfab.com/3d-models/tyrant-king-tyrannosaurus-6465a297fa784598adc49f6e0042d449",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "attribution": "Tyrant King – Tyrannosaurus by Marcel Schanz · adapted by Paleo Sphere",
+      "coveringClaimId": "trex-scaled-skin"
     },
     "colorVariants": [],
     "hotspots": [],

@@ -1,0 +1,60 @@
+{
+  "corpus_version": "cd0f8bd5b11c687d39adccff06db72b6669bb8a7db12bd3b97002fff28ef2fde",
+  "target_overlap": 0,
+  "split_group_overlap": 0,
+  "split_hashes": {
+    "dev.jsonl": "cd6c763d066dde59fa2d1bfd203a4195c186a2d39d5dc3dd95d80a68571e4c40",
+    "held-out.jsonl": "2ee3b2184be43213afe466f77a7e94ff0f8e156f49b0e35d9898b567afbcc8bc"
+  },
+  "splits": {
+    "dev": {
+      "queries": 21,
+      "by_category": {
+        "alias": 1,
+        "ambiguous": 1,
+        "anatomy": 3,
+        "conflicting_evidence": 3,
+        "dossier_field": 4,
+        "exact_name": 2,
+        "uncertainty": 3,
+        "unsupported_index": 3,
+        "unsupported_topic": 1
+      },
+      "by_expected_state": {
+        "answerable": 13,
+        "insufficient_evidence": 5,
+        "taxon_lookup": 3
+      },
+      "by_origin": {
+        "before_source_text": 19,
+        "after_source_text": 2
+      }
+    },
+    "held_out": {
+      "queries": 22,
+      "by_category": {
+        "alias": 1,
+        "anatomy": 5,
+        "conflicting_evidence": 1,
+        "dossier_field": 4,
+        "exact_name": 2,
+        "specimen": 1,
+        "stratigraphy": 1,
+        "uncertainty": 2,
+        "unsupported_index": 2,
+        "unsupported_topic": 3
+      },
+      "by_expected_state": {
+        "answerable": 14,
+        "insufficient_evidence": 5,
+        "taxon_lookup": 3
+      },
+      "by_origin": {
+        "before_source_text": 16,
+        "after_source_text": 6
+      }
+    }
+  },
+  "review_status": "pending_human_review",
+  "judgments": "AI-authored and source-checked before retrieval."
+}

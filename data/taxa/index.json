@@ -1,6 +1,6 @@
 [
   { "slug": "tyrannosaurus-rex", "scientificName": "Tyrannosaurus rex", "commonName": "T. rex", "aliases": ["Tyrannosaurus", "T-Rex", "T rex", "Tyranosaurus rex"], "status": "research_available", "taxonomicStatus": "valid", "acceptedSlug": null },
-  { "slug": "triceratops-horridus", "scientificName": "Triceratops horridus", "commonName": "Triceratops", "aliases": [], "status": "index_only", "taxonomicStatus": "valid", "acceptedSlug": null },
+  { "slug": "triceratops-horridus", "scientificName": "Triceratops horridus", "commonName": "Triceratops", "aliases": ["Hatcher", "T. horridus"], "status": "research_available", "taxonomicStatus": "valid", "acceptedSlug": null },
   { "slug": "velociraptor-mongoliensis", "scientificName": "Velociraptor mongoliensis", "commonName": "Velociraptor", "aliases": ["velocirapter"], "status": "index_only", "taxonomicStatus": "valid", "acceptedSlug": null },
   { "slug": "deinonychus-antirrhopus", "scientificName": "Deinonychus antirrhopus", "commonName": "Deinonychus", "aliases": [], "status": "index_only", "taxonomicStatus": "valid", "acceptedSlug": null },
   { "slug": "spinosaurus-aegyptiacus", "scientificName": "Spinosaurus aegyptiacus", "commonName": "Spinosaurus", "aliases": [], "status": "index_only", "taxonomicStatus": "valid", "acceptedSlug": null },

@@ -1,5 +1,10 @@
+import { matchesPublication, type PublicationBinding } from "./publication";
 import rawReferences from "../../data/references/references.json";
 import rawTaxa from "../../data/taxa/index.json";
+import models from "../../data/taxa/assets/models.json";
+import { getModelViews } from "../specimen/model-views";
+import catalog from "../../data/taxa/research-dossiers.json";
+import rawTriceratopsHorridus from "../../data/taxa/records/triceratops-horridus.json";
 import rawTyrannosaurusRex from "../../data/taxa/records/tyrannosaurus-rex.json";
 import {
   referenceRecordSchema,
@@ -23,17 +28,64 @@ export interface ContentSnapshot {
   references: ReferenceRecord[];
 }
 
-const committedTaxa = z.array(searchTaxonSchema).parse(rawTaxa);
-const committedReferences = z.array(referenceRecordSchema).parse(rawReferences);
-const committedRecords = [taxonRecordSchema.parse(rawTyrannosaurusRex)];
+const modelsBySlug = new Map(Object.entries(models));
+const replacements = Object.entries(catalog.replaces);
+const archivedSlugs = new Set<string>(replacements.map(([, slug]) => slug));
+const originalSlugs = new Set<string>(rawTaxa.map(({ slug }) => slug));
+// The model catalog supersedes illustration fields in the frozen research snapshots.
+function parseRecord(record: typeof catalog.records[number] | typeof rawTyrannosaurusRex | typeof rawTriceratopsHorridus) {
+  return taxonRecordSchema.parse({
+    ...record,
+    assets: {
+      ...record.assets,
+      illustrativeLife: undefined,
+      webModel: undefined,
+      evidenceSkeleton: null,
+      models: modelsBySlug.get(record.slug) ?? [],
+    },
+  });
+}
+
+const catalogRecords = catalog.records.map(parseRecord);
+const catalogBySlug = new Map(catalogRecords.map((record) => [record.slug, record]));
+const newTaxa = replacements.map(([incoming, outgoing]) => {
+  const record = catalogBySlug.get(incoming);
+  if (!record || originalSlugs.has(incoming) || !originalSlugs.has(outgoing)) {
+    throw new Error(`Invalid atlas replacement: ${outgoing} → ${incoming}`);
+  }
+  return { ...record, status: "index_only" };
+});
+if (replacements.length !== archivedSlugs.size) throw new Error("Each atlas replacement must fill a distinct slot");
+const committedTaxa = z.array(searchTaxonSchema).parse([...rawTaxa, ...newTaxa]).map((taxon) => {
+  const dossier = catalogBySlug.get(taxon.slug);
+  if (!dossier) return taxon;
+  if (taxon.status !== "index_only" || taxon.scientificName !== dossier.scientificName || dossier.status === "index_only") {
+    throw new Error(`Catalog dossier does not match the indexed species: ${taxon.slug}`);
+  }
+  return { ...taxon, status: dossier.status };
+});
+const committedReferences = z.array(referenceRecordSchema).parse([...rawReferences, ...catalog.references]);
+const committedRecords = [
+  parseRecord(rawTyrannosaurusRex),
+  parseRecord(rawTriceratopsHorridus),
+  ...catalogRecords,
+];
 
 const recordsBySlug = new Map(committedRecords.map((record) => [record.slug, record]));
+for (const slug of modelsBySlug.keys()) {
+  if (!recordsBySlug.has(slug)) throw new Error(`Model has no matching species record: ${slug}`);
+}
+const searchIndex = committedTaxa.map((entry) => {
+  const record = recordsBySlug.get(entry.slug);
+  const hasModel = Boolean(record && (getModelViews(record.assets).length || record.assets.exterior));
+  return { ...entry, hasModel };
+});
 const referencesById = new Map(
   committedReferences.map((reference) => [reference.id, reference]),
 );
 
-export function listTaxa(): SearchTaxon[] {
-  return [...committedTaxa];
+export function listTaxa({ includeArchived = false } = {}): SearchTaxon[] {
+  return includeArchived ? [...searchIndex] : searchIndex.filter(({ slug }) => !archivedSlugs.has(slug));
 }
 
 export function getTaxon(slug: string): TaxonRecord | null {
@@ -62,7 +114,7 @@ function findDuplicates(values: string[]): Set<string> {
   return duplicates;
 }
 
-export function validateContentSnapshot(snapshot: ContentSnapshot): ValidationIssue[] {
+function validateStructure(snapshot: ContentSnapshot): ValidationIssue[] {
   const issues: ValidationIssue[] = [];
   const taxonSlugs = new Set(snapshot.taxa.map((taxon) => taxon.slug));
   const references = new Set(snapshot.references.map((reference) => reference.id));
@@ -95,6 +147,9 @@ export function validateContentSnapshot(snapshot: ContentSnapshot): ValidationIs
   }
 
   for (const taxon of snapshot.taxa) {
+    if (taxon.status !== "index_only" && !snapshot.records.some((record) => record.slug === taxon.slug)) {
+      issues.push({ code: "missing_dossier", path: `taxa.${taxon.slug}`, message: "Research and reconstruction status require a dossier" });
+    }
     if (
       taxon.taxonomicStatus === "synonym" &&
       (!taxon.acceptedSlug || !taxonSlugs.has(taxon.acceptedSlug))
@@ -194,15 +249,34 @@ export function validateContentSnapshot(snapshot: ContentSnapshot): ValidationIs
   return issues;
 }
 
-export function validateContent(): ValidationIssue[] {
-  return validateContentSnapshot({
-    taxa: committedTaxa,
-    records: committedRecords,
-    references: committedReferences,
-  });
+export function validateContentSnapshot(snapshot: ContentSnapshot, approvals: PublicationBinding[] = []) {
+  const issues = validateStructure(snapshot);
+  for (const record of snapshot.records) {
+    const matches = approvals.filter((approval) => approval.speciesSlug === record.slug);
+    if (record.status === "reconstruction_available") {
+      if (matches.length !== 1 || !matchesPublication(record, matches[0])) {
+        issues.push({ code: "publication_mismatch", path: `records.${record.slug}`, message: "Exterior requires one exact reviewed publication" });
+      }
+    } else if (record.assets.exterior || record.assets.reviewedAgainstBrief || matches.length) {
+      issues.push({ code: "unexpected_exterior", path: `records.${record.slug}`, message: "Unpublished record has an exterior or approval" });
+    }
+  }
+  for (const approval of approvals) {
+    if (!snapshot.records.some((record) => record.slug === approval.speciesSlug)) {
+      issues.push({ code: "missing_dossier", path: approval.speciesSlug, message: "Publication has no dossier" });
+    }
+  }
+  return issues;
 }
 
-const committedIssues = validateContent();
+const committedSnapshot = { taxa: committedTaxa, records: committedRecords, references: committedReferences };
+
+export function validateContent(approvals: PublicationBinding[] = []) {
+  return validateContentSnapshot(committedSnapshot, approvals);
+}
+
+// This module is shared with the client. The server validates the publication packets.
+const committedIssues = validateStructure(committedSnapshot);
 if (committedIssues.length > 0) {
   throw new Error(
     `Committed content failed integrity validation:\n${committedIssues

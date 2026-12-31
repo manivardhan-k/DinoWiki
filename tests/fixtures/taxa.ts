@@ -1,3 +1,4 @@
+import type { PublicationBinding } from "../../lib/content/publication";
 import type {
   AssetFile,
   SearchTaxon,
@@ -11,7 +12,7 @@ export function makeAssetFile(overrides: Partial<AssetFile> = {}): AssetFile {
     format: "glb",
     sha256: "a".repeat(64),
     sourceUrl: "https://example.org/source-record",
-    license: "CC BY 4.0",
+    license: "CC0 1.0",
     attribution: "Test fixture",
     ...overrides,
   };
@@ -49,7 +50,7 @@ export function makeValidTaxonRecord(): TaxonRecord {
     reviewedAt: "2026-08-11",
     recordVersion: "1.0.0",
     assets: {
-      exterior: makeAssetFile(),
+      exterior: { ...makeAssetFile(), briefVersion: "1.0.0" },
       skeleton: null,
       evidenceSkeleton: null,
       colorVariants: [],
@@ -58,6 +59,15 @@ export function makeValidTaxonRecord(): TaxonRecord {
     },
   };
 }
+
+export const reconstructionApprovalFixture: PublicationBinding = {
+  speciesSlug: "tyrannosaurus-rex",
+  dossierVersion: "1.0.0",
+  briefVersion: "1.0.0",
+  candidateId: "trex-exterior-v1",
+  webPath: "/specimens/tyrannosaurus-rex/exterior.glb",
+  sha256: "a".repeat(64),
+};
 
 export const trexResearchOnlyFixture: TaxonRecord = {
   ...makeValidTaxonRecord(),

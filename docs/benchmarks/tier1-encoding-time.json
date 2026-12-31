@@ -1,0 +1,204 @@
+{
+  "started_utc": "2026-12-06T09:10:45.894184+00:00",
+  "finished_utc": "2026-12-06T09:10:59.396188+00:00",
+  "service_commit": "9c10ad862b0588587f7b3b1f2010e550df476aa7",
+  "script_sha256": "8667eab0400f80c6ff64042c4be2dec7426a71ff709f22683a307836e31fc8c6",
+  "machine": "macOS-27.2.1-arm64-arm-64bit",
+  "cpu": "Apple M2 Pro",
+  "memory_bytes": "17179869184",
+  "cores": 10,
+  "python": "3.12.13",
+  "onnxruntime": "1.32.0",
+  "order": [
+    "minilm",
+    "bge",
+    "bge",
+    "minilm",
+    "minilm",
+    "bge",
+    "bge",
+    "minilm",
+    "minilm",
+    "bge"
+  ],
+  "repeats_per_encoder": 5,
+  "percentiles": "nearest rank",
+  "samples": {
+    "minilm": [
+      {
+        "corpus_version": "d88fb943d87ead50315e3a1fd5f5dd4ec83d6cba37228512241dbab54d5adf04",
+        "signature": "sentence-transformers/all-MiniLM-L6-v2@1110a243fdf4706b3f48f1d95db1a4f5529b4d41/mean/256/1",
+        "records": 88,
+        "unique_texts": 88,
+        "batch_size": 8,
+        "shape": [
+          88,
+          384
+        ],
+        "index_bytes": 175912,
+        "model_load_ms": 210.520416,
+        "encoding_ms": 674.516209,
+        "max_absolute_difference": 0.0,
+        "peak_rss_mib": 373.703125
+      },
+      {
+        "corpus_version": "d88fb943d87ead50315e3a1fd5f5dd4ec83d6cba37228512241dbab54d5adf04",
+        "signature": "sentence-transformers/all-MiniLM-L6-v2@1110a243fdf4706b3f48f1d95db1a4f5529b4d41/mean/256/1",
+        "records": 88,
+        "unique_texts": 88,
+        "batch_size": 8,
+        "shape": [
+          88,
+          384
+        ],
+        "index_bytes": 175912,
+        "model_load_ms": 192.386875,
+        "encoding_ms": 664.81175,
+        "max_absolute_difference": 0.0,
+        "peak_rss_mib": 368.09375
+      },
+      {
+        "corpus_version": "d88fb943d87ead50315e3a1fd5f5dd4ec83d6cba37228512241dbab54d5adf04",
+        "signature": "sentence-transformers/all-MiniLM-L6-v2@1110a243fdf4706b3f48f1d95db1a4f5529b4d41/mean/256/1",
+        "records": 88,
+        "unique_texts": 88,
+        "batch_size": 8,
+        "shape": [
+          88,
+          384
+        ],
+        "index_bytes": 175912,
+        "model_load_ms": 188.476125,
+        "encoding_ms": 706.316583,
+        "max_absolute_difference": 0.0,
+        "peak_rss_mib": 375.953125
+      },
+      {
+        "corpus_version": "d88fb943d87ead50315e3a1fd5f5dd4ec83d6cba37228512241dbab54d5adf04",
+        "signature": "sentence-transformers/all-MiniLM-L6-v2@1110a243fdf4706b3f48f1d95db1a4f5529b4d41/mean/256/1",
+        "records": 88,
+        "unique_texts": 88,
+        "batch_size": 8,
+        "shape": [
+          88,
+          384
+        ],
+        "index_bytes": 175912,
+        "model_load_ms": 186.685542,
+        "encoding_ms": 664.204209,
+        "max_absolute_difference": 0.0,
+        "peak_rss_mib": 371.609375
+      },
+      {
+        "corpus_version": "d88fb943d87ead50315e3a1fd5f5dd4ec83d6cba37228512241dbab54d5adf04",
+        "signature": "sentence-transformers/all-MiniLM-L6-v2@1110a243fdf4706b3f48f1d95db1a4f5529b4d41/mean/256/1",
+        "records": 88,
+        "unique_texts": 88,
+        "batch_size": 8,
+        "shape": [
+          88,
+          384
+        ],
+        "index_bytes": 175912,
+        "model_load_ms": 188.682041,
+        "encoding_ms": 664.579875,
+        "max_absolute_difference": 0.0,
+        "peak_rss_mib": 376.75
+      }
+    ],
+    "bge": [
+      {
+        "corpus_version": "d88fb943d87ead50315e3a1fd5f5dd4ec83d6cba37228512241dbab54d5adf04",
+        "signature": "BAAI/bge-small-en-v1.5@5c38ec7c405ec4b44b94cc5a9bb96e735b38267a/cls/512/1",
+        "records": 88,
+        "unique_texts": 88,
+        "batch_size": 8,
+        "shape": [
+          88,
+          384
+        ],
+        "index_bytes": 175844,
+        "model_load_ms": 286.346625,
+        "encoding_ms": 1316.400708,
+        "max_absolute_difference": 0.0,
+        "peak_rss_mib": 559.15625
+      },
+      {
+        "corpus_version": "d88fb943d87ead50315e3a1fd5f5dd4ec83d6cba37228512241dbab54d5adf04",
+        "signature": "BAAI/bge-small-en-v1.5@5c38ec7c405ec4b44b94cc5a9bb96e735b38267a/cls/512/1",
+        "records": 88,
+        "unique_texts": 88,
+        "batch_size": 8,
+        "shape": [
+          88,
+          384
+        ],
+        "index_bytes": 175844,
+        "model_load_ms": 258.314084,
+        "encoding_ms": 1321.218875,
+        "max_absolute_difference": 0.0,
+        "peak_rss_mib": 535.953125
+      },
+      {
+        "corpus_version": "d88fb943d87ead50315e3a1fd5f5dd4ec83d6cba37228512241dbab54d5adf04",
+        "signature": "BAAI/bge-small-en-v1.5@5c38ec7c405ec4b44b94cc5a9bb96e735b38267a/cls/512/1",
+        "records": 88,
+        "unique_texts": 88,
+        "batch_size": 8,
+        "shape": [
+          88,
+          384
+        ],
+        "index_bytes": 175844,
+        "model_load_ms": 251.019042,
+        "encoding_ms": 1328.374625,
+        "max_absolute_difference": 0.0,
+        "peak_rss_mib": 531.03125
+      },
+      {
+        "corpus_version": "d88fb943d87ead50315e3a1fd5f5dd4ec83d6cba37228512241dbab54d5adf04",
+        "signature": "BAAI/bge-small-en-v1.5@5c38ec7c405ec4b44b94cc5a9bb96e735b38267a/cls/512/1",
+        "records": 88,
+        "unique_texts": 88,
+        "batch_size": 8,
+        "shape": [
+          88,
+          384
+        ],
+        "index_bytes": 175844,
+        "model_load_ms": 264.599125,
+        "encoding_ms": 1317.459583,
+        "max_absolute_difference": 0.0,
+        "peak_rss_mib": 557.796875
+      },
+      {
+        "corpus_version": "d88fb943d87ead50315e3a1fd5f5dd4ec83d6cba37228512241dbab54d5adf04",
+        "signature": "BAAI/bge-small-en-v1.5@5c38ec7c405ec4b44b94cc5a9bb96e735b38267a/cls/512/1",
+        "records": 88,
+        "unique_texts": 88,
+        "batch_size": 8,
+        "shape": [
+          88,
+          384
+        ],
+        "index_bytes": 175844,
+        "model_load_ms": 259.776834,
+        "encoding_ms": 1309.936875,
+        "max_absolute_difference": 0.0,
+        "peak_rss_mib": 558.03125
+      }
+    ]
+  },
+  "encoding_ms": {
+    "minilm": {
+      "n": 5,
+      "p50_ms": 664.81175,
+      "p95_ms": 706.316583
+    },
+    "bge": {
+      "n": 5,
+      "p50_ms": 1317.459583,
+      "p95_ms": 1328.374625
+    }
+  }
+}

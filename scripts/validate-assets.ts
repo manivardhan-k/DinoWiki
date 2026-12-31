@@ -4,6 +4,7 @@ import path from "node:path";
 import { getTaxon, listTaxa } from "../lib/content/repository";
 
 const issues: string[] = [];
+const modelDigests = new Set<string>();
 const records = listTaxa().map((taxon) => getTaxon(taxon.slug)).filter(Boolean);
 
 for (const record of records) {
@@ -14,18 +15,25 @@ for (const record of records) {
     issues.push(`${record.slug}: published exterior has not been reviewed against its brief`);
   }
 
-  const localAssets = [assets.exterior, assets.skeleton, assets.evidenceSkeleton].filter(Boolean);
+  // The manifest schema already requires exactly one whole-body life view first.
+  const localAssets = [assets.exterior, assets.skeleton, ...(assets.models ?? [])];
+  const assetIds = new Set<string>();
   for (const asset of localAssets) {
     if (!asset) continue;
-    if (!asset.license || !asset.sourceUrl) {
-      issues.push(`${record.slug}/${asset.id}: source URL and license are required`);
+    if (assetIds.has(asset.id)) issues.push(`${record.slug}: duplicate asset id ${asset.id}`);
+    assetIds.add(asset.id);
+    if (modelDigests.has(asset.sha256)) issues.push(`${record.slug}/${asset.id}: duplicate model file`);
+    modelDigests.add(asset.sha256);
+    if (!asset.sourceUrl || (asset.license !== "CC0 1.0" &&
+      !(asset.license === "CC BY 4.0" && "modificationSummary" in asset && asset.modificationSummary))) {
+      issues.push(`${record.slug}/${asset.id}: missing approved license, change summary or source`);
     }
     if (asset === assets.skeleton && asset.alignedToExterior !== true) {
       issues.push(`${record.slug}/${asset.id}: skeleton is not aligned to the exterior`);
     }
 
     const relativePath = asset.url.replace(/^\/+/, "");
-    if (!relativePath.startsWith("specimens/")) {
+    if (!relativePath.startsWith(`specimens/${record.slug}/`) || path.normalize(relativePath) !== relativePath) {
       issues.push(`${record.slug}/${asset.id}: asset must live under public/specimens`);
       continue;
     }

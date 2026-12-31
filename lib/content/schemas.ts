@@ -46,7 +46,7 @@ export const referenceRecordSchema = z.object({
   type: z.enum(["paper", "museum", "database", "institutional"]),
   title: z.string().min(1),
   authors: z.array(z.string().min(1)).min(1),
-  year: z.number().int().min(1700).max(2100),
+  year: z.number().int().min(1700).max(2100).nullable(),
   url: z.string().url(),
   doi: z.string().min(1).optional(),
 });
@@ -83,14 +83,61 @@ export const hotspotSchema = z
 
 export const assetManifestSchema = z
   .object({
-    exterior: assetFileSchema.nullable(),
+    exterior: assetFileSchema.extend({ briefVersion: z.string().regex(/^\d+\.\d+\.\d+$/) }).nullable(),
     skeleton: assetFileSchema.nullable(),
-    evidenceSkeleton: assetFileSchema.nullable().default(null),
+    models: z.array(assetFileSchema.extend({
+      label: z.string().min(1).optional(),
+      license: z.enum(["CC0 1.0", "CC BY 4.0"]),
+      kind: z.enum(["Life illustration", "Skeleton illustration", "Skeletal reconstruction"]),
+      coverage: z.literal("whole-body"),
+      exposure: z.number().positive().optional(),
+      rotation: z.tuple([z.number(), z.number(), z.number(), z.number()]).optional(),
+      description: z.string().min(1),
+      licenseUrl: z.url(),
+      downloadUrl: z.url().optional(),
+      modificationSummary: z.string().trim().min(1).optional(),
+      coveringClaimId: z.string().min(1).optional(),
+      initialDirection: z.tuple([z.number(), z.number(), z.number()]).optional(),
+    }).refine((view) => view.license === "CC0 1.0"
+      ? view.licenseUrl === "https://creativecommons.org/publicdomain/zero/1.0/" && !!view.downloadUrl
+      : view.licenseUrl === "https://creativecommons.org/licenses/by/4.0/" &&
+        view.sourceUrl.startsWith("https://sketchfab.com/3d-models/") &&
+        !!view.attribution.trim() && !!view.modificationSummary,
+    "Provide the matching license, source and required model credits")).optional(),
+    webModel: assetFileSchema.extend({
+      kind: z.enum(["Life illustration", "Skeletal reconstruction", "Mounted skeleton", "Fossil scan"]),
+      description: z.string().min(1),
+      licenseUrl: z.url(),
+      downloadUrl: z.url().optional(),
+      adaptationUrl: z.url().optional(),
+      initialDirection: z.tuple([z.number(), z.number(), z.number()]).optional(),
+    }).optional(),
+    evidenceSkeleton: assetFileSchema.extend({
+      specimenName: z.string().min(1).optional(),
+      licenseUrl: z.url().optional(),
+      description: z.string().min(1).optional(),
+      rotation: z.tuple([z.number(), z.number(), z.number(), z.number()]).optional(),
+      initialDirection: z.tuple([z.number(), z.number(), z.number()])
+        .refine((direction) => direction.some((axis) => axis !== 0), "Camera direction must be nonzero")
+        .optional(),
+    }).nullable().default(null),
+    illustrativeLife: assetFileSchema.extend({
+      exposure: z.number().positive().optional(),
+      coveringClaimId: z.string().min(1).optional(),
+      description: z.string().min(1).optional(),
+      downloadUrl: z.url().optional(),
+      initialDirection: z.tuple([z.number(), z.number(), z.number()]).optional(),
+      licenseUrl: z.url().optional(),
+    }).optional(),
     colorVariants: z.array(colorVariantSchema),
     hotspots: z.array(hotspotSchema),
     reviewedAgainstBrief: z.boolean(),
   })
   .superRefine((manifest, context) => {
+    const views = manifest.models ?? [];
+    if (views.length && (views[0].kind !== "Life illustration" || views.slice(1).some(v => v.kind === "Life illustration"))) {
+      context.addIssue({ code: "custom", message: "A model needs one full-body life illustration first", path: ["models"] });
+    }
     if (manifest.skeleton && manifest.skeleton.alignedToExterior !== true) {
       context.addIssue({
         code: "custom",
@@ -121,6 +168,8 @@ export const taxonRecordSchema = searchTaxonSchema
           label: z.string().min(1),
           value: z.string().min(1),
           confidence: confidenceSchema,
+          referenceId: z.string().min(1).optional(),
+          scopeNote: z.string().min(1).optional(),
         }),
       )
       .min(1),
@@ -133,7 +182,22 @@ export const taxonRecordSchema = searchTaxonSchema
     assets: assetManifestSchema,
   })
   .superRefine((record, context) => {
-    if (record.status !== "reconstruction_available") return;
+    record.measurements.forEach((measurement, index) => {
+      if (measurement.referenceId && !record.referenceIds.includes(measurement.referenceId)) {
+        context.addIssue({ code: "custom", path: ["measurements", index], message: "Measurement source missing from this record" });
+      }
+    });
+    for (const view of [record.assets.illustrativeLife, ...record.assets.models ?? []]) {
+      if (view?.coveringClaimId && !record.claims.some((claim) => claim.id === view.coveringClaimId)) {
+        context.addIssue({ code: "custom", message: "Unknown covering claim for " + view.id, path: ["assets"] });
+      }
+    }
+    if (record.status !== "reconstruction_available") {
+      if (record.assets.exterior || record.assets.reviewedAgainstBrief) {
+        context.addIssue({ code: "custom", message: "Only a published reconstruction may declare a reviewed exterior", path: ["assets"] });
+      }
+      return;
+    }
 
     if (!record.assets.exterior) {
       context.addIssue({ code: "custom", message: "A published reconstruction requires an exterior asset", path: ["assets", "exterior"] });
@@ -152,7 +216,7 @@ export const taxonRecordSchema = searchTaxonSchema
 export type PublicationStatus = z.infer<typeof publicationStatusSchema>;
 export type EvidenceClass = z.infer<typeof evidenceClassSchema>;
 export type Confidence = z.infer<typeof confidenceSchema>;
-export type SearchTaxon = z.infer<typeof searchTaxonSchema>;
+export type SearchTaxon = z.infer<typeof searchTaxonSchema> & { hasModel?: boolean };
 export type EvidenceClaim = z.infer<typeof evidenceClaimSchema>;
 export type ReferenceRecord = z.infer<typeof referenceRecordSchema>;
 export type AssetFile = z.infer<typeof assetFileSchema>;

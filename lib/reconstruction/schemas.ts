@@ -49,6 +49,8 @@ const aiReferenceSourceSchema = z.object({
   tool: z.string().min(1),
   model: z.string().min(1).optional(),
   promptFile: z.string().min(1),
+  promptSha256: sha256.optional(),
+  chroma: z.object({ file: z.string().min(1), sha256 }).optional(),
 });
 
 const sourcedReferenceSchema = z.object({
@@ -125,11 +127,13 @@ export const manualCandidateManifestSchema = z
     speciesSlug: slug,
     candidateId: z.string().min(1),
     sourceBriefVersion: semver,
+    inputReferenceIds: z.array(z.string().min(1)).min(1).optional(),
     createdAt: isoTimestamp,
     tool: z.object({
       name: z.string().min(1),
       version: z.string().min(1),
       script: z.string().min(1),
+      scriptSha256: sha256.optional(),
     }),
     dimensions: z.object({
       targetLengthMeters: z.number().positive(),
@@ -175,6 +179,18 @@ export const manualCandidateManifestSchema = z
     }
   });
 
+export const twoViewExperimentSchema = z.object({
+  config: z.object({
+    fusionMode: z.enum(["stochastic", "multidiffusion"]),
+    experimentalPatch: z.url(),
+    experimentalPatchCommit: z.string().regex(/^[a-f0-9]{40}$/),
+    secondaryReferenceId: z.string().min(1),
+    inputs: z.tuple([z.string().min(1), z.string().min(1)]),
+  }),
+  logPath: z.string().min(1),
+  logSha256: sha256,
+});
+
 export const generatorBenchmarkSchema = z
   .object({
     kind: z.literal("generator_benchmark"),
@@ -200,6 +216,7 @@ export const generatorBenchmarkSchema = z
     config: z.record(z.string(), z.unknown()),
     output: generatorOutputSchema.nullable(),
     logPath: z.string().min(1).nullable(),
+    logSha256: sha256.optional(),
     failureReason: z.string().min(1).optional(),
   })
   .superRefine((benchmark, context) => {
@@ -235,6 +252,7 @@ export const anatomyReviewSchema = z
     id: z.string().min(1),
     briefVersion: semver,
     candidateId: z.string().min(1),
+    candidateSha256: sha256.optional(),
     reviewedAt: isoDate,
     reviewer: z.object({
       type: z.enum(["automated", "human_scientific"]),
@@ -253,6 +271,9 @@ export const anatomyReviewSchema = z
     status: z.enum(["pass", "fail", "needs_review"]),
   })
   .superRefine((review, context) => {
+    if (review.status === "pass" && !review.candidateSha256) {
+      context.addIssue({ code: "custom", message: "Passing review requires the reviewed SHA-256", path: ["candidateSha256"] });
+    }
     if (review.status === "pass" && review.reviewer.type !== "human_scientific") {
       context.addIssue({
         code: "custom",
@@ -271,7 +292,7 @@ export const anatomyReviewSchema = z
   });
 
 const publicationArtifactSchema = generatorOutputSchema.extend({
-  webPath: z.string().regex(/^\/specimens\/.+\.glb$/),
+  webPath: z.string().regex(/^\/specimens\/[a-z0-9-]+\/[\w.-]+\.glb$/),
 });
 
 export const publicationDecisionSchema = z
@@ -283,6 +304,7 @@ export const publicationDecisionSchema = z
     decidedAt: isoDate,
     status: z.enum(["draft", "blocked", "publishable"]),
     selectedBenchmarkId: z.string().min(1).nullable(),
+    manualCandidateId: z.string().min(1).optional(),
     anatomyReviewId: z.string().min(1).nullable(),
     licenseReview: z.object({
       status: z.enum(["compatible", "restricted", "unknown"]),
@@ -307,10 +329,13 @@ export const publicationDecisionSchema = z
     notes: z.string().min(1),
   })
   .superRefine((decision, context) => {
+    if (decision.selectedBenchmarkId && decision.manualCandidateId) {
+      context.addIssue({ code: "custom", message: "Select only one candidate origin", path: ["manualCandidateId"] });
+    }
     if (decision.status !== "publishable") return;
 
     const required: Array<[unknown, string, Array<string | number>]> = [
-      [decision.selectedBenchmarkId, "A publishable decision requires a selected generator run", ["selectedBenchmarkId"]],
+      [decision.selectedBenchmarkId ?? decision.manualCandidateId, "Select a generator run or manual candidate", ["selectedBenchmarkId"]],
       [decision.anatomyReviewId, "A publishable decision requires an anatomy review", ["anatomyReviewId"]],
       [decision.humanScientificReview, "A publishable decision requires human scientific review", ["humanScientificReview"]],
       [decision.finalArtifact, "A publishable decision requires a final GLB", ["finalArtifact"]],

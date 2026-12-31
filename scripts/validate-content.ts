@@ -1,6 +1,6 @@
 import { validateContent } from "../lib/content/repository";
 
-const issues = validateContent();
+const issues = validateContent([]);
 
 if (issues.length === 0) {
   console.log("Content validation passed");

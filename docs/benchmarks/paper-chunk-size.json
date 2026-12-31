@@ -1,0 +1,215 @@
+{
+  "corpus_version": "c18e865cfb0602d66614cd20dbbdb53879050ffc1a627ca1fa7c9a0335cf29ec",
+  "labels_sha256": "f9a7c5df461729d72340393f526680915cebcdecdb6a4788f5331bf8bc57d50e",
+  "status": "provisional AI source-span engineering probes",
+  "candidates": 10,
+  "labeled": 8,
+  "excluded": {
+    "mass-living": "The two admitted introductory paragraphs identify mass as biomechanically important but do not explain the uncertainty of reconstructing living weight.",
+    "mass-growth": "The two admitted introductory paragraphs do not discuss juvenile growth or ontogenetic mass estimates."
+  },
+  "variants": {
+    "180": {
+      "records": 75,
+      "checked_locators": 75,
+      "max_tokens": {
+        "minilm": 180,
+        "bge": 180
+      },
+      "papers": {
+        "PMC13644910": 29,
+        "PMC2617760": 12,
+        "PMC3192160": 2,
+        "PMC4640618": 17,
+        "PMC9374759": 15
+      },
+      "labels_contained": [
+        "combat-prediction",
+        "combat-limits",
+        "skin-pattern",
+        "skin-variation",
+        "skull-load",
+        "skull-comparison",
+        "tooth-wear",
+        "tooth-test"
+      ],
+      "methods": {
+        "bm25": {
+          "top1": 1,
+          "top5": 4,
+          "mrr_at_10": 0.2708,
+          "first_full_span_rank": {
+            "combat-prediction": 21,
+            "combat-limits": 3,
+            "skin-pattern": 2,
+            "skin-variation": 12,
+            "skull-load": null,
+            "skull-comparison": 3,
+            "tooth-wear": 1,
+            "tooth-test": 14
+          }
+        },
+        "minilm_semantic": {
+          "top1": 0,
+          "top5": 3,
+          "mrr_at_10": 0.1146,
+          "first_full_span_rank": {
+            "combat-prediction": 17,
+            "combat-limits": 5,
+            "skin-pattern": 6,
+            "skin-variation": 5,
+            "skull-load": 52,
+            "skull-comparison": 10,
+            "tooth-wear": 4,
+            "tooth-test": 28
+          }
+        },
+        "minilm_hybrid": {
+          "top1": 1,
+          "top5": 4,
+          "mrr_at_10": 0.2574,
+          "first_full_span_rank": {
+            "combat-prediction": 16,
+            "combat-limits": 4,
+            "skin-pattern": 3,
+            "skin-variation": 7,
+            "skull-load": 57,
+            "skull-comparison": 3,
+            "tooth-wear": 1,
+            "tooth-test": 16
+          }
+        },
+        "bge_semantic": {
+          "top1": 0,
+          "top5": 4,
+          "mrr_at_10": 0.2231,
+          "first_full_span_rank": {
+            "combat-prediction": 8,
+            "combat-limits": 2,
+            "skin-pattern": 3,
+            "skin-variation": 10,
+            "skull-load": 41,
+            "skull-comparison": 7,
+            "tooth-wear": 3,
+            "tooth-test": 4
+          }
+        },
+        "bge_hybrid": {
+          "top1": 1,
+          "top5": 4,
+          "mrr_at_10": 0.3026,
+          "first_full_span_rank": {
+            "combat-prediction": 12,
+            "combat-limits": 2,
+            "skin-pattern": 3,
+            "skin-variation": 9,
+            "skull-load": 51,
+            "skull-comparison": 3,
+            "tooth-wear": 1,
+            "tooth-test": 7
+          }
+        }
+      }
+    },
+    "90": {
+      "records": 161,
+      "checked_locators": 161,
+      "max_tokens": {
+        "minilm": 90,
+        "bge": 90
+      },
+      "papers": {
+        "PMC13644910": 58,
+        "PMC2617760": 26,
+        "PMC3192160": 4,
+        "PMC4640618": 39,
+        "PMC9374759": 34
+      },
+      "labels_contained": [
+        "combat-prediction",
+        "skin-pattern",
+        "skin-variation",
+        "skull-load",
+        "skull-comparison",
+        "tooth-wear"
+      ],
+      "methods": {
+        "bm25": {
+          "top1": 2,
+          "top5": 3,
+          "mrr_at_10": 0.3125,
+          "first_full_span_rank": {
+            "combat-prediction": 25,
+            "combat-limits": null,
+            "skin-pattern": 1,
+            "skin-variation": 16,
+            "skull-load": null,
+            "skull-comparison": 2,
+            "tooth-wear": 1,
+            "tooth-test": null
+          }
+        },
+        "minilm_semantic": {
+          "top1": 0,
+          "top5": 1,
+          "mrr_at_10": 0.0681,
+          "first_full_span_rank": {
+            "combat-prediction": 21,
+            "combat-limits": null,
+            "skin-pattern": 3,
+            "skin-variation": 9,
+            "skull-load": 108,
+            "skull-comparison": 10,
+            "tooth-wear": 24,
+            "tooth-test": null
+          }
+        },
+        "minilm_hybrid": {
+          "top1": 1,
+          "top5": 2,
+          "mrr_at_10": 0.1897,
+          "first_full_span_rank": {
+            "combat-prediction": 19,
+            "combat-limits": null,
+            "skin-pattern": 1,
+            "skin-variation": 8,
+            "skull-load": 111,
+            "skull-comparison": 4,
+            "tooth-wear": 7,
+            "tooth-test": null
+          }
+        },
+        "bge_semantic": {
+          "top1": 0,
+          "top5": 2,
+          "mrr_at_10": 0.1181,
+          "first_full_span_rank": {
+            "combat-prediction": 15,
+            "combat-limits": null,
+            "skin-pattern": 2,
+            "skin-variation": 9,
+            "skull-load": 69,
+            "skull-comparison": 3,
+            "tooth-wear": 29,
+            "tooth-test": null
+          }
+        },
+        "bge_hybrid": {
+          "top1": 1,
+          "top5": 2,
+          "mrr_at_10": 0.2192,
+          "first_full_span_rank": {
+            "combat-prediction": 16,
+            "combat-limits": null,
+            "skin-pattern": 1,
+            "skin-variation": 9,
+            "skull-load": 79,
+            "skull-comparison": 2,
+            "tooth-wear": 7,
+            "tooth-test": null
+          }
+        }
+      }
+    }
+  }
+}

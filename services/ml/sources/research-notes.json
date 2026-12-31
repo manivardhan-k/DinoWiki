@@ -1,0 +1,69 @@
+[
+  {
+    "subjects": ["Irritator", "Irritator challengeri"],
+    "sources": {
+      "museum": {
+        "source": "Natural History Museum, London",
+        "credit": "Dino Directory · Irritator",
+        "url": "https://www.nhm.ac.uk/discover/dino-directory/irritator.html",
+        "accessed": "2026-12-31"
+      },
+      "skull": {
+        "source": "A reappraisal of the cranial and mandibular osteology of the spinosaurid Irritator challengeri",
+        "credit": "Schade et al. · Palaeontologia Electronica · 2023",
+        "url": "https://doi.org/10.26879/1242",
+        "accessed": "2026-12-31"
+      },
+      "environment": {
+        "source": "Analysis of a Cretaceous (late Aptian) high-stress ecosystem: The Romualdo Formation of the Araripe Basin, northeastern Brazil",
+        "credit": "Fürsich et al. · Cretaceous Research · 2019",
+        "url": "https://doi.org/10.1016/j.cretres.2018.11.021",
+        "accessed": "2026-12-31"
+      },
+      "brain": {
+        "source": "Neuroanatomy of the spinosaurid Irritator challengeri indicates potential adaptations for piscivory",
+        "credit": "Schade et al. · Scientific Reports · 2020 · CC BY 4.0",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7283278/",
+        "accessed": "2026-12-31"
+      },
+      "history": {
+        "source": "I is for Irritator",
+        "credit": "Smithsonian Magazine · 2012",
+        "url": "https://www.smithsonianmag.com/science-nature/i-is-for-irritator-156521685/",
+        "accessed": "2026-12-31"
+      }
+    },
+    "sections": {
+      "overview": [
+        ["Irritator challengeri was a long-snouted predator from northeastern Brazil. One remarkably complete skull preserves clues to how this relative of Spinosaurus could have spotted and caught fish.", ["skull", "brain"]]
+      ],
+      "measurements": [
+        ["The museum estimates the animal’s length from snout to tail. The fossil preserves the head, so the proportions of the trunk and tail have to be reconstructed.", ["museum", "skull"]]
+      ],
+      "setting": [
+        ["The skull comes from the Romualdo Formation in the Araripe Basin, near Santana do Cariri in Ceará. The 2023 redescription places the fossil-bearing rocks in the late Aptian, a stage of the Early Cretaceous.", ["skull"]],
+        ["At times seawater reached the basin. Fossil shells record changing salinity, and limestone nodules in the lower part of the formation preserve fish and flying reptiles called pterosaurs.", ["environment"]]
+      ],
+      "fossils": [
+        ["The specimen catalogued as SMNS 58022 is the holotype, the fossil to which the species name is permanently tied. Much of the skull and lower jaw survives, including the braincase. The front of the snout and the tips of both lower jaws are missing.", ["skull"]],
+        ["CT scans let researchers follow the bones inside the rock. They could trace the roof of the mouth, see replacement teeth still inside the jaws and reconstruct the cavities that housed the inner ear.", ["skull", "brain"]]
+      ],
+      "anatomy": [
+        ["The upper jaw carries long, conical teeth. Near the front of the preserved tooth row, some gaps are at least as wide as the teeth themselves. The teeth sit closer together toward the back.", ["skull"]],
+        ["The nostrils sit well back along the snout. With its head tilted down, Irritator may have been able to see a patch of space in front of its snout with both eyes at once.", ["skull", "brain"]]
+      ],
+      "behavior": [
+        ["The jaw joints allowed more than a simple up-and-down motion. In a digital reconstruction, the two sides of the lower jaw rotated outward as the mouth opened. This would have widened the space available for prey.", ["skull"]],
+        ["The jaws appear to have closed quickly with less force than those of many other large predators. The inner ear also suggests good control over quick downward movements of the head. Both findings fit a hunter snapping at fish or other small, fast-moving animals.", ["skull", "brain"]]
+      ],
+      "discovery": [
+        ["A fossil dealer had lengthened the broken snout with pieces from elsewhere on the skull. The difficulty of working out which parts were genuine inspired the name Irritator when David Martill and colleagues described the animal in 1996.", ["history", "museum"]],
+        ["The species name challengeri honors Professor Challenger, the explorer in Arthur Conan Doyle’s novel The Lost World.", ["museum"]]
+      ],
+      "uncertainty": [
+        ["No back vertebrae were preserved with the skull. Artists sometimes give Irritator a sail like that of Spinosaurus, but the shape of its back remains uncertain.", ["museum", "skull"]],
+        ["A skull suited to catching fish leaves open where the animal hunted. It cannot tell us how often Irritator swam, waded in shallow water or struck from the bank.", ["brain", "skull"]]
+      ]
+    }
+  }
+]

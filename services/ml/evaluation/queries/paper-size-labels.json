@@ -1,0 +1,79 @@
+{
+  "status": "AI-drafted engineering probes with provisional source spans; independent human validation pending",
+  "corpus_version": "c18e865cfb0602d66614cd20dbbdb53879050ffc1a627ca1fa7c9a0335cf29ec",
+  "queries_sha256": "534ebe2b9148308597fb19a3da3ac29490bd95cb2b40fa1ca654d71908e5139c",
+  "labels": [
+    {
+      "id": "mass-living",
+      "excluded_reason": "The two admitted introductory paragraphs identify mass as biomechanically important but do not explain the uncertainty of reconstructing living weight."
+    },
+    {
+      "id": "mass-growth",
+      "excluded_reason": "The two admitted introductory paragraphs do not discuss juvenile growth or ontogenetic mass estimates."
+    },
+    {
+      "id": "combat-prediction",
+      "section": "s2b",
+      "paragraph": 1,
+      "char_start": 278,
+      "char_end": 528,
+      "sha256": "4b6ffffe1e08c106e493c7c8d7054576dbc296554f38a96b4fc7e281310c177d"
+    },
+    {
+      "id": "combat-limits",
+      "section": "s3",
+      "paragraph": 2,
+      "char_start": 233,
+      "char_end": 432,
+      "sha256": "ac784537e9a0b309400d4d8f619be5358fd2dbe3b42a9480d7e3185808a46069"
+    },
+    {
+      "id": "skin-pattern",
+      "section": "Sec13",
+      "paragraph": 8,
+      "char_start": 2170,
+      "char_end": 2357,
+      "sha256": "2650e8cc72b2df6724e795368a9a2ca541bf6ba424db9ffdb8cdc3f27c98b9e4"
+    },
+    {
+      "id": "skin-variation",
+      "section": "Sec13",
+      "paragraph": 8,
+      "char_start": 657,
+      "char_end": 1007,
+      "sha256": "ad7b043e091b04af7fc0632e4c2a9469e014ba21aafd55d3793e3f89b1b117dd"
+    },
+    {
+      "id": "skull-load",
+      "section": "ar70126-sec-0004",
+      "paragraph": 1,
+      "char_start": 0,
+      "char_end": 301,
+      "sha256": "1628ff6ca34ef04bf2cfc5ce8a82dd930eec22cacf081145f1eadac550662aba"
+    },
+    {
+      "id": "skull-comparison",
+      "section": "ar70126-sec-0027",
+      "paragraph": 1,
+      "char_start": 790,
+      "char_end": 955,
+      "sha256": "3247210587afdc4f7518fe3364da6962722cbeb218cf2634ef3560bb093bf521"
+    },
+    {
+      "id": "tooth-wear",
+      "section": "sec2",
+      "paragraph": 4,
+      "char_start": 220,
+      "char_end": 406,
+      "sha256": "894a6ef3afc8bc8a20e72e55dd952cf7fc2b19427ab9ebb9af3ae0edf60b5cb9"
+    },
+    {
+      "id": "tooth-test",
+      "section": "sec5",
+      "paragraph": 1,
+      "char_start": 254,
+      "char_end": 458,
+      "sha256": "bcdca584e0cbf5d7c0a3b2594b0b8ed6bd1f4c9d5d4db17b3fa2902200af7742"
+    }
+  ]
+}
