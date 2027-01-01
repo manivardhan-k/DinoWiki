@@ -58,7 +58,7 @@ test("withholds invented prose even when the response cites a reviewed source", 
     response.parts[0].blocks[0].citation.quote = text;
     return route.fulfill({ json: { ...response, request_id: route.request().postDataJSON().request_id } });
   });
-  await page.goto("/taxa/tyrannosaurus-rex");
+  await page.goto("/");
   await page.getByRole("banner").getByRole("button", { name: "Ask DinoWiki" }).click();
   const dialog = page.getByRole("dialog");
   await dialog.getByRole("combobox").fill(saved.D17.query);
