@@ -9,13 +9,15 @@ Use `main` for the working application. The tag `museum-ui-2026-12-31` preserves
 | Check | Result |
 | --- | --- |
 | Frontend | 272 tests across 24 files passed. ESLint and TypeScript passed. |
-| Reader | 359 tests passed with one FastAPI telemetry deprecation warning. |
+| Reader | 360 tests passed with one FastAPI telemetry deprecation warning. |
 | Browser | 88 Chromium tests passed against the production build and live reader, including all 25 model pages and the fallback illustration. |
 | Build | 61 static pages generated. Content, asset, ledger, production and notice checks passed. |
 | Inventory | 50 active and 4 archived profiles. The ledger verified 25 GLBs, 25 gallery images and 3 fonts. |
 | Evidence | The client verified 1,341 indexed text records. All 550 profile questions matched their sources and all 250 phrasing pairs agreed. |
 
-The first three rows total **719 tests**. The evidence replay measures agreement with stored sources. The [GitHub workflow](../.github/workflows/verify.yml) runs the application suites on Linux. The replay commands below are separate local checks.
+The first three rows total **720 tests**. The evidence replay measures agreement with stored sources. The [GitHub workflow](../.github/workflows/verify.yml) runs the application suites on Linux. The replay commands below are separate local checks.
+
+Use `main` for a fresh download. A [PubMed Central metadata update](ml-paper-access.md#dreadnoughtus-archive-metadata) can stop the original tag from rebuilding its paper index. Both the cached and fresh inputs reproduce the same 624 entries on `main`.
 
 At the interface freeze, visual checks covered the collection, models, credits, methodology, Ask, species profiles and the saved Irritator page at widths of 320, 375, 768 and 1440 pixels.
 

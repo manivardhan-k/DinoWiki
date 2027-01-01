@@ -6,7 +6,7 @@ Use CPython 3.12 and uv. From the repository root, first run `npm ci && npm run 
 
 The full Python suite needs two pinned encoders from Hugging Face and 15 public XML records from [PubMed Central’s OAI-PMH API](https://pmc.ncbi.nlm.nih.gov/tools/oai/). The sixteenth source is the tracked Dataset S1 selection. Start in `services/ml`. If a paper request times out, rerun `.venv/bin/python -m dinowiki_ml.papers fetch` to resume from verified receipts.
 
-The downloader uses `.cache/papers-oai` so older Europe PMC receipts in `.cache/papers` remain untouched. For offline reproduction, use verified `.models/minilm`, `.models/bge` and `.cache/papers-oai` from a provisioned checkout of this version. Keep these directories local. The build checks each raw file against its receipt and reproduces the full pinned XML hash, allowing only the server’s changing OAI response timestamp. Any other difference requires investigation. Never run `freeze` to bypass a mismatch.
+For offline reproduction, use verified `.models/minilm`, `.models/bge` and `.cache/papers-oai` from a provisioned checkout of this version. Keep these directories local. The build checks each raw file against its receipt and reproduces the full pinned XML hash after accounting for the OAI response timestamp and [one reviewed archive update](../../docs/ml-paper-access.md#dreadnoughtus-archive-metadata). Investigate any other difference before changing a pin.
 
 ```sh
 set -e

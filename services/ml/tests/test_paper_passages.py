@@ -78,6 +78,20 @@ def test_frozen_oai_envelope_allows_only_a_valid_response_date_change():
     assert not matches_frozen_envelope(pmcid, article.replace(frozen_date, fresh_date), digest(article))
 
 
+def test_lacovara_accepts_only_the_reviewed_pmc_history_update():
+    header = b"<OAI-PMH><responseDate>2026-12-12T16:10:59Z</responseDate>"
+    event = b'<event event-type="pmc-last-change"><date iso-8601-date="'
+    original = event + b'2017-04-15 00:07:24.950"><day>15</day><month>04</month><year>2017</year></date></event>'
+    revision = event + b'2026-12-29 23:04:55.930"><day>29</day><month>12</month><year>2026</year></date></event>'
+    body = b"<body>Evidence</body></OAI-PMH>"
+    expected = digest(header + original + body)
+    fresh = header.replace(b"2026-12-12", b"2026-12-31") + revision + body
+    assert matches_frozen_envelope("PMC5385829", fresh, expected)
+    assert not matches_frozen_envelope("PMC4528471", fresh, expected)
+    assert not matches_frozen_envelope("PMC5385829", fresh.replace(b"55.930", b"55.931"), expected)
+    assert not matches_frozen_envelope("PMC5385829", fresh.replace(b"Evidence", b"Modified"), expected)
+
+
 def test_article_identity_and_license_must_be_in_the_article_metadata():
     ident = "PMC3192160"
     ref, doi, _ = PAPERS[ident]

@@ -42,7 +42,7 @@ For eligible gaps, the reader searches its SQLite cache before contacting the Na
 | --- | --- | --- |
 | [Current profile replay](docs/benchmarks/profile-coverage.json) | 550/550 source checks passed · 250/250 phrasing pairs matched | Agreement with stored evidence on fixed question forms across 50 species |
 | [Earlier held-out reader test](docs/benchmarks/reader-v2.md#december-16-consolidation) | 4/6 complete · 3/5 useful mixed answers · 5/5 correct declines | Performance on 16 unfamiliar questions before public lookup was added |
-| [Application checks](docs/local-release.md#verification-results) | 272 frontend, 359 Python and 88 Chromium tests passed | Reader behavior, citations, navigation, accessibility and all 25 model pages |
+| [Application checks](docs/local-release.md#verification-results) | 272 frontend, 360 Python and 88 Chromium tests passed | Reader behavior, citations, navigation, accessibility and all 25 model pages |
 
 The biggest gain came from fixing evidence selection and filling gaps in the index. Length coverage rose from 43 to 50 species and mass coverage from 37 to 50. The broader tests still exposed missed paraphrases and incomplete answers. The [experiment log](docs/experiments.md) covers alternatives, setbacks, timings and evaluation limits.
 
