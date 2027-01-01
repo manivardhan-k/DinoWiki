@@ -24,6 +24,25 @@ export const evidenceSchema = z.object({
   }).nullish(),
 });
 export type Evidence = z.infer<typeof evidenceSchema>;
+
+export function citationHref(item: Evidence) {
+  if (item.passage_location) {
+    const pmcid = item.id.split(":")[2];
+    if (item.passage_location.section.startsWith("dataset-")) return item.provenance?.source_url ?? item.href;
+    if (item.passage_location.section.startsWith("heading-")) return item.references[0]?.url ?? item.href;
+    return `https://pmc.ncbi.nlm.nih.gov/articles/${pmcid}/#${encodeURIComponent(item.passage_location.section)}`;
+  }
+  if (item.record_type === "field") {
+    const section = item.locator.split("/")[1];
+    const anchors: Record<string, string> = {
+      summary: "species-summary", discovery: "discovery", fossilBasis: "fossil-basis",
+      temporalRange: "time-place", diet: "time-place", localities: "time-place", measurements: "measurements",
+    };
+    if (anchors[section]) return `${item.href}#${anchors[section]}`;
+  }
+  return item.href;
+}
+
 const segmentSchema = z.object({ text: value, evidence_id: value, quote: value });
 export type Segment = z.infer<typeof segmentSchema>;
 const searchSchema = z.object({

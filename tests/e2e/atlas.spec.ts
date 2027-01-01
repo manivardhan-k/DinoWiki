@@ -53,6 +53,24 @@ test("combines filters, switches views and clears the directory", async ({ page 
   await expect(directory.getByRole("listitem").first()).toContainText("Acrocanthosaurus");
 });
 
+test("Back restores the collection's filters and list view", async ({ page }) => {
+  await page.setViewportSize({ width: 375, height: 812 });
+  await page.goto("/");
+  const directory = page.getByRole("region", { name: "The Dinosaur Collection" });
+  const period = directory.getByRole("combobox", { name: "Geological period" });
+  const search = directory.getByRole("searchbox");
+  await period.selectOption("Triassic");
+  await directory.getByRole("button", { name: "List view" }).click();
+  await search.fill("Coe");
+  await directory.getByRole("link", { name: /Coelophysis bauri/ }).click();
+  await expect(page).toHaveURL(/\/taxa\/coelophysis-bauri$/);
+  await page.goBack();
+  await expect(period).toHaveValue("Triassic");
+  await expect(search).toHaveValue("Coe");
+  await expect(directory.getByRole("button", { name: "List view" })).toHaveAttribute("aria-pressed", "true");
+  await expect(directory.getByRole("listitem")).toHaveCount(1);
+});
+
 test("keeps the collection and methodology headings visible across navigation", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "no-preference" });
   await page.goto("/methodology");
@@ -207,6 +225,7 @@ test("Archaeopteryx only shows the living animal", async ({ page }) => {
 test("snaps and drags the model with the 3D orientation gizmo", async ({ page }) => {
   if (process.env.GITHUB_ACTIONS) test.setTimeout(120_000); // Software WebGL on the hosted runner.
   await page.goto("/taxa/stegosaurus-stenops");
+  await expect(page.getByRole("button", { name: "Reset view" })).toBeEnabled({ timeout: 30_000 });
   await page.locator("figure.atlas-model summary").filter({ hasText: "View angles" }).click();
   const canvas = page.getByLabel("Stegosaurus stenops 3D model");
   const gizmo = page.getByRole("group", { name: "3D orientation" });
@@ -214,7 +233,6 @@ test("snaps and drags the model with the 3D orientation gizmo", async ({ page })
   await expect(gizmo.getByRole("button")).toHaveCount(6);
   await expect(page.getByRole("button", { name: "Rotate left", exact: true })).toHaveCount(0);
   await expect(page.getByRole("button", { name: "Resume rotation" })).toBeVisible();
-  await expect(page.getByRole("button", { name: "Reset view" })).toBeEnabled({ timeout: 30_000 });
 
   const bounds = (await canvas.boundingBox())!;
   const clip = {
@@ -257,13 +275,13 @@ test("snaps and drags the model with the 3D orientation gizmo", async ({ page })
 test("rolls around the line of sight without orbiting away from a snapped view", async ({ page }) => {
   test.setTimeout(120_000);
   await page.goto("/taxa/archaeopteryx-lithographica");
+  await expect(page.getByRole("button", { name: "Reset view" })).toBeEnabled({ timeout: 30_000 });
   await page.locator("figure.atlas-model summary").filter({ hasText: "View angles" }).click();
   const gizmo = page.getByRole("group", { name: "3D orientation" });
   const roll = gizmo.getByRole("slider", { name: "Roll view" });
   const top = gizmo.getByRole("button", { name: "Top view (+Z)", exact: true });
   await expect(gizmo).toBeVisible();
   await expect(page.getByRole("button", { name: "Resume rotation" })).toBeVisible();
-  await expect(page.getByRole("button", { name: "Reset view" })).toBeEnabled({ timeout: 30_000 });
   await top.click();
   await expect(top).toHaveAttribute("aria-pressed", "true");
 
@@ -333,8 +351,10 @@ test("hydrates with Grammarly attributes on the document body", async ({ page })
 });
 
 test("opens a previously published research link on a phone", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "no-preference" });
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto("/taxa/megalosaurus-bucklandii");
+  await expect(page.locator("html")).toHaveCSS("scroll-behavior", "smooth");
 
   await expect(page.getByRole("heading", { name: "Megalosaurus bucklandii" })).toBeVisible();
   await expect(page.locator("figure.atlas-model, canvas")).toHaveCount(0);
@@ -359,9 +379,15 @@ test("honors the operating system reduced-motion preference", async ({ browser }
   await expect(page.getByRole("button", { name: "List view" })).toHaveAttribute("aria-pressed", "true");
   await page.goto("/taxa/tyrannosaurus-rex");
 
+  await expect(page.locator("html")).toHaveCSS("scroll-behavior", "auto");
+  await page.getByRole("banner").getByRole("button", { name: "Ask DinoWiki" }).click();
+  await expect(page.getByRole("dialog")).toHaveCSS("animation-name", "none");
+  await page.keyboard.press("Escape");
+  await expect(page.getByRole("dialog")).toHaveCount(0);
   await expect.poll(() =>
     page.evaluate(() => window.matchMedia("(prefers-reduced-motion: reduce)").matches),
   ).toBe(true);
+  await expect(page.getByRole("button", { name: "Reset view" })).toBeEnabled({ timeout: 30_000 });
   await page.locator("figure.atlas-model summary").filter({ hasText: "View angles" }).click();
   await expect(page.getByRole("button", { name: /resume rotation/i })).toBeVisible();
   const animationDurationMs = await page.locator("body").evaluate((body) => {

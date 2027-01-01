@@ -27,6 +27,7 @@ function AtlasModelViewer({ taxon, views }: { taxon: TaxonRecord; views: ModelVi
     <figure className="atlas-model">
       <ModelStage
         url={view.url}
+        previewUrl={selectedIndex === 0 ? `/gallery/${taxon.slug}.webp` : undefined}
         label={`${taxon.scientificName} 3D model`}
         lifeView={view.kind === "Life illustration"}
         initialDirection={view.initialDirection}

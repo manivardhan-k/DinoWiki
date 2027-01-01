@@ -3,7 +3,7 @@
 import { ArrowRight, Box, ChevronDown, LayoutGrid, List, Search, ScrollText } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
-import { useRef, useState } from "react";
+import { useRef, useState, useSyncExternalStore } from "react";
 import type { SearchTaxon } from "../../lib/content/schemas";
 import { searchTaxa } from "../../lib/search/search";
 import { candidateName } from "../../lib/discovery/research";
@@ -13,6 +13,23 @@ import s from "../../app/home.module.css";
 
 type Entry = SearchTaxon & { period?: string; diet?: string; region?: string };
 const examples = ["How big was T. rex?", "Which dinosaurs lived in Africa?", "Did Velociraptor have feathers?"];
+const initialFilters = { name: "", period: "", diet: "", modelsOnly: false, list: false, sort: "Featured" };
+const filterEvent = "dinowiki:collection-filters";
+
+function subscribeToFilters(callback: () => void) {
+  window.addEventListener(filterEvent, callback);
+  window.addEventListener("popstate", callback);
+  return () => {
+    window.removeEventListener(filterEvent, callback);
+    window.removeEventListener("popstate", callback);
+  };
+}
+
+function readFilters(): string {
+  return window.history.state?.dinoWikiCollection ?? "";
+}
+
+const readInitialFilters = () => "";
 
 function ask(value: string) {
   window.dispatchEvent(new CustomEvent("dinowiki:ask", { detail: value.trim() }));
@@ -20,12 +37,11 @@ function ask(value: string) {
 
 export function DinosaurDirectory({ taxa }: { taxa: Entry[] }) {
   const nameInput = useRef<HTMLInputElement>(null);
-  const [name, setName] = useState("");
-  const [period, setPeriod] = useState("");
-  const [diet, setDiet] = useState("");
-  const [modelsOnly, setModelsOnly] = useState(false);
-  const [list, setList] = useState(false);
-  const [sort, setSort] = useState("Featured");
+  const stored = useSyncExternalStore(subscribeToFilters, readFilters, readInitialFilters);
+  const filters: typeof initialFilters = stored ? JSON.parse(stored) : initialFilters;
+  const [typedName, setTypedName] = useState<string | null>(null);
+  const { period, diet, modelsOnly, list, sort } = filters;
+  const name = typedName ?? filters.name;
   const query = name.trim();
   const question = /\?|^(how|what|where|when|who|why|which|did|was|were|can|is|do|are|does|tell|show)\b/i.test(query);
   const records = useSavedResearch();
@@ -45,23 +61,35 @@ export function DinosaurDirectory({ taxa }: { taxa: Entry[] }) {
     shown.sort((a, b) => a.scientificName.localeCompare(b.scientificName) * (sort === "A–Z" ? 1 : -1));
   }
 
+  function updateFilters(changes: Partial<typeof initialFilters>) {
+    const next = JSON.stringify({ ...filters, name, ...changes });
+    if (next === stored) return;
+    // Keep each collection entry independent when the user goes Back or Forward.
+    window.history.replaceState({ ...window.history.state, dinoWikiCollection: next }, "");
+    window.dispatchEvent(new Event(filterEvent));
+  }
+
   function clearFilters() {
-    setName("");
-    setPeriod("");
-    setDiet("");
-    setModelsOnly(false);
+    updateFilters({ name: "", period: "", diet: "", modelsOnly: false });
+    setTypedName(null);
     nameInput.current?.focus({ preventScroll: true });
   }
 
   return (
     <section className={s.collection} id="dinosaur-index" aria-labelledby="collection-title">
       <h1 id="collection-title">The Dinosaur Collection</h1>
-      <form role="search" className={s.search} onSubmit={event => { event.preventDefault(); ask(query); }}>
+      <form role="search" className={s.search} onSubmit={event => {
+        event.preventDefault();
+        updateFilters({});
+        ask(query);
+      }}>
         <Search aria-hidden size={23} strokeWidth={1.7} />
         <input ref={nameInput} type="search" aria-label="Search by name or ask a question" value={name}
-          onChange={e => setName(e.target.value)} placeholder="Search or ask a question" maxLength={500} />
+          onChange={e => setTypedName(e.target.value)}
+          onBlur={() => { if (typedName !== null) { updateFilters({}); setTypedName(null); } }}
+          placeholder="Search or ask a question" maxLength={500} />
         <button aria-label="Ask DinoWiki" type="submit">
-          <span>Ask DinoWiki</span> <ArrowRight aria-hidden size={20} />
+          <span>Ask<span className={s.askSuffix}> DinoWiki</span></span> <ArrowRight aria-hidden size={20} />
         </button>
       </form>
       <div className={s.examples}>
@@ -72,14 +100,14 @@ export function DinosaurDirectory({ taxa }: { taxa: Entry[] }) {
       <div className={s.bar}>
         <div className={s.filters}>
           <label className={s.select}>
-            <select aria-label="Geological period" value={period} onChange={e => setPeriod(e.target.value)}>
+            <select aria-label="Geological period" value={period} onChange={e => updateFilters({ period: e.target.value })}>
               <option value="">All periods</option>
               {["Triassic", "Jurassic", "Cretaceous"].map(p => <option key={p}>{p}</option>)}
             </select>
             <ChevronDown aria-hidden size={15} />
           </label>
           <label className={s.select}>
-            <select aria-label="Diet" value={diet} onChange={e => setDiet(e.target.value)}>
+            <select aria-label="Diet" value={diet} onChange={e => updateFilters({ diet: e.target.value })}>
               <option value="">All diets</option>
               <option value="plant">Plant eaters</option>
               <option value="meat">Meat eaters</option>
@@ -88,8 +116,8 @@ export function DinosaurDirectory({ taxa }: { taxa: Entry[] }) {
             <ChevronDown aria-hidden size={15} />
           </label>
           <label className={s.check}>
-            <input type="checkbox" checked={modelsOnly} aria-label="With 3D model" onChange={e => setModelsOnly(e.target.checked)} />
-            <span>With 3D model</span><span>3D</span>
+            <input type="checkbox" checked={modelsOnly} aria-label="With 3D model" onChange={e => updateFilters({ modelsOnly: e.target.checked })} />
+            <span>With 3D model</span><span>3D model</span>
           </label>
         </div>
         <div className={s.view}>
@@ -100,15 +128,15 @@ export function DinosaurDirectory({ taxa }: { taxa: Entry[] }) {
             )}
           </div>
           <label className={s.select}>
-            <select aria-label="Sort" value={sort} onChange={e => setSort(e.target.value)}>
+            <select aria-label="Sort" value={sort} onChange={e => updateFilters({ sort: e.target.value })}>
               <option>Featured</option><option>A–Z</option><option>Z–A</option>
             </select>
             <ChevronDown aria-hidden size={15} />
           </label>
-          <button aria-label="Grid view" aria-pressed={!list} onClick={() => setList(false)}>
+          <button aria-label="Grid view" aria-pressed={!list} onClick={() => updateFilters({ list: false })}>
             <LayoutGrid aria-hidden size={19} />
           </button>
-          <button aria-label="List view" aria-pressed={list} onClick={() => setList(true)}>
+          <button aria-label="List view" aria-pressed={list} onClick={() => updateFilters({ list: true })}>
             <List aria-hidden size={21} />
           </button>
         </div>

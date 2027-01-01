@@ -20,6 +20,16 @@ test("a general size question agrees with the species profile and links to its m
   await expect(answer.locator("article strong")).toHaveText(["About 12–13 m"], { timeout: 20_000 });
   await expect(answer.locator('a[href$="tyrannosaurus-rex#measurements"]')).toHaveCount(1);
   await expect(answer).not.toContainText("11–12 m");
+  await input.fill("How long was T. rex? How big was it?");
+  await input.press("Enter");
+  await expect(answer.locator("article strong")).toHaveText(["About 12–13 m"]);
+  await expect(answer.getByRole("link")).toHaveCount(1);
+  await input.fill("How long was Argentinosaurus?");
+  await input.press("Enter");
+  await expect(answer.locator("article strong")).toHaveText(["About 35 m"]);
+  await expect(answer).toContainText("very incomplete remains");
+  await expect(answer.getByRole("link")).toHaveText("Natural History Museum, London");
+  await expect(answer.getByRole("link")).toHaveAttribute("href", "https://www.nhm.ac.uk/discover/dino-directory/argentinosaurus.html");
   await input.fill("How long was Allosaurus?");
   await input.press("Enter");
   await expect(answer.locator("article strong")).toHaveText(["About 10 m or more"]);
@@ -32,7 +42,9 @@ test("keeps the study sample separate and preserves feather uncertainty", async 
   await input.fill("How long was T. rex in the 2011 study?");
   await input.press("Enter");
   await expect(result.locator("article strong")).toHaveText(["11–12 m"], { timeout: 20_000 });
-  await expect(result.locator('a[href="https://pmc.ncbi.nlm.nih.gov/articles/PMC3192160/#s2a"]')).toHaveCount(1);
+  await expect(result.getByRole("link")).toHaveText("Hutchinson et al. (2011)");
+  await expect(result.getByRole("link")).toHaveAttribute("href", "https://pmc.ncbi.nlm.nih.gov/articles/PMC3192160/#s2a");
+  await expect(result.locator("details")).toHaveCount(0);
   await input.fill("Did T. rex have feathers?");
   await input.press("Enter");
   await expect(result).toContainText("small scales", { timeout: 20_000 });

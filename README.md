@@ -23,8 +23,15 @@ Averaging these ranges would lose the distinction. The [measurement reader](serv
 
 - **50 active profiles** cover anatomy, age, diet, fossil localities and uncertainties. Four archived records stay outside the active collection.
 - **25 interactive life illustrations** support rotation, alternate views and a 3D point cloud. The other 25 profiles open directly to their evidence. Every model has an entry in the [provenance ledger](data/asset-provenance.json).
-- **Ask DinoWiki** searches the atlas and a pinned library of 624 passages and data entries from 15 articles and one dataset. Try “What Jurassic dinosaurs had spikes on their tails?” Open **Research tools** to inspect individual records or search papers.
+- **Ask DinoWiki** searches the atlas and a pinned library of 624 passages and data entries from 15 articles and one dataset. Try “What Jurassic dinosaurs had spikes on their tails?” For a size question, follow the source beneath the estimate to see the supporting profile, museum record or study.
 - **Saved research** extends the collection locally. Search for `Irritator` and choose **Research dinosaur**. DinoWiki checks the identity, indexes sources and builds a cited page without a model. A question alone never creates a page.
+
+## Museum edition polish
+
+- Ask shows one estimate with a direct source link for a single measurement question. Evidence lookup is automatic, and comparison questions keep the values needed to make the comparison.
+- Section links scroll smoothly, page changes use a short fade, and both follow the system’s reduced-motion preference. Methodology sections use tighter spacing, and the Record details panel has padding around its text.
+- The collection restores the search, filters and grid or list view when you go Back. On phones, the search form shows a labeled **Ask** button.
+- Model pages show the opening illustration while the interactive view loads. The illustration stays visible if the model fails to load.
 
 ## How it works
 
@@ -40,7 +47,8 @@ For eligible gaps, the reader searches its SQLite cache before contacting the Na
 | --- | --- | --- |
 | [Current profile replay](docs/benchmarks/profile-coverage.json) | 550/550 source checks passed · 250/250 phrasing pairs matched | Agreement with stored evidence on fixed question forms across 50 species |
 | [Earlier held-out reader test](docs/benchmarks/reader-v2.md#december-16-consolidation) | 4/6 complete · 3/5 useful mixed answers · 5/5 correct declines | Performance on 16 unfamiliar questions before public lookup was added |
-| [Software checks](docs/local-release.md) | 272 frontend · 359 Python · 86 Chromium tests passed | Application behavior, integration and regressions |
+| [Interface freeze](docs/local-release.md#interface-freeze) | 272 frontend and 88 Chromium tests passed. Production build and lint passed. | Live Ask, citations, page navigation, reduced motion and all 25 model pages |
+| [Original museum checkpoint](docs/local-release.md) | 359 Python tests passed | Reader behavior and evidence validation at the original freeze |
 
 The biggest gain came from fixing evidence selection and filling gaps in the index. Length coverage rose from 43 to 50 species and mass coverage from 37 to 50. The broader tests still exposed missed paraphrases and incomplete answers. The [experiment log](docs/experiments.md) covers alternatives, setbacks, timings and evaluation limits.
 

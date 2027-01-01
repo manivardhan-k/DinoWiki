@@ -9,7 +9,6 @@ import { listTaxa } from "../../lib/content/repository";
 import { ResearchName } from "../research/PublicResearch";
 import { candidateName } from "../../lib/discovery/research";
 import { searchTaxa } from "../../lib/search/search";
-import { DiscoveryResults, type DiscoveryAction } from "./DiscoveryResults";
 import { answerDinoQuestion, type CatalogAnswer } from "../../lib/search/dino-answers";
 import { localReaderAnswers, type LocalReaderPart } from "../../lib/search/reader-parts";
 import { DinoAnswerResults } from "./DinoAnswerResults";
@@ -28,8 +27,7 @@ const VerifiedReaderAnswer = lazy(() => import("./VerifiedReaderAnswer").then(mo
 type SearchSubmission =
   | { kind: "catalog"; answers: CatalogAnswer[] }
   | { kind: "name" }
-  | { kind: "reader"; request: number; query: string; local: LocalReaderPart[] }
-  | { kind: "research"; request: number; query: string; action: DiscoveryAction };
+  | { kind: "reader"; request: number; query: string; local: LocalReaderPart[] };
 
 const statusText: Record<PublicationStatus, string> = {
   reconstruction_available: "3D reconstruction available",
@@ -45,19 +43,17 @@ export function SearchDialog({ taxa, open, onOpenChange, initialQuery = "" }: Se
   const requestSequence = useRef(0);
   const [query, setQuery] = useState(initialQuery);
   const [activeIndex, setActiveIndex] = useState(0);
-  const [researchOpen, setResearchOpen] = useState(false);
   const [submission, setSubmission] = useState<SearchSubmission | null>(null);
   const titleId = useId();
   const helpId = useId();
   const listboxId = useId();
-  const results = submission && submission.kind !== "research" ? [] : searchTaxa(query, taxa, 8);
+  const results = submission ? [] : searchTaxa(query, taxa, 8);
   const activeResult = results[activeIndex];
   const candidate = candidateName(query);
   const offerResearch = candidate && !results.some(result => !result.spellingSuggestion);
 
   function close() {
     setSubmission(null);
-    setResearchOpen(false);
     setQuery("");
     setActiveIndex(0);
     onOpenChange(false);
@@ -119,7 +115,7 @@ export function SearchDialog({ taxa, open, onOpenChange, initialQuery = "" }: Se
     return () => {
       cancelAnimationFrame(frame);
       if (nativeModal && dialog.open) dialog.close();
-      if (previousFocus?.isConnected) previousFocus.focus();
+      if (previousFocus?.isConnected) previousFocus.focus({ preventScroll: true });
     };
   }, [open, initialQuery]);
 
@@ -131,10 +127,6 @@ export function SearchDialog({ taxa, open, onOpenChange, initialQuery = "" }: Se
     document.getElementById(`${listboxId}-${results[nextIndex].slug}`)?.scrollIntoView?.({ block: "nearest" });
   }
 
-  function discover(action: DiscoveryAction) {
-    setSubmission({ kind: "research", action, request: ++requestSequence.current, query: query.trim() });
-  }
-
   return (
     <dialog
       aria-modal="true"
@@ -144,6 +136,12 @@ export function SearchDialog({ taxa, open, onOpenChange, initialQuery = "" }: Se
       onCancel={(event) => {
         event.preventDefault();
         close();
+      }}
+      onClick={event => {
+        // Reveal the cited section even when Ask is already open on that species.
+        if (event.defaultPrevented || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+        const link = event.target instanceof Element ? event.target.closest("a") : null;
+        if (link?.hash && !link.target && link.origin === window.location.origin) close();
       }}
       onKeyDown={(event) => {
         if (event.key === "Escape") {
@@ -277,21 +275,6 @@ export function SearchDialog({ taxa, open, onOpenChange, initialQuery = "" }: Se
           </ul>
         )}
         {!submission && offerResearch && <ResearchName key={candidate} name={candidate} onNavigate={close} />}
-        {query.trim() && (
-          <button type="button" className={styles.researchToggle} aria-expanded={researchOpen}
-            onClick={() => { setResearchOpen(!researchOpen); if (submission?.kind === "research") setSubmission(null); }}>
-            Research tools
-          </button>
-        )}
-        {researchOpen && query.trim() && (
-          <div className="discovery-actions">
-            <button type="button" onClick={() => discover("search")}>Search evidence</button>
-            <button type="button" onClick={() => discover("ask")}>Ask about evidence</button>
-            <button type="button" onClick={() => discover("papers")}>Search papers</button>
-          </div>
-        )}
-        {submission?.kind === "research" && <DiscoveryResults action={submission.action} query={submission.query}
-          key={submission.request} onNavigate={close} />}
       </div>
     </dialog>
   );

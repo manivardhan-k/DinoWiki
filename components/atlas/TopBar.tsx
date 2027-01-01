@@ -6,7 +6,6 @@ import Link from "next/link";
 import { useEffect, useState, useSyncExternalStore } from "react";
 import { brand } from "../../config/brand";
 import type { SearchTaxon } from "../../lib/content/schemas";
-import { atlasPageTransition } from "./AtlasPageContent";
 
 const SearchDialog = dynamic(() => import("../search/SearchDialog").then(module => module.SearchDialog), {
   loading: () => <span role="status">Loading search…</span>,
@@ -51,7 +50,6 @@ export function TopBar({ taxa, current }: { taxa: SearchTaxon[]; current?: Curre
             <Link
               href="/"
               aria-current={current === "dinosaurs" ? "page" : undefined}
-              transitionTypes={current === "methodology" ? [atlasPageTransition] : undefined}
             >
               Collection
             </Link>
@@ -61,7 +59,6 @@ export function TopBar({ taxa, current }: { taxa: SearchTaxon[]; current?: Curre
             <Link
               aria-current={current === "methodology" ? "page" : undefined}
               href="/methodology"
-              transitionTypes={current === "dinosaurs" ? [atlasPageTransition] : undefined}
             >
               Methodology
             </Link>

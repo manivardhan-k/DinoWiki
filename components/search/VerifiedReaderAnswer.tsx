@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useState } from "react";
-import type { Evidence } from "../../lib/discovery/client";
+import { citationHref, type Evidence } from "../../lib/discovery/client";
 import { getDinoFacts } from "../../lib/content/dino-facts";
 import { readerFactRecord } from "../../lib/discovery/reader-facts";
 import { glossaryEntries } from "../../lib/discovery/reader-query";
@@ -13,7 +13,7 @@ import { ReaderTransportError, requestReader, type ReaderAge, type ReaderCatalog
 import { PublicAnswer } from "../research/PublicResearch";
 import { FactSourceLinks } from "../research/FactSourceLinks";
 import { DinoAnswerResults, DinosaurTraits, FossilSites } from "./DinoAnswerResults";
-import { citationHref, MeasuredAnswer } from "./DiscoveryResults";
+import { MeasuredAnswer } from "./MeasuredAnswer";
 import styles from "./DinoSearch.module.css";
 
 interface Props {
@@ -73,10 +73,10 @@ export function VerifiedReaderAnswer({ query, request, local, onNavigate }: Prop
   </section>;
 }
 
-function EvidenceLink({ source, onNavigate }: { source: Evidence; onNavigate: () => void }) {
+function EvidenceLink({ source }: { source: Evidence }) {
   const paper = source.passage_location;
   return <a className={styles.citation} href={citationHref(source)} target={paper ? "_blank" : undefined}
-    rel={paper ? "noreferrer" : undefined} onClick={paper ? undefined : onNavigate}
+    rel={paper ? "noreferrer" : undefined}
     aria-label={"Read evidence for " + source.title}>
     {paper ? source.references[0]?.title : source.title}
   </a>;
@@ -150,7 +150,7 @@ function CatalogAnswer({ block, status, evidence, onNavigate }: {
                 const link = !linked.has(item.evidence_id);
                 linked.add(item.evidence_id);
                 return <div className={styles.readerMatch} key={index}>
-                  <p>{item.quote} {link && <EvidenceLink source={evidence.get(item.evidence_id)!} onNavigate={onNavigate} />}</p>
+                  <p>{item.quote} {link && <EvidenceLink source={evidence.get(item.evidence_id)!} />}</p>
                 </div>;
               })}
             </li>;
@@ -161,8 +161,8 @@ function CatalogAnswer({ block, status, evidence, onNavigate }: {
   </>;
 }
 
-function FossilAgeAnswer({ block, disputed, onNavigate }: {
-  block: ReaderAge; disputed: boolean; onNavigate: () => void;
+function FossilAgeAnswer({ block, disputed }: {
+  block: ReaderAge; disputed: boolean;
 }) {
   const [first, second] = block.rows;
   const name = (slug: string) => readerFactRecord(slug)!.name;
@@ -194,7 +194,7 @@ function FossilAgeAnswer({ block, disputed, onNavigate }: {
         const range = row.min_ma === row.max_ma ? String(row.max_ma) : `${row.max_ma}–${row.min_ma}`;
         return <li key={row.slug}>
           <strong>{record.name}</strong> · {record.period}, about {range} million years ago.{" "}
-          <Link href={`/taxa/${row.slug}#time-place`} className={styles.citation} onClick={onNavigate}>Fossil age</Link>
+          <a href={`/taxa/${row.slug}#time-place`} className={styles.citation}>Fossil age</a>
           {record.ageNote && <p className={styles.traits}>{record.ageNote}</p>}
         </li>;
       })}
@@ -218,16 +218,21 @@ function AnswerContent({ answer, local, onNavigate }: {
   onNavigate: () => void;
 }) {
   const evidence = new Map(answer.evidence.map(source => [source.id, source]));
-  const shownExcerpts = new Set<string>();
+  const shownAnswers = new Set<string>();
   return <section aria-label="Dinosaur answers" className={styles.answer} data-outcome={answer.outcome}>
     {answer.parts.map((part, partIndex) => {
       const fallback = part.gap_code && local[partIndex]?.answer;
       const showGap = !fallback || part.status === "unavailable";
       const onlyQuotes = part.blocks.length > 0 && part.blocks.every(block => block.type === "quote");
-      if (onlyQuotes) {
-        const key = JSON.stringify(part.blocks);
-        if (shownExcerpts.has(key)) return null;
-        shownExcerpts.add(key);
+      const singleBlock = part.blocks.length === 1 ? part.blocks[0] : null;
+      const onlyMeasurement = singleBlock?.type === "measurement";
+      if (!part.gap_code && (onlyQuotes || onlyMeasurement)) {
+        // Keep different units and study samples distinct even when the topic is the same.
+        const key = JSON.stringify(onlyMeasurement
+          ? [answer.measurements.get(part.id)!.measurement, singleBlock.sample_group]
+          : part.blocks);
+        if (shownAnswers.has(key)) return null;
+        shownAnswers.add(key);
       }
       const linkedQuotes = new Set<string>();
       const titledTaxa = new Set<string>();
@@ -251,16 +256,16 @@ function AnswerContent({ answer, local, onNavigate }: {
           if (block.type === "measurement") {
             const group = block.sample_group && readerFactRecord(part.subjects[0])!.facts.find(fact => fact.topic === "group");
             if (group) return <div key={index}>
-              <MeasuredAnswer data={answer.measurements.get(part.id)!} onNavigate={onNavigate} embedded />
+              <MeasuredAnswer data={answer.measurements.get(part.id)!} />
               <p className={styles.traits}>{group.value} <FactSourceLinks sources={group.sources} /></p>
             </div>;
-            return <MeasuredAnswer key={index} data={answer.measurements.get(part.id)!} onNavigate={onNavigate} embedded />;
+            return <MeasuredAnswer key={index} data={answer.measurements.get(part.id)!} />;
           }
           if (block.type === "catalog") {
             return <CatalogAnswer key={index} block={block} status={part.status} evidence={evidence} onNavigate={onNavigate} />;
           }
           if (block.type === "age") {
-            return <FossilAgeAnswer key={index} block={block} disputed={part.status === "disputed"} onNavigate={onNavigate} />;
+            return <FossilAgeAnswer key={index} block={block} disputed={part.status === "disputed"} />;
           }
           if (block.type === "glossary") {
             return <div key={index}>{block.terms.map(term => {
@@ -286,7 +291,7 @@ function AnswerContent({ answer, local, onNavigate }: {
           return <div key={index}>
             {heading && <h3>{quoteSource.taxon_name}</h3>}
             <p>{label && <><strong>{label}</strong> · </>}{block.type === "quote" ? block.citation.quote : block.text}{" "}
-              {links.map(value => <EvidenceLink key={value.evidence_id} source={evidence.get(value.evidence_id)!} onNavigate={onNavigate} />)}
+              {links.map(value => <EvidenceLink key={value.evidence_id} source={evidence.get(value.evidence_id)!} />)}
             </p>
             {citations.map(value =>
               <CitationDetails key={value.evidence_id} value={value} source={evidence.get(value.evidence_id)!} inline={block.type === "quote"} />,

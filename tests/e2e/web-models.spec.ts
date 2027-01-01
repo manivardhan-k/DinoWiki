@@ -29,6 +29,29 @@ test("model and thumbnail credits point to each original artist and license", as
   }
 });
 
+test("keeps an illustration visible when the interactive model cannot load", async ({ page }) => {
+  const [model] = models["tyrannosaurus-rex"];
+  let release!: () => void;
+  const respond = new Promise<void>(resolve => { release = resolve; });
+  await page.route(`**${model.url}`, async route => {
+    await respond;
+    await route.abort();
+  });
+  await page.goto("/taxa/tyrannosaurus-rex");
+  const figure = page.locator("figure.atlas-model");
+  const preview = figure.locator('img[src="/gallery/tyrannosaurus-rex.webp"]');
+  try {
+    await expect(figure.getByRole("status")).toContainText("Loading the model");
+    await expect.poll(() => preview.evaluate((image: HTMLImageElement) => image.naturalWidth)).toBeGreaterThan(0);
+    await expect(figure.locator("summary")).toHaveAttribute("aria-disabled", "true");
+  } finally {
+    release();
+  }
+  await expect(figure.getByRole("alert")).toContainText("The 3D model couldn’t load");
+  await expect(preview).toBeVisible();
+  await expect(figure.getByRole("link", { name: "Download this model" })).toHaveAttribute("href", model.url);
+});
+
 for (const [slug, [view]] of Object.entries(models)) {
   test(`${slug} opens its local life illustration with the correct credit`, async ({ page }) => {
     await page.goto("/models");

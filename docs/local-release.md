@@ -1,5 +1,11 @@
 # Museum checkpoint · 31 December 2026
 
+## Interface freeze
+
+The final interface pass passed 272 Vitest tests, 88 Chromium tests with the live local reader, ESLint and the production build. Visual checks used Chromium at 320, 375, 768 and 1440 pixels. They covered the Collection, 3D Models, model credits, Methodology, Ask, dinosaur profiles and the saved Irritator record. The browser suite also verified all 25 model pages, including the fallback illustration when a model fails.
+
+The verification table below records the original museum checkpoint, including its Python run.
+
 [README](../README.md) · [Technical walkthrough](architecture.md) · [Experiment log](experiments.md)
 
 The checkpoint preserves the museum preview as a standalone application. The original checkout has separate history. The source archive includes the app, tests, manifests, public assets, lockfiles, benchmark reports and documentation. It excludes installed packages, generated builds, model weights, downloaded article XML, local search indexes, saved pages and working logs. The archive does not depend on the original checkout.
@@ -53,7 +59,7 @@ The first command makes 550 local requests, checks corpus versions and compares 
 ## Smoke test and recovery
 
 - Visit [the viewer](http://localhost:3000/taxa/tyrannosaurus-rex), rotate the model and switch to **Point cloud**. Visit [Baryonyx](http://localhost:3000/taxa/baryonyx-walkeri) to check an evidence-only route.
-- Compare the two questions in the [README](../README.md#one-question-two-scopes). Under **Research tools**, search papers for `Triceratops tooth wear`.
+- Compare the two questions in the [README](../README.md#one-question-two-scopes). Each should show one estimate and one source link. Check that the first opens the profile’s measurements and the second opens the study.
 - For a clean research test, start the service with `DINOWIKI_RESEARCH_DB` pointing to a new SQLite file. Search for a name outside the collection. Decline first, then confirm and reopen the cited page. Provider access can change and new results may differ from previous runs.
 - If the reader is unavailable, check `index_status`, `literature_status`, `semantic_ready` and `reader_v2.facts_ready`. Rebuild missing inputs using the service guide. The optional visual index is absent by design. Ollama is optional.
 - If a paper receipt fails, retry the download and inspect the discrepancy. Do not replace a pinned digest just to pass validation. After deliberate catalog edits, export facts, review the changed version file and regenerate affected indexes in a working copy.
