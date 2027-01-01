@@ -1,7 +1,6 @@
 import { matchesPublication, type PublicationBinding } from "../../lib/content/publication";
 import type { ReferenceRecord, TaxonRecord } from "../../lib/content/schemas";
 import { getModelViews, modelKindsLabel } from "../../lib/specimen/model-views";
-import { DinoQuestions } from "./DinoQuestions";
 import { EvidenceClaim } from "./EvidenceClaim";
 import { ReferenceList } from "./ReferenceList";
 
@@ -13,6 +12,9 @@ interface ResearchPanelProps {
 
 export function ResearchPanel({ approval, taxon, references }: ResearchPanelProps) {
   const referenceMap = new Map(references.map((reference) => [reference.id, reference]));
+  const modelLabels = matchesPublication(taxon, approval)
+    ? "Reviewed reconstruction"
+    : modelKindsLabel(getModelViews(taxon.assets));
 
   return (
     <aside aria-label={`${taxon.scientificName} research record`} className="research-panel research-rail" id="research-pane">
@@ -22,7 +24,6 @@ export function ResearchPanel({ approval, taxon, references }: ResearchPanelProp
 
       <nav aria-label="Research record sections" className="research-panel__nav">
         <a href="#overview">Overview</a>
-        <a href="#questions">Questions</a>
         <a href="#evidence">Evidence</a>
         <a href="#references">Sources</a>
       </nav>
@@ -30,11 +31,8 @@ export function ResearchPanel({ approval, taxon, references }: ResearchPanelProp
       <div className="research-panel__scroll">
         <section className="research-section research-section--lead" id="overview">
           <h2>Overview</h2>
-          <p className="research-summary">{taxon.summary}</p>
-          <p className="classification-line">{taxon.classification.join(" › ")}</p>
+          <p className="classification-line"><strong>Classification</strong> {taxon.classification.join(" › ")}</p>
         </section>
-
-        <div className="research-section"><DinoQuestions slug={taxon.slug} /></div>
 
         <section className="research-section" id="measurements">
           <h2>Key measurements</h2>
@@ -44,7 +42,10 @@ export function ResearchPanel({ approval, taxon, references }: ResearchPanelProp
                 <dt>{measurement.label}</dt>
                 <dd>
                   <span className="measurement-value">{measurement.value}</span>
-                  <small>{measurement.confidence} confidence</small>
+                  {measurement.scopeNote && <small>{measurement.scopeNote}</small>}
+                  <small>{measurement.confidence} confidence{measurement.referenceId && <> · <a
+                    href={referenceMap.get(measurement.referenceId)?.url} target="_blank" rel="noreferrer"
+                    aria-label={"Source for " + measurement.label}>Source</a></>}</small>
                 </dd>
               </div>
             ))}
@@ -105,7 +106,7 @@ export function ResearchPanel({ approval, taxon, references }: ResearchPanelProp
           <dl>
             <div><dt>Record version</dt><dd>{taxon.recordVersion}</dd></div>
             <div><dt>Record updated</dt><dd>{taxon.reviewedAt}</dd></div>
-            <div><dt>Available views</dt><dd>{matchesPublication(taxon, approval) ? "Reviewed reconstruction" : modelKindsLabel(getModelViews(taxon.assets)) || "Research record"}</dd></div>
+            <div><dt>Available views</dt><dd>{modelLabels || "Research record"}</dd></div>
           </dl>
           <a href="/methodology">How reconstructions are reviewed</a>
         </section>

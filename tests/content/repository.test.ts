@@ -1,3 +1,4 @@
+import { getModelViews } from "../../lib/specimen/model-views";
 import { globSync, readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import {
@@ -20,12 +21,26 @@ describe("taxon repository", () => {
     expect(exposed).toEqual([]);
   });
 
-  it("retains every active dossier and identifies the three with no model", () => {
+  it("keeps dossiers independent of curated models and verifies credits", () => {
     const active = listTaxa();
     expect(active).toHaveLength(50);
-    expect(active.filter(({ hasModel }) => !hasModel).map(({ slug }) => slug).sort()).toEqual([
-      "mussaurus-patagonicus", "psittacosaurus-mongoliensis", "triceratops-horridus",
-    ]);
+    expect(active.some(entry => !entry.hasModel)).toBe(true);
+    expect(active.some(entry => entry.hasModel)).toBe(true);
+    for (const entry of active) {
+      const views = getModelViews(getTaxon(entry.slug)!.assets);
+      expect(entry.hasModel, entry.slug).toBe(views.length > 0);
+      if (!views.length) continue;
+      expect(views[0]?.kind, entry.slug).toBe("Life illustration");
+      expect(views.slice(1).every(v => v.kind === "Skeletal reconstruction" || v.kind === "Skeleton illustration")).toBe(true);
+      expect(getTaxon(entry.slug)!.assets.models?.every(v => v.coverage === "whole-body")).toBe(true);
+      for (const view of views) {
+        if (view.license === "CC0 1.0") continue;
+        expect(view.license).toBe("CC BY 4.0");
+        expect(view.attribution).toBeTruthy();
+        expect(view.modificationSummary).toBeTruthy();
+        expect(view.licenseUrl).toBe("https://creativecommons.org/licenses/by/4.0/");
+      }
+    }
     expect(listTaxa({ includeArchived: true })).toContainEqual(expect.objectContaining({ slug: "megalosaurus-bucklandii" }));
     expect(active).not.toContainEqual(expect.objectContaining({ slug: "megalosaurus-bucklandii" }));
     expect(getTaxon("megalosaurus-bucklandii")?.referenceIds.length).toBeGreaterThan(0);

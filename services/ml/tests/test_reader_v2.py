@@ -17,6 +17,30 @@ def reader(reader_data):
     return TestClient(create_app(catalog=True, reader_mode="extract", reader_model=False))
 
 
+def test_profile_measurements_keep_their_own_source_and_value_across_phrasings(reader):
+    added = []
+    for slug, record in load_sources(catalog=True).dossiers.items():
+        genus = record["scientificName"].split()[0]
+        for index, measurement in enumerate(record["measurements"]):
+            if not measurement.get("referenceId"):
+                continue
+            mass = "mass" in measurement["label"]
+            added.append("mass" if mass else "length")
+            questions = [f"How much did {genus} weigh?", f"How heavy was {record['scientificName']}?"] if mass else [
+                f"How long was {genus}?", f"What was the body length of {record['scientificName']}?"]
+            for question in questions:
+                response = ask(reader, question)
+                assert response["outcome"] == "complete"
+                block, = response["parts"][0]["blocks"]
+                evidence, = block["answer"]["evidence"]
+                assert (evidence["taxon_slug"], evidence["locator"]) == (slug, f"/measurements/{index}")
+                assert [r["id"] for r in evidence["references"]] == [measurement["referenceId"]]
+                value, = block["answer"]["measurement"]["values"]
+                assert value["value_text"] == measurement["value"]
+                assert measurement["scopeNote"]
+    assert added.count("length") >= 7 and added.count("mass") >= 13
+
+
 def ask(client, query):
     response = client.post("/ask/reader/v2", json={"query": query, "request_id": "p-test"})
     assert response.status_code == 200, response.text
@@ -83,6 +107,10 @@ def test_all_combined_constraints_and_citations_survive(reader, query, slugs, lo
 @pytest.mark.parametrize(("query", "locators"), [
     ("Did T. rex have scales, and were they blue?", {"trex-scaled-skin", "trex-color-unknown"}),
     ("Did scientists find scales all over T. rex?", {"trex-scaled-skin"}),
+    ("Did T. rex have feathers?", {"trex-scaled-skin"}),
+    ("Was Tyrannosaurus feathered?", {"trex-scaled-skin"}),
+    ("What did Allosaurus look like?", {"/summary"}),
+    ("Tell me about Allosaurus", {"/summary"}),
     ("Do fossils prove Triceratops used its horns to fight?", {"triceratops-horn-use"}),
     ("Was Velociraptor really covered in feathers?", {"velociraptor-forearm-feathers"}),
 ])
@@ -102,7 +130,7 @@ def test_extracts_include_original_limits(reader, query, locators):
 
 
 @pytest.mark.parametrize(("query", "expected", "unit"), [
-    ("How big was T. rex?", [11, 12], "m"),
+    ("How big was T. rex?", [12], "m"),
     ("What was the length of a fully grown Mussaurus femur in millimeters?", [.726], "mm"),
     ("How much shorter was Stan’s femur than Sue’s, in millimeters, in the Tyrannosaurus study?", [1.278, 1.312], "mm"),
 ])

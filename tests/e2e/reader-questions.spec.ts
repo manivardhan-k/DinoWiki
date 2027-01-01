@@ -44,7 +44,7 @@ const firstPass: Case[] = [
 test("live search separates fossil contents from feeding frequency and motion from appearance", async ({ page }) => {
   test.skip(process.env.DINOWIKI_LIVE_TEST !== "1", "Requires the current local atlas index.");
   await page.goto("/");
-  await page.getByRole("button", { name: /search dinosaurs/i }).click();
+  await page.getByRole("banner").getByRole("button", { name: "Ask DinoWiki" }).click();
   const dialog = page.getByRole("dialog");
   const input = dialog.getByRole("combobox");
   await input.fill("What was found inside a Baryonyx fossil, and how often did it catch fish?");
@@ -63,7 +63,7 @@ test("live search separates fossil contents from feeding frequency and motion fr
 test("keeps a cited answer without guessing a missing measurement", async ({ page }) => {
   test.skip(process.env.DINOWIKI_LIVE_TEST !== "1", "Requires the current local reader.");
   await page.goto("/");
-  await page.getByRole("button", { name: "Search dinosaurs", exact: true }).click();
+  await page.getByRole("banner").getByRole("button", { name: "Ask DinoWiki" }).click();
   const dialog = page.getByRole("dialog");
   const input = dialog.getByRole("combobox");
   const answer = dialog.getByRole("region", { name: "Dinosaur answers" });
@@ -96,7 +96,7 @@ for (const [split, cases] of [["first pass", firstPass], ["confirmation", confir
     // This suite covers the shipped catalog with no evidence service.
     await page.route("**/ask/reader**", (route) => route.abort());
     await page.goto("/taxa/triceratops-horridus");
-    await page.getByRole("button", { name: /search dinosaurs/i }).click();
+    await page.getByRole("banner").getByRole("button", { name: "Ask DinoWiki" }).click();
     const dialog = page.getByRole("dialog");
     const input = dialog.getByRole("combobox");
     const results = dialog.getByRole("region", { name: "Dinosaur answers" });
@@ -129,17 +129,9 @@ for (const [split, cases] of [["first pass", firstPass], ["confirmation", confir
   });
 }
 
-test("shows the same age uncertainty and field-specific sources on the page and in search", async ({ page }) => {
+test("shows age uncertainty and field-specific sources in Ask DinoWiki", async ({ page }) => {
   await page.goto("/taxa/argentinosaurus-huinculensis");
-  const questions = page.getByRole("region", { name: "Questions" });
-  await questions.getByText("When did it live?", { exact: true }).click();
-  const age = questions.locator("details[open]");
-  await expect(age).toContainText("Early Cretaceous");
-  await expect(age).toContainText("Late Cretaceous");
-  await expect(age.getByRole("link", { name: "Fossil site record" })).toHaveAttribute("href", /id=513500/);
-  await expect(age.getByRole("link", { name: "Museum age estimate" })).toHaveAttribute("href", /nhm.ac.uk.*argentinosaurus/);
-
-  await page.getByRole("button", { name: /search dinosaurs/i }).click();
+  await page.getByRole("banner").getByRole("button", { name: "Ask DinoWiki" }).click();
   const input = page.getByRole("combobox", { name: "Search dinosaurs", exact: true });
   const answer = page.getByRole("region", { name: "Dinosaur answers" });
   await input.fill("Did Argentinosaurus live in the Early Cretaceous?");
@@ -156,6 +148,5 @@ test("shows the same age uncertainty and field-specific sources on the page and 
   await answer.getByRole("link", { name: "Microraptor", exact: true }).click();
   await expect(page).toHaveURL(/\/taxa\/microraptor-gui$/);
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("Microraptor gui");
-  await questions.getByText("What did it eat?", { exact: true }).click();
-  await expect(questions.getByRole("link", { name: "Diet source" })).toHaveAttribute("href", "https://pubmed.ncbi.nlm.nih.gov/22106278/");
+  await expect(page.locator("#questions")).toHaveCount(0);
 });

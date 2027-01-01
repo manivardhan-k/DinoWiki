@@ -1,154 +1,124 @@
 import { expect, test } from "@playwright/test";
-import { askResponse, insufficientResponse, searchResponse, skinEvidence } from "../fixtures/discovery";
+import saved from "../fixtures/reader-v2-responses.json" with { type: "json" };
+import { skinEvidence } from "../fixtures/discovery";
 
-test("pins original name matches, labels keyword fallback and follows a reviewed claim", async ({ page }) => {
-  let searchCalls = 0;
-  await page.route("**/search/text", (route) => {
-    searchCalls++;
-    expect(route.request().postDataJSON()).toEqual({ query: "Hatcher", mode: "hybrid", top_k: 6, include_supplementary: true });
-    return route.fulfill({ json: searchResponse });
+const manualTools = /research tools|search evidence|ask about evidence|search papers/i;
+
+test("keeps name suggestions local without showing a second search menu", async ({ page }) => {
+  const requests: string[] = [];
+  page.on("request", request => {
+    if (request.method() === "POST" && /\/(?:ask|search\/text)/.test(request.url())) requests.push(request.url());
   });
   await page.goto("/taxa/triceratops-horridus");
-  await page.getByRole("button", { name: /search dinosaurs/i }).click();
-  const input = page.getByRole("combobox", { name: /search dinosaurs/i });
+  await page.getByRole("banner").getByRole("button", { name: "Ask DinoWiki" }).click();
+  const dialog = page.getByRole("dialog");
+  const input = dialog.getByRole("combobox");
   await input.fill("Hatcher");
-  const option = page.getByRole("option", { name: /Triceratops horridus/ });
+  const option = dialog.getByRole("option", { name: /Triceratops horridus/ });
   await expect(option).toBeVisible();
-  expect(searchCalls).toBe(0);
-  await page.getByRole("button", { name: "Research tools" }).click();
-  await page.getByRole("button", { name: "Search evidence" }).click();
-  await expect(page.getByText("Keyword search · semantic model unavailable")).toBeVisible();
   await expect(input).toHaveAttribute("aria-activedescendant", (await option.getAttribute("id"))!);
-  const claim = page.getByRole("link", { name: "Integument", exact: true });
-  expect(await option.evaluate((node, id) => {
-    const match = document.querySelector(`a[href="${id}"]`); return !!match && !!(node.compareDocumentPosition(match) & Node.DOCUMENT_POSITION_FOLLOWING);
-  }, skinEvidence.href)).toBe(true);
-  await expect(page.getByText(skinEvidence.competing_interpretation!, { exact: false }).last()).toBeVisible();
-  await claim.click();
+  await expect(dialog.getByRole("button", { name: manualTools })).toHaveCount(0);
+  expect(requests).toEqual([]);
+});
+
+test("Ask finds a reviewed claim with its limitations and opens the cited section", async ({ page }) => {
+  await page.route("**/ask/reader/v2", route => route.fulfill({
+    json: { ...saved.D17.response, request_id: route.request().postDataJSON().request_id },
+  }));
+  await page.goto("/taxa/velociraptor-mongoliensis");
+  await page.getByRole("banner").getByRole("button", { name: "Ask DinoWiki" }).click();
+  const dialog = page.getByRole("dialog");
+  await dialog.getByRole("combobox").fill(saved.D17.query);
+  await dialog.getByRole("button", { name: "Ask", exact: true }).click();
+  await expect(dialog).toContainText(skinEvidence.competing_interpretation!);
+  await expect(dialog.getByRole("button", { name: manualTools })).toHaveCount(0);
+  await dialog.locator(`a[href="${skinEvidence.href}"]`).click();
   await expect(page).toHaveURL(new RegExp(skinEvidence.href + "$"));
   await expect(page.locator("#claim-trex-scaled-skin")).toBeInViewport();
 });
 
-test("shows verified citations and labels the closest evidence when Ask abstains", async ({ page }) => {
-  await page.route("**/ask", (route) => route.fulfill({
-    json: route.request().postDataJSON().query.includes("Velociraptor") ? insufficientResponse : askResponse,
-  }));
-  await page.goto("/taxa/velociraptor-mongoliensis");
-  await page.getByRole("button", { name: /search dinosaurs/i }).click();
-  const input = page.getByRole("combobox", { name: "Search dinosaurs", exact: true });
-  await input.fill("Were tyrannosaur scales preserved everywhere?");
-  await page.getByRole("button", { name: "Research tools" }).click();
-  await page.getByRole("button", { name: "Ask DinoWiki" }).click();
-  await expect(page.getByRole("link", { name: /read cited evidence/i })).toHaveAttribute("href", skinEvidence.href);
-  await input.fill("What is known about Velociraptor skin?");
-  await expect(page.getByRole("link", { name: /read cited evidence/i })).toHaveCount(0);
-  await page.getByRole("button", { name: "Ask DinoWiki" }).click();
-  await expect(page.getByRole("heading", { name: "Insufficient evidence", exact: true })).toBeVisible();
-  await expect(page.getByRole("heading", { name: /closest evidence/i })).toBeVisible();
-});
-
 test("preserves keyboard lookup when the local service is unreachable", async ({ page }) => {
-  await page.route("**/search/text", (route) => route.abort("connectionrefused"));
+  await page.route("**/ask/reader/v2", route => route.abort("connectionrefused"));
   await page.goto("/taxa/tyrannosaurus-rex");
-  await page.getByRole("button", { name: /search dinosaurs/i }).click();
+  await page.getByRole("banner").getByRole("button", { name: "Ask DinoWiki" }).click();
   const input = page.getByRole("combobox", { name: "Search dinosaurs", exact: true });
+  await input.fill("How big was T. rex?");
+  await input.press("Enter");
+  await expect(page.getByRole("status").filter({ hasText: /local evidence service is unavailable/i })).toBeVisible();
   await input.fill("Hatcher");
-  await page.getByRole("button", { name: "Research tools" }).click();
-  await page.getByRole("button", { name: "Search evidence" }).click();
-  await expect(page.getByText(/local discovery service is unavailable/i)).toBeVisible();
   await input.press("Enter");
   await expect(page).toHaveURL(/\/taxa\/triceratops-horridus$/);
 });
 
-test("withholds generated prose even when the response cites a reviewed source", async ({ page }) => {
+test("withholds invented prose even when the response cites a reviewed source", async ({ page }) => {
   const text = "This sentence comes only from the candidate.";
-  await page.route("**/ask", (route) => route.fulfill({ json: { ...askResponse, generation_used: true,
-    answer_mode: "synthesis", segments: [{ ...askResponse.segments[0], text }] } }));
-  await page.goto("/taxa/tyrannosaurus-rex");
-  await page.getByRole("button", { name: /search dinosaurs/i }).click();
-  await page.getByRole("combobox", { name: "Search dinosaurs", exact: true }).fill("T. rex skin");
-  await page.getByRole("button", { name: "Research tools" }).click();
-  await page.getByRole("button", { name: "Ask DinoWiki" }).click();
-  await expect(page.getByRole("status").filter({ hasText: "could not be verified" })).toBeVisible();
-  await expect(page.getByText(text, { exact: true })).toHaveCount(0);
-  await expect(page.getByRole("link", { name: /read cited evidence/i })).toHaveCount(0);
-});
-
-test("searches and asks through the running local Python service", async ({ page }) => {
-  test.skip(process.env.DINOWIKI_LIVE_TEST !== "1", "Requires a running, indexed discovery service.");
-  await page.goto("/taxa/velociraptor-mongoliensis");
-  await page.getByRole("button", { name: /search dinosaurs/i }).click();
-  const input = page.getByRole("combobox", { name: "Search dinosaurs", exact: true });
-  await input.fill("T. rex skin scales");
-  await page.getByRole("button", { name: "Research tools" }).click();
-  await page.getByRole("button", { name: "Search evidence" }).click();
-  await expect(page.getByRole("region", { name: "Evidence results" })).toBeVisible();
-  await expect(page.locator(`a[href="${skinEvidence.href}"]`).first()).toBeVisible();
-  await input.fill("Were tyrannosaur scales preserved everywhere?");
-  await page.getByRole("button", { name: "Ask DinoWiki" }).click();
-  const citations = page.getByRole("region", { name: "Answer from the dossier" });
-  await expect(citations.locator(`a[href="${skinEvidence.href}"]`).first()).toBeVisible();
-  await expect(citations.getByText("Dossier evidence from Tyrannosaurus rex")).toBeVisible();
-  await input.fill("AMNH 2722");
-  await page.getByRole("button", { name: "Search evidence" }).click();
-  const description = page.locator(".discovery-record").filter({ hasText: "Coelophysis bauri" })
-    .filter({ hasText: "Supplementary description · unreviewed" });
-  await expect(description).toContainText("AMNH 2722");
-  await expect(description.getByRole("link", { name: "The Paleobiology Database" })).toHaveAttribute("href", /id=54212&/);
-  await expect(description.getByRole("link", { name: "CC0 1.0" })).toBeVisible();
-  await input.fill("Which species has the type specimen CM 84?");
-  await page.getByRole("button", { name: "Search evidence" }).click();
-  const firstSpecimen = page.getByRole("region", { name: "Evidence results" }).locator(".discovery-record").first();
-  await expect(firstSpecimen).toContainText("Diplodocus carnegii");
-  await expect(firstSpecimen).toContainText("CM 84");
-  await expect(firstSpecimen).toContainText("Supplementary description · unreviewed");
-  await input.fill("How long did it live?");
-  await page.getByRole("button", { name: "Ask DinoWiki" }).click();
-  await expect(page.getByRole("heading", { name: "Insufficient evidence", exact: true })).toBeVisible();
-  await input.fill("What shows that Velociraptor had forearm feathers?");
-  await page.getByRole("button", { name: "Ask DinoWiki" }).click();
-  await expect(citations).toContainText("quill knobs");
-  await expect(citations).toContainText("Pterolestes fenex");
-  const featherCitation = citations.getByRole("link", { name: /read cited evidence: forearm feathers/i }).first();
-  await expect(featherCitation).toHaveAttribute(
-    "href", "/taxa/velociraptor-mongoliensis#claim-velociraptor-forearm-feathers",
-  );
-  await featherCitation.click();
-  await expect(page).toHaveURL(/#claim-velociraptor-forearm-feathers$/);
-  await expect(page.getByRole("heading", { name: "Forearm feathers" })).toBeVisible();
-});
-
-test("shows an unreviewed paper with working attribution and rejects a changed excerpt", async ({ page }) => {
-  test.skip(process.env.DINOWIKI_LIVE_TEST !== "1", "Requires the local paper index.");
-  await page.goto("/taxa/triceratops-horridus");
-  await page.getByRole("button", { name: /search dinosaurs/i }).click();
-  const input = page.getByRole("combobox", { name: "Search dinosaurs", exact: true });
-  await input.fill("Triceratops tooth wear");
-  await page.getByRole("button", { name: "Research tools" }).click();
-  const search = page.getByRole("button", { name: "Search papers" });
-  await search.click();
-  const first = page.getByRole("region", { name: "Paper passages" }).locator(".discovery-record").first();
-  await expect(first).toContainText("Supplementary literature · unreviewed");
-  await expect(first).toContainText(/paragraph \d+ · characters \d+–\d+/);
-  await expect(first.getByRole("heading").getByRole("link")).toHaveAttribute("href", "https://doi.org/10.1126/sciadv.1500055");
-  await expect(first.getByRole("link", { name: "CC BY-NC 4.0" })).toBeVisible();
-  await expect(first.getByRole("link", { name: "Triceratops horridus" })).toHaveAttribute("href", "/taxa/triceratops-horridus");
-  await page.route("**/search/text", async (route) => {
-    const reply = await route.fetch();
-    const body = await reply.json();
-    body.results[0].text += " Altered.";
-    await route.fulfill({ response: reply, json: body });
+  await page.route("**/ask/reader/v2", route => {
+    const response = structuredClone(saved.D17.response);
+    response.parts[0].blocks[0].citation.quote = text;
+    return route.fulfill({ json: { ...response, request_id: route.request().postDataJSON().request_id } });
   });
-  await search.click();
-  await expect(page.getByRole("status").filter({ hasText: /could not be verified/ })).toBeVisible();
-  await expect(page.getByRole("region", { name: "Paper passages" })).toHaveCount(0);
+  await page.goto("/taxa/tyrannosaurus-rex");
+  await page.getByRole("banner").getByRole("button", { name: "Ask DinoWiki" }).click();
+  const dialog = page.getByRole("dialog");
+  await dialog.getByRole("combobox").fill(saved.D17.query);
+  await dialog.getByRole("combobox").press("Enter");
+  await expect(dialog.getByRole("status")).toContainText("could not be verified");
+  await expect(dialog).not.toContainText(text);
+  await expect(dialog.getByRole("link")).toHaveCount(0);
 });
 
-test("answers the Africa question on Enter and opens species questions without a service", async ({ page }) => {
+test("the evidence and paper APIs remain available independently of the dialog", async ({ request }) => {
+  test.skip(process.env.DINOWIKI_LIVE_TEST !== "1", "Requires a running, indexed discovery service.");
+  const service = process.env.NEXT_PUBLIC_DINOWIKI_ML_URL || "http://127.0.0.1:8765";
+  async function search(query: string, papers = false) {
+    const options = papers ? { filters: { record_types: ["passage"] } } : { include_supplementary: true };
+    const response = await request.post(service + "/search/text", { data: { query, mode: "hybrid", top_k: 6, ...options } });
+    expect(response.ok()).toBe(true);
+    return (await response.json()).results;
+  }
+  expect(await search("T. rex skin scales")).toContainEqual(expect.objectContaining({ href: skinEvidence.href }));
+  const answer = await request.post(service + "/ask", { data: { query: "Were tyrannosaur scales preserved everywhere?" } });
+  expect((await answer.json()).evidence).toContainEqual(expect.objectContaining({ href: skinEvidence.href }));
+  expect(await search("AMNH 2722")).toContainEqual(expect.objectContaining({
+    record_type: "description", taxon_name: "Coelophysis bauri", text: expect.stringContaining("AMNH 2722"),
+    provenance: expect.objectContaining({ source_url: expect.stringMatching(/id=54212&/), license: "CC0 1.0" }),
+  }));
+  expect((await search("Which species has the type specimen CM 84?"))[0]).toMatchObject({
+    taxon_name: "Diplodocus carnegii", review_layer: "supplementary", text: expect.stringContaining("CM 84"),
+  });
+  expect((await search("Triceratops tooth wear", true))[0]).toMatchObject({
+    record_type: "passage", href: "/taxa/triceratops-horridus", review_layer: "supplementary",
+    references: [{ url: "https://doi.org/10.1126/sciadv.1500055" }], provenance: { license: "CC BY-NC 4.0" },
+    passage_location: { paragraph: expect.any(Number), char_start: expect.any(Number), char_end: expect.any(Number) },
+  });
+});
+
+test("the mobile size example shows one estimate and opens its source in one tap", async ({ page }) => {
+  test.skip(process.env.DINOWIKI_LIVE_TEST !== "1", "Requires the local reader.");
+  await page.setViewportSize({ width: 375, height: 812 });
+  await page.goto("/");
+  await page.getByRole("banner").getByRole("button", { name: "Ask DinoWiki" }).click();
+  const dialog = page.getByRole("dialog");
+  await dialog.getByRole("button", { name: "How big was T. rex?" }).click();
+  const answer = dialog.getByRole("region", { name: "Dinosaur answers" });
+  await expect(answer.getByRole("heading")).toHaveText(/Tyrannosaurus rex.*Adult length/);
+  expect((await answer.textContent())?.match(/12–13 m/g)).toHaveLength(1);
+  await expect(dialog).not.toContainText(/atlas estimate|study estimate/i);
+  await expect(dialog.getByRole("button", { name: manualTools })).toHaveCount(0);
+  await expect(dialog.locator("details")).toHaveCount(0);
+  const link = dialog.getByRole("link");
+  await expect(link).toHaveText("DinoWiki profile");
+  await expect(link).toBeInViewport();
+  await link.click();
+  await expect(page).toHaveURL(/\/taxa\/tyrannosaurus-rex#measurements$/);
+  await expect(page.locator("#measurements")).toBeInViewport();
+});
+
+test("answers the Africa question on Enter and opens a species record without a service", async ({ page }) => {
   await page.route("**/search/text", route => route.abort());
   await page.route("**/ask", route => route.abort());
   await page.goto("/taxa/tyrannosaurus-rex");
-  await page.getByRole("button", { name: /search dinosaurs/i }).click();
+  await page.getByRole("banner").getByRole("button", { name: "Ask DinoWiki" }).click();
   const input = page.getByRole("combobox", { name: "Search dinosaurs", exact: true });
   await input.fill("which dinos are from africa?");
   await input.press("Enter");
@@ -164,27 +134,24 @@ test("answers the Africa question on Enter and opens species questions without a
   await expect(page.getByRole("button", { name: /search evidence|search views/i })).toHaveCount(0);
   await answers.getByRole("link", { name: "Suchomimus", exact: true }).click();
   await expect(page).toHaveURL(/\/taxa\/suchomimus-tenerensis$/);
-  const faq = page.getByRole("region", { name: "Questions" });
-  await faq.getByText("What did it eat?", { exact: true }).click();
-  await expect(faq.getByText(/It ate fish/)).toBeVisible();
-  await faq.getByText("Where have its fossils been found?", { exact: true }).click();
-  await expect(faq.locator("details[open] li").filter({ hasText: "Gadoufaoua" })).toBeVisible();
-  await expect(faq.getByRole("link", { name: "Fossil record" })).toHaveAttribute("href", /id=571960/);
+  await expect(page.getByRole("heading", { name: "Suchomimus tenerensis", level: 1 })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "References", exact: true })).toBeVisible();
+  await expect(page.locator("#questions")).toHaveCount(0);
 });
 
-test("uses example and Search buttons, handles no matches and shows questions on a reviewed species", async ({ page }) => {
+test("uses Ask DinoWiki from a reviewed species and handles no matches", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "no-preference" });
   await page.route("**/ask/reader**", route => route.abort());
   await page.goto("/taxa/triceratops-horridus");
-  const faq = page.getByRole("region", { name: "Questions" });
-  await faq.getByText("What did it eat?", { exact: true }).click();
-  await expect(faq.getByText("It ate plants.", { exact: false })).toBeVisible();
+  await expect(page.locator("#questions")).toHaveCount(0);
   await page.keyboard.press("/");
-  await page.getByRole("button", { name: "Which dinos are from Africa?" }).click();
+  await expect(page.getByRole("dialog")).not.toHaveCSS("animation-name", "none");
+  await page.getByRole("button", { name: "Which dinosaurs lived in Africa?" }).click();
   const answers = page.getByRole("region", { name: "Dinosaur answers" });
   await expect(answers.getByRole("heading")).toHaveText("3 dinosaurs in this atlas");
   const input = page.getByRole("combobox", { name: "Search dinosaurs", exact: true });
   await input.fill("Which dinos are from Antarctica?");
-  await page.getByRole("button", { name: "Search", exact: true }).click();
+  await page.getByRole("dialog").getByRole("button", { name: "Ask", exact: true }).click();
   await expect(answers.getByRole("heading")).toHaveText("No matching dinosaurs in this atlas");
   await input.fill("When did T. rex live?");
   await input.press("Enter");
@@ -193,16 +160,22 @@ test("uses example and Search buttons, handles no matches and shows questions on
   await input.press("Enter");
   await expect(page.getByRole("status").filter({ hasText: "evidence service is unavailable" })).toBeVisible();
   await expect(answers).toHaveCount(0);
+  await input.fill("What did T. rex eat?");
+  await input.press("Enter");
+  await answers.getByRole("link", { name: "Diet source" }).press("Enter");
+  await expect(page.getByRole("dialog")).toHaveCount(0);
+  await expect(page).toHaveURL(/tyrannosaurus-rex#time-place$/);
+  await expect(page.locator("#time-place")).toBeInViewport();
 });
 
 test("answers an open-ended question from the normal search and leaves gaps visible", async ({ page }) => {
   test.skip(process.env.DINOWIKI_LIVE_TEST !== "1", "Requires the local reader evidence service.");
   await page.goto("/");
-  await page.getByRole("button", { name: "Search dinosaurs" }).click();
+  await page.getByRole("banner").getByRole("button", { name: "Ask DinoWiki" }).click();
   const dialog = page.getByRole("dialog");
   const input = dialog.getByRole("combobox", { name: "Search dinosaurs" });
   await input.fill("Was Velociraptor really covered in feathers?");
-  await dialog.getByRole("button", { name: "Search", exact: true }).click();
+  await dialog.getByRole("button", { name: "Ask", exact: true }).click();
   const results = dialog.getByRole("region", { name: "Dinosaur answers" });
   await expect(results).toContainText("quill knobs");
   await expect(results).toContainText("judging by its relatives");
@@ -236,7 +209,7 @@ test("answers an open-ended question from the normal search and leaves gaps visi
 test("compares two cited specimen measurements and rejects a number outside the cited row", async ({ page }) => {
   test.skip(process.env.DINOWIKI_LIVE_TEST !== "1", "Requires the local paper index.");
   await page.goto("/");
-  await page.getByRole("button", { name: "Search dinosaurs" }).click();
+  await page.getByRole("banner").getByRole("button", { name: "Ask DinoWiki" }).click();
   const dialog = page.getByRole("dialog");
   const input = dialog.getByRole("combobox", { name: "Search dinosaurs" });
   await input.fill("How much shorter was Stan’s femur than Sue’s, in millimeters, in the Tyrannosaurus study?");
@@ -273,7 +246,7 @@ test("compares the widths of both of Sophie’s shinbones at the measured locati
   test.skip(process.env.DINOWIKI_LIVE_TEST !== "1", "Requires the local paper index.");
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto("/");
-  await page.getByRole("button", { name: "Search dinosaurs" }).click();
+  await page.getByRole("banner").getByRole("button", { name: "Ask DinoWiki" }).click();
   const dialog = page.getByRole("dialog");
   const input = dialog.getByRole("combobox", { name: "Search dinosaurs" });
   await input.fill("By how many millimeters was the left shinbone’s midshaft wider than the right in Sophie the Stegosaurus?");
@@ -295,7 +268,7 @@ test("compares the widths of both of Sophie’s shinbones at the measured locati
 test("finds matching dinosaur anatomy and links directly to the fossil claims", async ({ page }) => {
   test.skip(process.env.DINOWIKI_LIVE_TEST !== "1", "Requires the local reader evidence service.");
   await page.goto("/");
-  await page.getByRole("button", { name: "Search dinosaurs" }).click();
+  await page.getByRole("banner").getByRole("button", { name: "Ask DinoWiki" }).click();
   const dialog = page.getByRole("dialog");
   const input = dialog.getByRole("combobox", { name: "Search dinosaurs" });
   const answer = dialog.getByRole("region", { name: "Dinosaur answers" });
@@ -327,7 +300,7 @@ test("finds matching dinosaur anatomy and links directly to the fossil claims", 
 test("combines anatomy claims with fossil sites from the requested place", async ({ page }) => {
   test.skip(process.env.DINOWIKI_LIVE_TEST !== "1", "Requires the local reader evidence service.");
   await page.goto("/");
-  await page.getByRole("button", { name: "Search dinosaurs" }).click();
+  await page.getByRole("banner").getByRole("button", { name: "Ask DinoWiki" }).click();
   const dialog = page.getByRole("dialog");
   const input = dialog.getByRole("combobox", { name: "Search dinosaurs" });
   const answer = dialog.getByRole("region", { name: "Dinosaur answers" });
@@ -365,7 +338,7 @@ test("combines anatomy claims with fossil sites from the requested place", async
 test("combines independently sourced traits, periods, diets and places across different wording", async ({ page }) => {
   test.skip(process.env.DINOWIKI_LIVE_TEST !== "1", "Requires the local reader evidence service.");
   await page.goto("/");
-  await page.getByRole("button", { name: "Search dinosaurs" }).click();
+  await page.getByRole("banner").getByRole("button", { name: "Ask DinoWiki" }).click();
   const dialog = page.getByRole("dialog");
   const input = dialog.getByRole("combobox", { name: "Search dinosaurs" });
   const answer = dialog.getByRole("region", { name: "Dinosaur answers" });

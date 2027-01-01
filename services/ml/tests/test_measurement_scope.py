@@ -267,6 +267,31 @@ def test_unresolved_measurement_never_falls_back_to_a_related_excerpt(route):
 
 
 @pytest.mark.usefixtures("reader_data")
+@pytest.mark.parametrize("route", ["/ask", "/ask/reader/v2"])
+def test_simple_length_returns_one_sourced_estimate(route):
+    client = TestClient(create_app(catalog=True, reader_model=False, dense_loader=lambda _: None))
+    for query, source, bounds in [
+        ("How long was T. rex?", "field", (12, 13)),
+        ("What was the body length of Tyrannosaurus rex?", "field", (12, 13)),
+        ("How long was an adult T. rex?", "field", (12, 13)),
+        ("How long was T. rex in the 2011 study?", "passage", (11, 12)),
+        ("How long was T. rex in the atlas?", "field", (12, 13)),
+    ]:
+        request = {"query": query}
+        if route.endswith("/v2"):
+            request["request_id"] = "one-length"
+        response = client.post(route, json=request)
+        assert response.status_code == 200
+        data = response.json()
+        answer = data["parts"][0]["blocks"][0]["answer"] if route.endswith("v2") else data
+        reading, = answer["measurement"]["values"]
+        item, = answer["evidence"]
+        assert (reading["low"], reading["high"]) == bounds
+        assert reading["evidence_id"] == item["id"]
+        assert item["record_type"] == source
+
+
+@pytest.mark.usefixtures("reader_data")
 def test_a_stage_in_one_comparison_phrase_only_qualifies_its_own_subject():
     client = TestClient(create_app(catalog=True, reader_model=False, dense_loader=lambda _: None))
     query = "Was Giganotosaurus longer than an adult T. rex in the atlas?"

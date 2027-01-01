@@ -1,0 +1,552 @@
+{
+  "tyrannosaurus-rex": [
+    {
+      "id": "realistic-t-rex",
+      "url": "/specimens/tyrannosaurus-rex/realistic-t-rex.glb",
+      "format": "glb",
+      "sha256": "dacabc1a1d8749eceb0caa6157d2416b3b5c2513169f099763c6ea348f60818b",
+      "kind": "Life illustration",
+      "description": "The deep skull and short arms are well documented. The amount of feathering, lip covering and colours are speculative.",
+      "attribution": "Grab3D",
+      "sourceUrl": "https://grab3d.com/models/creatures/realistic-t-rex/",
+      "license": "CC0 1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "downloadUrl": "https://grab3d.com/dl/realistic-t-rex/realistic-t-rex-light.glb",
+      "initialDirection": [
+        0.985,
+        0.09,
+        0.15
+      ],
+      "coveringClaimId": "trex-scaled-skin",
+      "coverage": "whole-body"
+    }
+  ],
+  "triceratops-horridus": [
+    {
+      "id": "sketchfab-87527079",
+      "url": "/specimens/triceratops-horridus/sketchfab-87527079.glb",
+      "format": "glb",
+      "kind": "Life illustration",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "sha256": "b8b007a6f716aa7abf9cd31b45e694814517892aaed88dd2f28d14f51a02a1d9",
+      "sourceUrl": "https://sketchfab.com/3d-models/triceratops-dinosaur-87527079bad44917ab1b98a456b46c7e",
+      "initialDirection": [
+        0.97,
+        0.12,
+        0.22
+      ],
+      "exposure": 1.95,
+      "attribution": "Triceratops dinosaur by wojciechmiedziocha",
+      "description": "Two long brow horns and a short nose horn sit in front of a broad frill. The colours are illustrative.",
+      "coveringClaimId": "triceratops-scaled-skin",
+      "coverage": "whole-body",
+      "modificationSummary": "Scaled and exported as a static GLB."
+    }
+  ],
+  "velociraptor-mongoliensis": [
+    {
+      "id": "grab-velociraptor",
+      "url": "/specimens/velociraptor-mongoliensis/grab-velociraptor.glb",
+      "format": "glb",
+      "sha256": "ecaf56ab65e089165fb2b6a540f5f6119886a47f4290572c604d064127e8bfdb",
+      "kind": "Life illustration",
+      "description": "The forelimbs show long feathers. Their colour and pattern are illustrative.",
+      "attribution": "Grab3D",
+      "sourceUrl": "https://grab3d.com/models/creatures/velociraptor/",
+      "license": "CC0 1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "downloadUrl": "https://grab3d.com/dl/velociraptor/velociraptor-light.glb",
+      "initialDirection": [
+        0.985,
+        0.09,
+        0.15
+      ],
+      "coverage": "whole-body"
+    }
+  ],
+  "spinosaurus-aegyptiacus": [
+    {
+      "id": "sketchfab-4f2332ee",
+      "url": "/specimens/spinosaurus-aegyptiacus/sketchfab-4f2332ee.glb",
+      "format": "glb",
+      "kind": "Life illustration",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "sha256": "acb38a84a90367612cad63e45cfb7fb630e46ab1da2cfc14b6867ee9a9bb97b2",
+      "sourceUrl": "https://sketchfab.com/3d-models/spinosaurus-4f2332ee93874d59a55fb60ed2873ec2",
+      "initialDirection": [
+        0.97,
+        0.12,
+        0.22
+      ],
+      "exposure": 1.95,
+      "attribution": "Spinosaurus by Julian Johnson-Mortimer",
+      "description": "The high sail and narrow jaws are distinctive. The swimming pose, soft tissues and colours are speculative.",
+      "coverage": "whole-body",
+      "modificationSummary": "Scaled and exported as a static GLB. Reduced mesh density and softened surface reflections."
+    }
+  ],
+  "dilophosaurus-wetherilli": [
+    {
+      "id": "sketchfab-d09b3aa8",
+      "url": "/specimens/dilophosaurus-wetherilli/sketchfab-d09b3aa8.glb",
+      "format": "glb",
+      "kind": "Life illustration",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "sha256": "3785d733170c1c3412929689dd00ddd7d1c5f40f2353197930ac91589b5128d7",
+      "sourceUrl": "https://sketchfab.com/3d-models/dilophosaurus-d09b3aa874db4e1cbf29a14797ca351f",
+      "initialDirection": [
+        -0.93,
+        0.12,
+        -0.34
+      ],
+      "exposure": 1.75,
+      "attribution": "Dilophosaurus by Marcel Schanz",
+      "description": "Two thin crests rise lengthwise above the skull. Their outer covering and colour are speculative.",
+      "coverage": "whole-body",
+      "modificationSummary": "Scaled and exported as a static GLB."
+    }
+  ],
+  "allosaurus-fragilis": [
+    {
+      "id": "sketchfab-fc2918c4",
+      "url": "/specimens/allosaurus-fragilis/sketchfab-fc2918c4.glb",
+      "format": "glb",
+      "kind": "Life illustration",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "sha256": "cca568c5f441984a5d501ec01ac70d113c876a00d2183c552fff2dc157683573",
+      "sourceUrl": "https://sketchfab.com/3d-models/allosaurus-fc2918c4ed474b99b8d61c73879c195c",
+      "initialDirection": [
+        0.831,
+        0.115,
+        0.544
+      ],
+      "exposure": 1.55,
+      "attribution": "Allosaurus by FunkoDrunko",
+      "description": "Look for the low crests above the eyes and three fingers on each hand. Colour and facial tissue are inferred.",
+      "coverage": "whole-body",
+      "modificationSummary": "Scaled and exported as a static GLB. Removed the studio floor, reduced mesh density and corrected the upside-down orientation."
+    }
+  ],
+  "stegosaurus-stenops": [
+    {
+      "id": "grab-stegosaurus",
+      "url": "/specimens/stegosaurus-stenops/grab-stegosaurus.glb",
+      "format": "glb",
+      "sha256": "5bde9d67b61dc8d34ce56cb312d055f6bf2c6ca03afdcb5a03afc688d9708d7d",
+      "kind": "Life illustration",
+      "description": "Look for the plates along the back and the four tail spikes. The colours are speculative.",
+      "attribution": "Grab3D",
+      "sourceUrl": "https://grab3d.com/models/creatures/stegosaurus/",
+      "license": "CC0 1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "downloadUrl": "https://grab3d.com/dl/stegosaurus/stegosaurus-light.glb",
+      "initialDirection": [
+        0.985,
+        0.09,
+        0.15
+      ],
+      "coverage": "whole-body"
+    }
+  ],
+  "ankylosaurus-magniventris": [
+    {
+      "id": "sketchfab-55b9adcb",
+      "url": "/specimens/ankylosaurus-magniventris/sketchfab-55b9adcb.glb",
+      "format": "glb",
+      "kind": "Life illustration",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "sha256": "75ec941a26b2637d5b42a9e7ac9399c968c345eadf33e22cc0fca681a650ab65",
+      "sourceUrl": "https://sketchfab.com/3d-models/dino-ankylosaurus-55b9adcbcf7846e8a833bfc77eaf3d3f",
+      "initialDirection": [
+        0.97,
+        0.12,
+        0.22
+      ],
+      "exposure": 2.05,
+      "attribution": "Dino - Ankylosaurus by pikabobalex",
+      "description": "A broad back carries rows of armour. Look for the blunt club at the end of the tail. Its colours are speculative.",
+      "coverage": "whole-body",
+      "modificationSummary": "Scaled and exported as a static GLB."
+    }
+  ],
+  "parasaurolophus-walkeri": [
+    {
+      "id": "sketchfab-0f25fa4a",
+      "url": "/specimens/parasaurolophus-walkeri/sketchfab-0f25fa4a.glb",
+      "format": "glb",
+      "kind": "Life illustration",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "sha256": "c62a082a3be38484d7081cf334ef46d48d026e1f9307be68b38977603d09abe0",
+      "sourceUrl": "https://sketchfab.com/3d-models/parasaurolophus-0f25fa4a55ba48c88adef066161f5e83",
+      "initialDirection": [
+        0.32,
+        0.11,
+        -0.94
+      ],
+      "exposure": 1.1,
+      "attribution": "Parasaurolophus by htqj寒潭秋镜",
+      "description": "The hollow crest extends back over the neck. Its colour and the pattern on the flanks are speculative.",
+      "coverage": "whole-body",
+      "modificationSummary": "Scaled and exported as a static GLB. Baked the posed mesh and removed detached geometry."
+    }
+  ],
+  "brachiosaurus-altithorax": [
+    {
+      "id": "sketchfab-0846c18d",
+      "url": "/specimens/brachiosaurus-altithorax/sketchfab-0846c18d.glb",
+      "format": "glb",
+      "sha256": "1465aaba336bafcf9764fc82d2d7131bfc24f4bf7647315e4ca1c8e6f5b132df",
+      "kind": "Life illustration",
+      "description": "Long forelimbs lift the shoulders above the hips. The neck pose and markings are illustrative.",
+      "attribution": "Brachiosaurus realistic by Nazar Striletskyj",
+      "sourceUrl": "https://sketchfab.com/3d-models/brachiosaurus-realistic-0846c18d1b0e4fdfba4e9c528ae5ecac",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "initialDirection": [
+        0.97,
+        0.12,
+        0.22
+      ],
+      "coverage": "whole-body",
+      "exposure": 1.65,
+      "modificationSummary": "Scaled and exported as a static GLB. Joined mesh sections and simplified the surface."
+    }
+  ],
+  "microraptor-gui": [
+    {
+      "id": "life-microraptor",
+      "url": "/specimens/microraptor-gui/life-microraptor.glb",
+      "format": "glb",
+      "kind": "Life illustration",
+      "license": "CC0 1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "sha256": "78eaf9ac484c396da4f635b3e1ec9e6887f27c13b740baa5a51576f610440e75",
+      "sourceUrl": "https://mint.gg/free-3d-models/microraptor",
+      "downloadUrl": "https://cdn.mint.gg/owned-artifacts/160478808fb3fe087b58237a7a38030679627356b4b01cb1d04f5e0e4fd11154",
+      "initialDirection": [
+        -0.21,
+        0.94,
+        0.36
+      ],
+      "exposure": 1.9,
+      "attribution": "Mint · AI-generated with Mint Modeler",
+      "description": "Long feathers cover both the arms and legs. Fossil pigment structures suggest dark, iridescent plumage. The flight pose is inferred.",
+      "coveringClaimId": "microraptor-feathers",
+      "coverage": "whole-body"
+    }
+  ],
+  "archaeopteryx-lithographica": [
+    {
+      "id": "life-archaeopteryx",
+      "url": "/specimens/archaeopteryx-lithographica/life-archaeopteryx.glb",
+      "format": "glb",
+      "kind": "Life illustration",
+      "license": "CC0 1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "sha256": "3bf5b7f820bba207aecfc0c82e2cee9eb625a9595a3c5d54f7d71c8c112362eb",
+      "sourceUrl": "https://mint.gg/free-3d-models/archaeopteryx",
+      "downloadUrl": "https://cdn.mint.gg/owned-artifacts/4cd237bc216a2239d4b187576933e3afda47e12f9229f7f10954593ce26911f5",
+      "initialDirection": [
+        -0.45,
+        0.3,
+        0.83
+      ],
+      "exposure": 1.75,
+      "attribution": "Mint · AI-generated with Mint Modeler",
+      "description": "Feathered wings retain separate clawed fingers. Feathers also line the long bony tail. The colours are illustrative.",
+      "coverage": "whole-body"
+    }
+  ],
+  "deinocheirus-mirificus": [
+    {
+      "id": "sketchfab-893d4de0",
+      "url": "/specimens/deinocheirus-mirificus/sketchfab-893d4de0.glb",
+      "format": "glb",
+      "kind": "Life illustration",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "sha256": "13c97794c73ac00f542edd08123fe3d2502c640342420d247e3197aee6f67e68",
+      "sourceUrl": "https://sketchfab.com/3d-models/deinocheirus-893d4de08a9e4788938d370b8ad72c17",
+      "initialDirection": [
+        0.97,
+        0.12,
+        0.22
+      ],
+      "exposure": 1.8,
+      "attribution": "Deinocheirus by Julian Johnson-Mortimer",
+      "description": "A broad bill, long arms and raised back give this animal its distinctive profile. The soft tissues over the tall spines are speculative.",
+      "coverage": "whole-body",
+      "modificationSummary": "Scaled and exported as a static GLB. Reduced mesh density and softened surface reflections."
+    }
+  ],
+  "gallimimus-bullatus": [
+    {
+      "id": "sketchfab-3694e470",
+      "url": "/specimens/gallimimus-bullatus/sketchfab-3694e470.glb",
+      "format": "glb",
+      "kind": "Life illustration",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "sha256": "f13fa95d4f055d20a8cbea26a10134b46223bad2513e205b05aedff8d75f3c13",
+      "sourceUrl": "https://sketchfab.com/3d-models/gallimimus-3694e4706ca844549ce9a6d57c555091",
+      "initialDirection": [
+        0.38,
+        0.12,
+        -0.92
+      ],
+      "exposure": 1.5,
+      "attribution": "Gallimimus by htqj寒潭秋镜",
+      "description": "A small, toothless head and long legs give Gallimimus its ostrich-like profile. The skin and the extent of feathering are uncertain.",
+      "coverage": "whole-body",
+      "modificationSummary": "Scaled and exported as a static GLB. Baked the posed mesh to preserve the limbs."
+    }
+  ],
+  "giganotosaurus-carolinii": [
+    {
+      "id": "sketchfab-271ae811",
+      "url": "/specimens/giganotosaurus-carolinii/sketchfab-271ae811.glb",
+      "format": "glb",
+      "kind": "Life illustration",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "sha256": "f32234706b01bfb711edcb08f99bfc10a23a8c2bf0863984bee0fc2a6ddfe48c",
+      "sourceUrl": "https://sketchfab.com/3d-models/self-made-giganotosaurus-271ae8117ee543e4a3e73abb6acd1758",
+      "initialDirection": [
+        0.825,
+        0.115,
+        0.553
+      ],
+      "exposure": 1.6,
+      "attribution": "Self-made Giganotosaurus by htqj寒潭秋镜",
+      "description": "Long jaws held blade-shaped teeth. Colours and the covering around the mouth are inferred.",
+      "coverage": "whole-body",
+      "modificationSummary": "Scaled and exported as a static GLB."
+    }
+  ],
+  "pachycephalosaurus-wyomingensis": [
+    {
+      "id": "sketchfab-74034987",
+      "url": "/specimens/pachycephalosaurus-wyomingensis/sketchfab-74034987.glb",
+      "format": "glb",
+      "kind": "Life illustration",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "sha256": "fbe7a17f748e242966bf5577f895e07c2f45f841dd0e33222b6aba8cf7a8c677",
+      "sourceUrl": "https://sketchfab.com/3d-models/pachycephalosaurus-animation-740349873ae244ef8a19155b525d9193",
+      "initialDirection": [
+        0.93,
+        0.12,
+        0.345
+      ],
+      "exposure": 1.5,
+      "attribution": "Pachycephalosaurus_animation by seirogan",
+      "description": "Small bony bumps surround the thick skull dome. The outer covering and colours are uncertain.",
+      "coverage": "whole-body",
+      "modificationSummary": "Scaled and exported as a static GLB. Reduced mesh density and corrected the upright orientation."
+    }
+  ],
+  "acrocanthosaurus-atokensis": [
+    {
+      "id": "sketchfab-06b1114b",
+      "url": "/specimens/acrocanthosaurus-atokensis/sketchfab-06b1114b.glb",
+      "format": "glb",
+      "kind": "Life illustration",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "sha256": "b6f71819cf4634e2ffe3f5422891817340dc35eabea1c4b382a85e08d4cc7057",
+      "sourceUrl": "https://sketchfab.com/3d-models/acrocanthosaurus-06b1114bc5d747aca2664c69444831c8",
+      "initialDirection": [
+        0.869,
+        0.105,
+        0.484
+      ],
+      "exposure": 2.18,
+      "attribution": "Acrocanthosaurus by Julian Johnson-Mortimer",
+      "description": "Tall vertebral spines give the neck, back and base of the tail a raised profile. The soft tissue over them is inferred.",
+      "coverage": "whole-body",
+      "modificationSummary": "Scaled and exported as a static GLB. Joined mesh sections, simplified the surface and softened reflections."
+    }
+  ],
+  "brontosaurus-excelsus": [
+    {
+      "id": "sketchfab-d6f0c594",
+      "url": "/specimens/brontosaurus-excelsus/sketchfab-d6f0c594.glb",
+      "format": "glb",
+      "kind": "Life illustration",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "sha256": "78454cb720fd0883289a217a8512bafb2859623be3c1da9dad946ea98699bf1b",
+      "sourceUrl": "https://sketchfab.com/3d-models/brontosaurus-d6f0c59430c346c6adcfb07fb5424756",
+      "initialDirection": [
+        0.97,
+        0.12,
+        0.22
+      ],
+      "exposure": 1.85,
+      "attribution": "Brontosaurus by PAndras",
+      "description": "The long neck and tapering tail balance a deep trunk. The pose and colours are illustrative.",
+      "coverage": "whole-body",
+      "modificationSummary": "Scaled and exported as a static GLB. Removed the backdrop and plants and simplified the mesh."
+    }
+  ],
+  "carnotaurus-sastrei": [
+    {
+      "id": "sketchfab-548c9a05",
+      "url": "/specimens/carnotaurus-sastrei/sketchfab-548c9a05.glb",
+      "format": "glb",
+      "kind": "Life illustration",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "sha256": "6be872f92208f8cde41608895908129b86b621b2ff54b099695710308d22e1ba",
+      "sourceUrl": "https://sketchfab.com/3d-models/carnotaurus-dinosaur-548c9a0575b14deaae1f12ca9a6c31ca",
+      "initialDirection": [
+        0.96,
+        0.13,
+        0.26
+      ],
+      "exposure": 1.6,
+      "attribution": "CARNOTAURUS DİNOSAUR by Cenker Turhan",
+      "description": "The short skull has a horn above each eye. The arms are unusually small, even for a large predator. Markings are speculative.",
+      "coverage": "whole-body",
+      "modificationSummary": "Removed the rock, simplified the mesh, resized textures and scaled the model for a static GLB."
+    }
+  ],
+  "diplodocus-carnegii": [
+    {
+      "id": "sketchfab-01e88bce",
+      "url": "/specimens/diplodocus-carnegii/sketchfab-01e88bce.glb",
+      "format": "glb",
+      "kind": "Life illustration",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "sha256": "604cb7069e46040c5812419c8bc2f5304d172367707442d5091ef93d7d5825d2",
+      "sourceUrl": "https://sketchfab.com/3d-models/diplodocus-1-01e88bcef1b94f14a80d7123243eb1a0",
+      "initialDirection": [
+        0.844,
+        0.11,
+        0.525
+      ],
+      "exposure": 1.65,
+      "attribution": "Diplodocus 1 by Modbuff",
+      "description": "The low, elongated neck balances an exceptionally long, whip-like tail. The precise curve of both is speculative.",
+      "coverage": "whole-body",
+      "modificationSummary": "Scaled and exported as a static GLB."
+    }
+  ],
+  "apatosaurus-ajax": [
+    {
+      "id": "sketchfab-5c307072",
+      "url": "/specimens/apatosaurus-ajax/sketchfab-5c307072.glb",
+      "format": "glb",
+      "kind": "Life illustration",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "sha256": "075417e722df65509a29ed0895bfd9f45e15315b276404e7d409c16ec7955805",
+      "sourceUrl": "https://sketchfab.com/3d-models/apatosaurus-1-5c307072280948f88579690223b7b531",
+      "initialDirection": [
+        0.844,
+        0.105,
+        0.526
+      ],
+      "exposure": 1.27,
+      "attribution": "Apatosaurus 1 by Modbuff",
+      "description": "The robust neck and very long, tapering tail are shown in one possible posture. The pattern is inferred.",
+      "coverage": "whole-body",
+      "modificationSummary": "Scaled and exported as a static GLB."
+    }
+  ],
+  "ceratosaurus-nasicornis": [
+    {
+      "id": "sketchfab-b6b3788b",
+      "url": "/specimens/ceratosaurus-nasicornis/sketchfab-b6b3788b.glb",
+      "format": "glb",
+      "kind": "Life illustration",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "sha256": "86cf2c9fb1b4264f482c28290da8656f3f3f27d773ead09ff458dca2b55c75ef",
+      "sourceUrl": "https://sketchfab.com/3d-models/ceratosaurus-b6b3788bea7741aaa8961ff2e1941c39",
+      "initialDirection": [
+        -0.812,
+        0.12,
+        -0.575
+      ],
+      "exposure": 1.85,
+      "attribution": "Ceratosaurus by Gigan_FK",
+      "description": "A small nasal horn rises in front of the eye ridges. The form of its outer sheath is uncertain.",
+      "coverage": "whole-body",
+      "modificationSummary": "Scaled and exported as a static GLB."
+    }
+  ],
+  "suchomimus-tenerensis": [
+    {
+      "id": "sketchfab-8e99b397",
+      "url": "/specimens/suchomimus-tenerensis/sketchfab-8e99b397.glb",
+      "format": "glb",
+      "kind": "Life illustration",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "sha256": "1030bcef40c764662f794dba35e5c3f7d9a7cfdcad6a2f667ad271c172f37e2b",
+      "sourceUrl": "https://sketchfab.com/3d-models/suchomimus-8e99b397220240e497261de07a5b250c",
+      "initialDirection": [
+        0.869,
+        0.09,
+        0.487
+      ],
+      "exposure": 1.5,
+      "attribution": "Suchomimus by budiastuti1271",
+      "description": "The long, narrow jaws and enlarged thumb claws are characteristic. The markings and skin colours are speculative.",
+      "coverage": "whole-body",
+      "modificationSummary": "Scaled and exported as a static GLB."
+    }
+  ],
+  "amargasaurus-cazaui": [
+    {
+      "id": "life-amargasaurus",
+      "url": "/specimens/amargasaurus-cazaui/life-amargasaurus.glb",
+      "format": "glb",
+      "kind": "Life illustration",
+      "license": "CC0 1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "sha256": "ea83b3bb3bdccedd259c00bfd0a0b9ba845bbd9e47d19a0661bbb5e7196c0167",
+      "sourceUrl": "https://mint.gg/free-3d-models/amargasaurus-dinosaur",
+      "downloadUrl": "https://cdn.mint.gg/owned-artifacts/87255f942b4a4e2451d79aefa730f9e2b0cde9059de6dbfd6439e0d41ba63961",
+      "initialDirection": [
+        -0.437,
+        0.04,
+        0.898
+      ],
+      "exposure": 1.75,
+      "attribution": "Mint · AI-generated with Mint Modeler",
+      "description": "Paired spines rise along the neck and shoulders. The shape of the tissue around these bones is uncertain.",
+      "coverage": "whole-body"
+    }
+  ],
+  "styracosaurus-albertensis": [
+    {
+      "id": "sketchfab-a8e6f7b5",
+      "url": "/specimens/styracosaurus-albertensis/sketchfab-a8e6f7b5.glb",
+      "format": "glb",
+      "kind": "Life illustration",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "sha256": "97577370cbafcaae9f887157a67aef6e15172e8e218eb6b57a7d25c8488e8d6b",
+      "sourceUrl": "https://sketchfab.com/3d-models/styracosaurus-a8e6f7b53c994f0081c8c78c19ef9ee7",
+      "initialDirection": [
+        0.843,
+        0.095,
+        0.53
+      ],
+      "exposure": 1.52,
+      "attribution": "Styracosaurus by Modbuff",
+      "description": "A long nasal horn and spikes around the frill frame the head. The colours and keratin sheaths are inferred.",
+      "coverage": "whole-body",
+      "modificationSummary": "Scaled the model, resized the texture and exported a static GLB."
+    }
+  ]
+}

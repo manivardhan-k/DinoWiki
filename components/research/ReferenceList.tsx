@@ -1,10 +1,11 @@
 import type { ReferenceRecord } from "../../lib/content/schemas";
 
-function shortAuthor(reference: ReferenceRecord): string {
+export function referenceLabel(reference: ReferenceRecord): string {
   const firstAuthor = reference.authors[0];
   const words = firstAuthor.trim().split(/\s+/);
   const surname = words.at(-1) ?? firstAuthor;
-  return reference.authors.length > 1 ? `${surname} et al.` : firstAuthor;
+  const author = reference.authors.length > 1 ? `${surname} et al.` : firstAuthor;
+  return reference.year === null ? author : `${author} (${reference.year})`;
 }
 
 export function ReferenceList({ references }: { references: ReferenceRecord[] }) {
@@ -18,7 +19,7 @@ export function ReferenceList({ references }: { references: ReferenceRecord[] })
             rel="noreferrer"
             target="_blank"
           >
-            <strong>{shortAuthor(reference)}{reference.year === null ? "" : ` (${reference.year})`}</strong>
+            <strong>{referenceLabel(reference)}</strong>
             <span>{reference.title}</span>
           </a>
           {reference.doi ? <small>DOI {reference.doi}</small> : null}

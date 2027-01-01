@@ -74,7 +74,10 @@ describe("SearchDialog", () => {
     expect(result).toHaveTextContent(/couldn’t.*color were its eyes/i);
     expect(screen.getAllByText(skinEvidence.text)).toHaveLength(1);
     expect(result.querySelectorAll("a[href]")).toHaveLength(1);
-    expect(request).toHaveBeenCalledTimes(1);
+    expect(request).toHaveBeenCalledTimes(2);
+    expect(request).toHaveBeenLastCalledWith(expect.stringMatching(/\/research\/ask$/), expect.objectContaining({
+      body: JSON.stringify({ query: "What color were its eyes", subject: "tyrannosaurus-rex" }),
+    }));
   });
 
   it("keeps independently sourced parts and says which part lacks evidence", async () => {
@@ -94,7 +97,10 @@ describe("SearchDialog", () => {
     expect(request).toHaveBeenCalledWith(expect.stringMatching(/\/ask\/reader\/v2$/), expect.objectContaining({
       body: JSON.stringify({ query: "What did Diplodocus eat, and what color were its eggs?", request_id: "r-1" }),
     }));
-    expect(request).toHaveBeenCalledTimes(1);
+    expect(request).toHaveBeenCalledTimes(2);
+    expect(request).toHaveBeenLastCalledWith(expect.stringMatching(/\/research\/ask$/), expect.objectContaining({
+      body: JSON.stringify({ query: "what color were its eggs", subject: "diplodocus-carnegii" }),
+    }));
   });
 
   it("keeps the fossil site if the other source is unavailable or belongs to a different animal", async () => {
@@ -252,6 +258,46 @@ describe("SearchDialog", () => {
     }));
     await user.keyboard("{Escape}");
     expect(onOpenChange).toHaveBeenCalledWith(false);
+  });
+
+  it("asks before researching a name and links the resulting local page", async () => {
+    const request = vi.fn(async (_url: string, init?: RequestInit) => init?.method === "POST"
+      ? Response.json({ status: "saved", slug: "irritator-challengeri" })
+      : Response.json([]));
+    vi.stubGlobal("fetch", request);
+    const user = userEvent.setup();
+    render(<SearchDialog taxa={listTaxa()} open onOpenChange={() => {}} />);
+    const input = screen.getByRole("combobox");
+    await user.type(input, "irritator challengeri{Enter}");
+    await user.click(await screen.findByRole("button", { name: "Not now" }));
+    expect(request.mock.calls.filter(([, init]) => init?.method === "POST")).toHaveLength(0);
+    await user.clear(input);
+    await user.type(input, "Irritator challengeri{Enter}");
+    await user.click(await screen.findByRole("button", { name: "Research dinosaur" }));
+    expect(await screen.findByRole("link", { name: /View Irritator challengeri/ })).toHaveAttribute("href", "/research/irritator-challengeri");
+    const writes = request.mock.calls.filter(([, init]) => init?.method === "POST");
+    expect(writes).toHaveLength(1);
+    expect(writes[0][0]).toMatch(/\/research\/pages$/);
+    expect(JSON.parse(String(writes[0][1]?.body))).toEqual({ name: "Irritator challengeri", confirmed: true });
+  });
+
+  it("replaces a local gap with one public source and never automatically creates a page", async () => {
+    const span = "What did Irritator eat";
+    const request = vi.fn(async (url: string) => url.endsWith("/research/ask")
+      ? Response.json({ status: "answered", cached: false, page: null, can_create: true,
+        evidence: { subject: "Irritator", accessed: "2026-12-31", body: "carnivorous", kind: "Diet",
+          source: "Natural History Museum, London", url: "https://www.nhm.ac.uk/discover/dino-directory/irritator.html",
+          credit: "Dino Directory" } })
+      : readerFixture([{ id: "p1", question_span: span, topic: "diet", subjects: [],
+        status: "missing", gap_code: "no_relevant_source", blocks: [] }]));
+    vi.stubGlobal("fetch", request);
+    render(<SearchDialog taxa={listTaxa()} open onOpenChange={() => {}} />, { reactStrictMode: true });
+    await userEvent.setup().type(screen.getByRole("combobox"), span + "?{Enter}");
+    expect(await screen.findByText(/carnivorous/)).toBeVisible();
+    expect(screen.getByRole("link", { name: /Natural History Museum/ })).toHaveAttribute("href",
+      "https://www.nhm.ac.uk/discover/dino-directory/irritator.html");
+    expect(screen.queryByText(/couldn’t find a source/)).toBeNull();
+    expect(request.mock.calls.map(([url]) => new URL(url).pathname)).toEqual(["/ask/reader/v2", "/research/ask"]);
   });
 
   it("does not render the dialog when closed", () => {

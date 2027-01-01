@@ -1,7 +1,6 @@
 export interface ViewerCapabilities {
   hasReviewedExterior: boolean;
   canShowSkeleton: boolean;
-  canExploreEvidenceSkeleton: boolean;
   canChangeColor: boolean;
   hasHotspots: boolean;
 }
@@ -23,6 +22,7 @@ export interface ViewerRuntime {
   setAutoRotate(enabled: boolean): void;
   setVariant(variantId: string): Promise<void>;
   setSkeletonVisible(visible: boolean): Promise<void>;
+  setPointCloud(enabled: boolean): void;
   resetCamera(): void;
   dispose(): void;
 }

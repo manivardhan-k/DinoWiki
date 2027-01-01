@@ -3,12 +3,41 @@ import taxonIndex from "../../data/taxa/index.json";
 import trexRecord from "../../data/taxa/records/tyrannosaurus-rex.json";
 import references from "../../data/references/references.json";
 import {
+  assetManifestSchema,
   evidenceClaimSchema,
   referenceRecordSchema,
   searchTaxonSchema,
   taxonRecordSchema,
 } from "../../lib/content/schemas";
 import { makeAssetFile, makeValidTaxonRecord } from "../fixtures/taxa";
+
+describe("curated models", () => {
+  const assets = makeValidTaxonRecord().assets;
+  const life = {
+    ...makeAssetFile(), kind: "Life illustration", coverage: "whole-body",
+    description: "Full body", licenseUrl: "https://creativecommons.org/publicdomain/zero/1.0/",
+    downloadUrl: "https://example.org/body.glb",
+  };
+  const skeleton = { ...life, id: "skeleton", kind: "Skeletal reconstruction" };
+  const accepts = (models: unknown[]) => assetManifestSchema.safeParse({ ...assets, models }).success;
+
+  it("allows a complete skeleton only after the living animal", () => {
+    expect(accepts([])).toBe(true);
+    expect(accepts([life])).toBe(true);
+    expect(accepts([life, skeleton])).toBe(true);
+    expect(accepts([skeleton])).toBe(false);
+    expect(accepts([skeleton, life])).toBe(false);
+    expect(accepts([life, life])).toBe(false);
+  });
+
+  it("excludes fossil fragments and casts even when a skin model is available", () => {
+    expect(accepts([{ ...life, coverage: "partial" }])).toBe(false);
+    expect(accepts([life, { ...skeleton, coverage: "partial" }])).toBe(false);
+    for (const kind of ["Fossil scan", "Fossil cast", "Mounted skeleton"]) {
+      expect(accepts([life, { ...skeleton, kind }]), kind).toBe(false);
+    }
+  });
+});
 
 describe("evidenceClaimSchema", () => {
   it("rejects an unclassified reconstruction claim", () => {

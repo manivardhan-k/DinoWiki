@@ -6,8 +6,8 @@
       "version": "reader.v2",
       "request_id": "D14",
       "versions": {
-        "atlas": "2dfebd93c997c6ffb9808116e6f4b3b82049c28c841365a055b75618d9d4f511",
-        "facts": "4309d740f408424fc297c10472a3a99d57da5220cab5fba2a0bb3830e8162f38",
+        "atlas": "8c4eeafbbd0d8f51bbbc37a66b8ac2615d1f594e5441d969aaa3bafd86c7f16a",
+        "facts": "3d8e3b48dc3b6c082396b9208e096242d54bec6cd9af63dfcd661f877900f9f5",
         "literature": null
       },
       "outcome": "complete",
@@ -50,12 +50,12 @@
                   ],
                   "feature_citations": [
                     {
-                      "evidence_id": "claim:stegosaurus-stenops:stegosaurus-tail:1.0.0",
+                      "evidence_id": "claim:stegosaurus-stenops:stegosaurus-tail:1.0.1",
                       "field": "text",
                       "quote": "The end of the tail bore two pairs of large pointed bony spikes."
                     },
                     {
-                      "evidence_id": "claim:stegosaurus-stenops:stegosaurus-tail:1.0.0",
+                      "evidence_id": "claim:stegosaurus-stenops:stegosaurus-tail:1.0.1",
                       "field": "competing_interpretation",
                       "quote": "The bones establish the shape and approximate position. The length of any external sheath is uncertain."
                     }
@@ -68,7 +68,7 @@
       ],
       "evidence": [
         {
-          "id": "claim:stegosaurus-stenops:stegosaurus-tail:1.0.0",
+          "id": "claim:stegosaurus-stenops:stegosaurus-tail:1.0.1",
           "record_type": "claim",
           "taxon_slug": "stegosaurus-stenops",
           "taxon_name": "Stegosaurus stenops",
@@ -76,7 +76,7 @@
           "text": "The end of the tail bore two pairs of large pointed bony spikes.",
           "href": "/taxa/stegosaurus-stenops#claim-stegosaurus-tail",
           "review_layer": "reviewed_dossier",
-          "record_version": "1.0.0",
+          "record_version": "1.0.1",
           "locator": "stegosaurus-tail",
           "evidence_class": "direct",
           "confidence": "high",
@@ -103,7 +103,7 @@
       "version": "reader.v2",
       "request_id": "D17",
       "versions": {
-        "atlas": "2dfebd93c997c6ffb9808116e6f4b3b82049c28c841365a055b75618d9d4f511",
+        "atlas": "8c4eeafbbd0d8f51bbbc37a66b8ac2615d1f594e5441d969aaa3bafd86c7f16a",
         "facts": null,
         "literature": null
       },
@@ -222,7 +222,7 @@
       "version": "reader.v2",
       "request_id": "D21",
       "versions": {
-        "atlas": "2dfebd93c997c6ffb9808116e6f4b3b82049c28c841365a055b75618d9d4f511",
+        "atlas": "8c4eeafbbd0d8f51bbbc37a66b8ac2615d1f594e5441d969aaa3bafd86c7f16a",
         "facts": null,
         "literature": "ea1cdfce9f40e02eb0046b40f8e493c734a931bf5c848379c7b1db8691d96d59"
       },
@@ -328,7 +328,7 @@
       "version": "reader.v2",
       "request_id": "D23",
       "versions": {
-        "atlas": "2dfebd93c997c6ffb9808116e6f4b3b82049c28c841365a055b75618d9d4f511",
+        "atlas": "8c4eeafbbd0d8f51bbbc37a66b8ac2615d1f594e5441d969aaa3bafd86c7f16a",
         "facts": null,
         "literature": "ea1cdfce9f40e02eb0046b40f8e493c734a931bf5c848379c7b1db8691d96d59"
       },
@@ -486,8 +486,8 @@
       "version": "reader.v2",
       "request_id": "D26",
       "versions": {
-        "atlas": "2dfebd93c997c6ffb9808116e6f4b3b82049c28c841365a055b75618d9d4f511",
-        "facts": "4309d740f408424fc297c10472a3a99d57da5220cab5fba2a0bb3830e8162f38",
+        "atlas": "8c4eeafbbd0d8f51bbbc37a66b8ac2615d1f594e5441d969aaa3bafd86c7f16a",
+        "facts": "3d8e3b48dc3b6c082396b9208e096242d54bec6cd9af63dfcd661f877900f9f5",
         "literature": null
       },
       "outcome": "partial",

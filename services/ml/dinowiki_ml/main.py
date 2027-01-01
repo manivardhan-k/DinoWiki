@@ -21,6 +21,7 @@ from .reader_check import checked_prose
 from .reader_facts import FactsUnavailable, load_reader_facts
 from .reader_model import ReaderModel, probe_model
 from .reader_v2 import ReaderInputs
+from .research import research_routes
 from .retrieval import BM25, JoinedDense, aggregate, ranked
 from .supplements import search_manifest
 from .visual_api import image_routes, visual_health
@@ -37,6 +38,8 @@ def create_app(root: Path | None = None, target: Path | None = None, *, catalog:
     target = target or (CATALOG_INDEX if catalog else INDEX)
     app = FastAPI(title="DinoWiki local discovery", version="0.1.0")
     app.include_router(image_routes(workspace, target.parent))
+    if catalog:
+        app.include_router(research_routes(workspace, target.parent))
     origins = [f"http://{host}:{port}" for host in ("localhost", "127.0.0.1") for port in (3000, 4173, 4175)]
     app.add_middleware(CORSMiddleware, allow_origins=origins, allow_methods=["GET", "POST"],
                        allow_headers=["Content-Type"])

@@ -55,7 +55,7 @@ export function createViewerRuntime(
   renderer.toneMappingExposure = options.exposure ?? 1.05;
 
   const scene = new THREE.Scene();
-  const camera = new THREE.PerspectiveCamera(35, 1, 0.01, 1_000);
+  const camera = new THREE.PerspectiveCamera(options.fitToShape ? 24 : 35, 1, 0.01, 1_000);
   const displayCamera = camera.clone();
   const homePosition = new THREE.Vector3(4.8, 2.1, 7.4);
   const homeDirection = new THREE.Vector3(...(options.initialDirection ?? [0.55, 0.22, 0.85]));
@@ -136,6 +136,72 @@ export function createViewerRuntime(
       : fitDistanceForSphere(radius, camera.fov, aspect);
   }
   let exterior: THREE.Object3D | null = null;
+  let dots: THREE.Points<THREE.BufferGeometry, THREE.ShaderMaterial> | null = null;
+  let plotting = false;
+
+  function clearPoints() {
+    if (!dots) return;
+    scene.remove(dots);
+    dots.geometry.dispose();
+    dots.material.dispose();
+    dots = null;
+  }
+
+  function setPointCloud(enabled: boolean) {
+    plotting = enabled;
+    if (!exterior) return;
+    if (enabled && !dots) {
+      // Sample the current model in the same centered coordinate system as the camera.
+      exterior.updateMatrixWorld(true);
+      const meshes: THREE.Mesh[] = [];
+      let total = 0;
+      exterior.traverse(node => {
+        if (node instanceof THREE.Mesh && node.geometry.attributes.position) {
+          meshes.push(node);
+          total += node.geometry.attributes.position.count;
+        }
+      });
+      const stride = Math.max(1, Math.ceil(total / 28000));
+      const points: number[] = [];
+      const v = new THREE.Vector3();
+      for (const mesh of meshes) {
+        const position = mesh.geometry.attributes.position;
+        for (let i = 0; i < position.count; i += stride) {
+          v.fromBufferAttribute(position, i).applyMatrix4(mesh.matrixWorld);
+          points.push(v.x, v.y, v.z);
+        }
+      }
+      const geometry = new THREE.BufferGeometry();
+      geometry.setAttribute("position", new THREE.Float32BufferAttribute(points, 3));
+      const material = new THREE.ShaderMaterial({
+        uniforms: {
+          size: { value: 1.95 * renderer.getPixelRatio() },
+          radius: { value: framedRadius ?? 1 },
+        },
+        vertexShader: `
+          uniform float size, radius;
+          varying float depth;
+          void main() {
+            vec4 pos = modelViewMatrix * vec4(position, 1.);
+            depth = smoothstep(-.32, .32, (pos.z - modelViewMatrix[3].z) / radius);
+            gl_PointSize = size * mix(.82, 1.18, depth);
+            gl_Position = projectionMatrix * pos;
+          }`,
+        fragmentShader: `
+          varying float depth;
+          void main() {
+            if (length(gl_PointCoord - .5) > .5) discard;
+            gl_FragColor = vec4(mix(vec3(.11,.55,.62), vec3(.005,.04,.11), depth), .86);
+            #include <colorspace_fragment>
+          }`,
+        transparent: true,
+      });
+      dots = new THREE.Points(geometry, material);
+      scene.add(dots);
+    }
+    exterior.visible = !enabled;
+    if (dots) dots.visible = enabled;
+  }
   let skeleton: THREE.Object3D | null = null;
   let disposed = false;
   let loadGeneration = 0;
@@ -242,7 +308,10 @@ export function createViewerRuntime(
       scene.add(exterior);
 
       frameObject(exterior, keepAngle);
+      clearPoints();
+      setPointCloud(plotting);
     },
+    setPointCloud,
     orbitBy(horizontal, vertical) {
       pauseAutoRotation();
       if (horizontal) controls.rotateLeft(horizontal);
@@ -310,6 +379,7 @@ export function createViewerRuntime(
       if (disposed) return;
       disposed = true;
       loadGeneration += 1;
+      clearPoints();
       resizeObserver.disconnect();
       visibility.disconnect();
       renderer.setAnimationLoop(null);

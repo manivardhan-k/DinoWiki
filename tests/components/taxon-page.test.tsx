@@ -34,7 +34,8 @@ describe("taxon route", () => {
     ).toBeVisible();
     const stage = within(screen.getByRole("figure"));
     expect(stage.getByLabelText("Tyrannosaurus rex 3D model")).toBeVisible();
-    expect(stage.getByText(/Marcel Schanz/)).toBeVisible();
+    expect(stage.getByText(/deep skull and short arms/)).toBeVisible();
+    expect(stage.queryByText(/Paleo Sphere|Grab3D/)).not.toBeInTheDocument();
     expect(stage.queryByRole("button", { name: "Mounted skeleton" })).not.toBeInTheDocument();
     expect(screen.queryByRole("link", { name: /body model/i })).not.toBeInTheDocument();
     expect(
@@ -42,12 +43,12 @@ describe("taxon route", () => {
     ).toBeVisible();
   });
 
-  it("offers the Triceratops research dossier without a model", async () => {
+  it("offers the Triceratops illustration alongside the research dossier", async () => {
     render(await TaxonPage({ params: Promise.resolve({ slug: "triceratops-horridus" }) }));
 
     expect(screen.getByRole("heading", { name: "Triceratops horridus", level: 1 })).toBeVisible();
-    expect(screen.getByText("No 3D model is available for this dinosaur yet.")).toBeVisible();
-    expect(screen.queryByLabelText("Triceratops horridus 3D model")).not.toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: "Mounted skeleton" })).not.toBeInTheDocument();
+    expect(screen.getByLabelText("Triceratops horridus 3D model")).toBeVisible();
     expect(screen.getByRole("link", { name: /Farke.*Evidence of Combat/i })).toHaveAttribute(
       "href",
       "https://doi.org/10.1371/journal.pone.0004252",
@@ -97,7 +98,8 @@ describe("taxon route", () => {
     render(<MethodologyPage />);
 
     expect(screen.getByText(/DinoWiki is a working name/i)).toBeVisible();
-    expect(screen.getByText(/generated mesh is a draft/i)).toBeVisible();
+    expect(screen.getByText(/full-body illustration of the living animal/i)).toBeVisible();
+    expect(screen.getByText(/anatomy has not been independently reviewed by a specialist/i)).toBeVisible();
     expect(screen.getByRole("heading", { name: /corrections remain visible/i })).toBeVisible();
   });
 });

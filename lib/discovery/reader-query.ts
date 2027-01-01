@@ -28,6 +28,7 @@ const ageFraming = new RegExp(rules.age_framing, "g");
 export function readerAgeOperation(rest: string, subjects: number) {
   if (!subjects && oldAge.test(rest)) return "oldest";
   if (subjects !== 2) return;
+  if (new RegExp(rules.coexistence).test(rest)) return "overlap";
   const order = rest.match(new RegExp(rules.timeline));
   if (order) return order[1].startsWith("oldest") === (order[2] === "first") ? "earlier" : "later";
   const prompt = rest.replace(ageFraming, " ").trim().replace(/\s+/g, " ");

@@ -12,7 +12,7 @@ export function makeAssetFile(overrides: Partial<AssetFile> = {}): AssetFile {
     format: "glb",
     sha256: "a".repeat(64),
     sourceUrl: "https://example.org/source-record",
-    license: "CC BY 4.0",
+    license: "CC0 1.0",
     attribution: "Test fixture",
     ...overrides,
   };

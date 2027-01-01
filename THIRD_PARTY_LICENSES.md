@@ -6,450 +6,165 @@ This inventory records the evidence found for the files in this export.
 
 ## Models and fonts
 
+The Sketchfab adaptations listed below and their gallery images use
+[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). DinoWiki rendered each
+gallery image from the opening view of the adapted model. The other models
+and gallery images use [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/). The
+[asset ledger](data/asset-provenance.json) records file origins, transformations and digests.
+
 ### Instrument Sans Latin
 
 - [The Instrument Sans Project Authors](https://github.com/Instrument/instrument-sans) · [OFL-1.1](https://openfontlicense.org/open-font-license-official-text/)
-- Checked 2026-12-17 · `app/fonts/instrument/latin.woff2`
+- Checked 2026-12-30 · `app/fonts/instrument/latin.woff2`
 - Bundled family notice matches [Google Fonts](https://github.com/google/fonts/tree/main/ofl/instrumentsans) byte for byte. Embedded copyright and OFL link agree.
 - Adaptation history — Latin WOFF2 used by next/font/local. Subsetting and export steps are undocumented.
 
 ### Newsreader Italic Latin
 
 - [The Newsreader Project Authors](https://github.com/productiontype/Newsreader) · [OFL-1.1](https://openfontlicense.org/open-font-license-official-text/)
-- Checked 2026-12-17 · `app/fonts/newsreader/italic-latin.woff2`
+- Checked 2026-12-30 · `app/fonts/newsreader/italic-latin.woff2`
 - Bundled family notice matches [Google Fonts](https://github.com/google/fonts/tree/main/ofl/newsreader) byte for byte. Embedded copyright and OFL link agree.
 - Adaptation history — Latin WOFF2 used by next/font/local. Subsetting and export steps are undocumented.
 
 ### Newsreader Latin
 
 - [The Newsreader Project Authors](https://github.com/productiontype/Newsreader) · [OFL-1.1](https://openfontlicense.org/open-font-license-official-text/)
-- Checked 2026-12-17 · `app/fonts/newsreader/latin.woff2`
+- Checked 2026-12-30 · `app/fonts/newsreader/latin.woff2`
 - Bundled family notice matches [Google Fonts](https://github.com/google/fonts/tree/main/ofl/newsreader) byte for byte. Embedded copyright and OFL link agree.
 - Adaptation history — Latin WOFF2 used by next/font/local. Subsetting and export steps are undocumented.
 
 ### Acrocanthosaurus
 
-- [Mint (Mint Modeler, AI-generated)](https://mint.gg/free-3d-models/acrocanthosaurus) · [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/)
-- Checked 2026-12-17 · `public/specimens/acrocanthosaurus-atokensis/mint-acrocanthosaurus.glb`
-- Direct from Mint. No intermediary.
-- Adaptation history — File matches the Mint download byte for byte.
-- [Recorded model file](https://cdn.mint.gg/owned-artifacts/ab44910376e31b8db945bcf58669f8d76600185e48a65dda651f3308ea525c04)
+- [Julian Johnson-Mortimer](https://sketchfab.com/3d-models/acrocanthosaurus-06b1114bc5d747aca2664c69444831c8) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
+- Checked 2026-12-30 · `public/specimens/acrocanthosaurus-atokensis/sketchfab-06b1114b.glb`
+- Sketchfab
+- Adaptation history — Scaled and exported as a static GLB. Joined mesh sections, simplified the surface and softened reflections.
 
-### Albertosaurus
+### Allosaurus
 
-- [Mint (Mint Modeler, AI-generated)](https://mint.gg/free-3d-models/albertosaurus) · [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/)
-- Checked 2026-12-17 · `public/specimens/albertosaurus-sarcophagus/mint-albertosaurus.glb`
-- Direct from Mint. No intermediary.
-- Adaptation history — File matches the Mint download byte for byte.
-- [Recorded model file](https://cdn.mint.gg/owned-artifacts/6911e9e00353331b26b064b25d1c528636e5147d139dc7f39c025d2d9ffb2032)
-
-### Allosaurus skeleton
-
-- [Mint (Mint Modeler, AI-generated)](https://mint.gg/free-3d-models/allosaurus-skeleton) · [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/)
-- Checked 2026-12-17 · `public/specimens/allosaurus-fragilis/mint-allosaurus-skeleton.glb`
-- Direct from Mint. No intermediary.
-- Adaptation history — File matches the Mint download byte for byte.
-- [Recorded model file](https://cdn.mint.gg/owned-artifacts/3235665848d6fee699220ab2838476bc17c8fdabb5705b23700c06ee665dcc7a)
-
-### Amargasaurus dinosaur
-
-- [Mint (Mint Modeler, AI-generated)](https://mint.gg/free-3d-models/amargasaurus-dinosaur) · [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/)
-- Checked 2026-12-17 · `public/specimens/amargasaurus-cazaui/mint-amargasaurus-dinosaur.glb`
-- Direct from Mint. No intermediary.
-- Adaptation history — File matches the Mint download byte for byte.
-- [Recorded model file](https://cdn.mint.gg/owned-artifacts/87255f942b4a4e2451d79aefa730f9e2b0cde9059de6dbfd6439e0d41ba63961)
+- [FunkoDrunko](https://sketchfab.com/3d-models/allosaurus-fc2918c4ed474b99b8d61c73879c195c) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
+- Checked 2026-12-30 · `public/specimens/allosaurus-fragilis/sketchfab-fc2918c4.glb`
+- Sketchfab
+- Adaptation history — Scaled and exported as a static GLB. Removed the studio floor, reduced mesh density and corrected the upside-down orientation.
 
 ### Dino - Ankylosaurus
 
 - [pikabobalex](https://sketchfab.com/3d-models/dino-ankylosaurus-55b9adcbcf7846e8a833bfc77eaf3d3f) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
-- Checked 2026-12-17 · `public/specimens/ankylosaurus-magniventris/model.glb`
-- [Objaverse](https://huggingface.co/datasets/allenai/objaverse) embeds the same CC BY 4.0 credit for this object. Binary chunk matches. Only material and credit metadata differ.
-- Adaptation history — DinoWiki added a metallic-roughness fallback from the original diffuse textures.
-- [Recorded model file](https://huggingface.co/datasets/allenai/objaverse/resolve/main/glbs/000-044/55b9adcbcf7846e8a833bfc77eaf3d3f.glb)
+- Checked 2026-12-30 · `public/specimens/ankylosaurus-magniventris/sketchfab-55b9adcb.glb`
+- Sketchfab
+- Adaptation history — Scaled and exported as a static GLB.
 
-### Apatosaurus
+### Apatosaurus 1
 
-- [Mint (Mint Modeler, AI-generated)](https://mint.gg/free-3d-models/apatosaurus) · [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/)
-- Checked 2026-12-17 · `public/specimens/apatosaurus-ajax/mint-apatosaurus.glb`
-- Direct from Mint. No intermediary.
-- Adaptation history — File matches the Mint download byte for byte.
-- [Recorded model file](https://cdn.mint.gg/owned-artifacts/821241b591e434dcb726b9aac7d45ef973778f299e01f9f9264d30cd83202a04)
-
-### Archaeopteryx
-
-- [Mint (Mint Modeler, AI-generated)](https://mint.gg/free-3d-models/archaeopteryx) · [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/)
-- Checked 2026-12-17 · `public/specimens/archaeopteryx-lithographica/mint-archaeopteryx.glb`
-- Direct from Mint. No intermediary.
-- Adaptation history — File matches the Mint download byte for byte.
-- [Recorded model file](https://cdn.mint.gg/owned-artifacts/4cd237bc216a2239d4b187576933e3afda47e12f9229f7f10954593ce26911f5)
-
-### Argentinosaurus
-
-- [Mint (Mint Modeler, AI-generated)](https://mint.gg/free-3d-models/argentinosaurus) · [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/)
-- Checked 2026-12-17 · `public/specimens/argentinosaurus-huinculensis/mint-argentinosaurus.glb`
-- Direct from Mint. No intermediary.
-- Adaptation history — File matches the Mint download byte for byte.
-- [Recorded model file](https://cdn.mint.gg/owned-artifacts/a01ed8e7cb154bbca505646f801bdf55296ef2433e0f77cd776c142e401ee628)
-
-### Baryonyx
-
-- [Mint (Mint Modeler, AI-generated)](https://mint.gg/free-3d-models/baryonyx) · [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/)
-- Checked 2026-12-17 · `public/specimens/baryonyx-walkeri/mint-baryonyx.glb`
-- Direct from Mint. No intermediary.
-- Adaptation history — File matches the Mint download byte for byte.
-- [Recorded model file](https://cdn.mint.gg/owned-artifacts/1b8f562462aa8f3348a09df22f65a09ba55795e4638a69c7431765fd08936e86)
-
-### Borealopelta inspired living reconstruction
-
-- [Leon Made This / s010s](https://leon-made-this.work/lowpoly-vault/models/borealopelta/) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
-- Checked 2026-12-17 · `public/specimens/borealopelta-markmitchelli/model.glb`
-- Creator’s own Lowpoly Vault repository. Archived revision matches SHA-256. No intermediary.
-- Adaptation history — Unchanged archived GLB. Current download is a different revision.
-- [Recorded model file](https://raw.githubusercontent.com/s010s/lowpoly-vault/a7f787cf424f783c9956810cfaeaca4156417261/assets/additions/borealopelta/phase3-metric-yaw-20261126/model.glb)
-
-### Brachiosaurus skeleton
-
-- [Mint (Mint Modeler, AI-generated)](https://mint.gg/free-3d-models/brachiosaurus-skeleton) · [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/)
-- Checked 2026-12-17 · `public/specimens/brachiosaurus-altithorax/mint-brachiosaurus-skeleton.glb`
-- Direct from Mint. No intermediary.
-- Adaptation history — File matches the Mint download byte for byte.
-- [Recorded model file](https://cdn.mint.gg/owned-artifacts/f17d0dcfe09dcf6c07d3bab68eca5da8eb6a3ff6ed439553f6797ffd9ccc92fa)
+- [Modbuff](https://sketchfab.com/3d-models/apatosaurus-1-5c307072280948f88579690223b7b531) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
+- Checked 2026-12-30 · `public/specimens/apatosaurus-ajax/sketchfab-5c307072.glb`
+- Sketchfab
+- Adaptation history — Scaled and exported as a static GLB.
 
 ### Brachiosaurus realistic
 
 - [Nazar Striletskyj](https://sketchfab.com/3d-models/brachiosaurus-realistic-0846c18d1b0e4fdfba4e9c528ae5ecac) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
-- Checked 2026-12-17 · `public/specimens/brachiosaurus-altithorax/model.glb`
-- [Paleo Sphere](https://github.com/SubashRandika/paleo-sphere/blob/dfddeeba398b4801b499847543646e24b54eb284/src/content/species/brachiosaurus-altithorax.ts) lists the adapted model under the same CC BY 4.0. File matches SHA-256.
-- Adaptation history — Paleo Sphere: Rescaled, merged and simplified parts, updated materials, added a rig and idle animation, optimized textures and compressed geometry. The atlas displays a static pose.
-- [Recorded model file](https://raw.githubusercontent.com/SubashRandika/paleo-sphere/dfddeeba398b4801b499847543646e24b54eb284/public/models/brachiosaurus-altithorax/brachiosaurus-altithorax-high.glb)
+- Checked 2026-12-30 · `public/specimens/brachiosaurus-altithorax/sketchfab-0846c18d.glb`
+- Sketchfab
+- Adaptation history — Scaled and exported as a static GLB. Joined mesh sections and simplified the surface.
 
 ### Brontosaurus
 
 - [PAndras](https://sketchfab.com/3d-models/brontosaurus-d6f0c59430c346c6adcfb07fb5424756) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
-- Checked 2026-12-17 · `public/specimens/brontosaurus-excelsus/model.glb`
-- [Paleo Sphere](https://github.com/SubashRandika/paleo-sphere/blob/dfddeeba398b4801b499847543646e24b54eb284/src/content/species/brontosaurus-excelsus.ts) lists the adapted model under the same CC BY 4.0. File matches SHA-256.
-- Adaptation history — Paleo Sphere: Removed scenery, rescaled, merged and simplified parts, converted materials, added a rig and idle animation, optimized textures and compressed geometry. The atlas displays a static pose.
-- [Recorded model file](https://raw.githubusercontent.com/SubashRandika/paleo-sphere/dfddeeba398b4801b499847543646e24b54eb284/public/models/brontosaurus-excelsus/brontosaurus-excelsus-high.glb)
+- Checked 2026-12-30 · `public/specimens/brontosaurus-excelsus/sketchfab-d6f0c594.glb`
+- Sketchfab
+- Adaptation history — Scaled and exported as a static GLB. Removed the backdrop and plants and simplified the mesh.
 
-### Carnotaurus
+### CARNOTAURUS DİNOSAUR
 
-- [carnotaurusarms](https://sketchfab.com/3d-models/carnotaurus-54f8dd28c4554370a9bbfad6da5bf48b) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
-- Checked 2026-12-17 · `public/specimens/carnotaurus-sastrei/life.glb`
-- [Objaverse](https://huggingface.co/datasets/allenai/objaverse) embeds the same CC BY 4.0 credit for this object. File matches SHA-256.
-- Adaptation history — Unchanged GLB.
-- [Recorded model file](https://huggingface.co/datasets/allenai/objaverse/resolve/main/glbs/000-007/54f8dd28c4554370a9bbfad6da5bf48b.glb)
+- [Cenker Turhan](https://sketchfab.com/3d-models/carnotaurus-dinosaur-548c9a0575b14deaae1f12ca9a6c31ca) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
+- Checked 2026-12-30 · `public/specimens/carnotaurus-sastrei/sketchfab-548c9a05.glb`
+- Sketchfab
+- Adaptation history — Removed the rock, simplified the mesh, resized textures and scaled the model for a static GLB.
 
-### Carnotaurus sastrei (skeleton)
+### Ceratosaurus
 
-- [Magorius](https://sketchfab.com/3d-models/carnotaurus-sastrei-skeleton-04c8d6e0e1794091aeae0d2f54cca43b) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
-- Checked 2026-12-17 · `public/specimens/carnotaurus-sastrei/model.glb`
-- [Objaverse](https://huggingface.co/datasets/allenai/objaverse) embeds the same CC BY 4.0 credit for this object. File matches SHA-256.
-- Adaptation history — Unchanged GLB.
-- [Recorded model file](https://huggingface.co/datasets/allenai/objaverse/resolve/main/glbs/000-057/04c8d6e0e1794091aeae0d2f54cca43b.glb)
-
-### Ceratosaurus dinosaur
-
-- [Mint (Mint Modeler, AI-generated)](https://mint.gg/free-3d-models/ceratosaurus-dinosaur) · [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/)
-- Checked 2026-12-17 · `public/specimens/ceratosaurus-nasicornis/mint-ceratosaurus-dinosaur.glb`
-- Direct from Mint. No intermediary.
-- Adaptation history — File matches the Mint download byte for byte.
-- [Recorded model file](https://cdn.mint.gg/owned-artifacts/1f375980b28a612b7c747f1e560c64d88d0998473600299d9cf799ecb2a84398)
-
-### Coelophysis
-
-- [Leon Made This / s010s](https://leon-made-this.work/lowpoly-vault/models/coelophysis/) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
-- Checked 2026-12-17 · `public/specimens/coelophysis-bauri/life.glb`
-- Creator’s own Lowpoly Vault repository. Archived revision matches SHA-256. No intermediary.
-- Adaptation history — Unchanged archived GLB. Current download is a different revision.
-- [Recorded model file](https://raw.githubusercontent.com/s010s/lowpoly-vault/5100bbc1e3a35a545ae15b5ad746740ca34e32d4/assets/additions/coelophysis/phase4-smooth-20261126/model.glb)
-
-### Compsognathus study
-
-- [Leon Made This / s010s](https://leon-made-this.work/lowpoly-vault/models/compsognathus/) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
-- Checked 2026-12-17 · `public/specimens/compsognathus-longipes/model.glb`
-- Creator’s own Lowpoly Vault repository. Archived revision matches SHA-256. No intermediary.
-- Adaptation history — Unchanged archived GLB. Current download is a different revision.
-- [Recorded model file](https://raw.githubusercontent.com/s010s/lowpoly-vault/ef2587c0b6c1faad7c0e9d9a2c07e8ee4a7f20f9/assets/additions/compsognathus/phase3-metric-yaw-20261126/model.glb)
-
-### Corythosaurus dinosaur
-
-- [Mint (Mint Modeler, AI-generated)](https://mint.gg/free-3d-models/corythosaurus-dinosaur) · [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/)
-- Checked 2026-12-17 · `public/specimens/corythosaurus-casuarius/mint-corythosaurus-dinosaur.glb`
-- Direct from Mint. No intermediary.
-- Adaptation history — File matches the Mint download byte for byte.
-- [Recorded model file](https://cdn.mint.gg/owned-artifacts/7d6097b0bb88d36cf7028c7a404f1858dc66ea2b291bd472d4730239f97d8bc8)
+- [Gigan_FK](https://sketchfab.com/3d-models/ceratosaurus-b6b3788bea7741aaa8961ff2e1941c39) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
+- Checked 2026-12-30 · `public/specimens/ceratosaurus-nasicornis/sketchfab-b6b3788b.glb`
+- Sketchfab
+- Adaptation history — Scaled and exported as a static GLB.
 
 ### Deinocheirus
 
-- [Mint (Mint Modeler, AI-generated)](https://mint.gg/free-3d-models/deinocheirus) · [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/)
-- Checked 2026-12-17 · `public/specimens/deinocheirus-mirificus/mint-deinocheirus.glb`
-- Direct from Mint. No intermediary.
-- Adaptation history — File matches the Mint download byte for byte.
-- [Recorded model file](https://cdn.mint.gg/owned-artifacts/c19c62bb61316f6a6f973ed6ac8f8631719aec5be5cb3865bd8ab7c1daae55c9)
-
-### Deinonychus
-
-- [Mint (Mint Modeler, AI-generated)](https://mint.gg/free-3d-models/deinonychus) · [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/)
-- Checked 2026-12-17 · `public/specimens/deinonychus-antirrhopus/mint-deinonychus.glb`
-- Direct from Mint. No intermediary.
-- Adaptation history — File matches the Mint download byte for byte.
-- [Recorded model file](https://cdn.mint.gg/owned-artifacts/486648adb1843d3462f1605ed8e4bb87acbf0f7989d1213052cee49397046081)
+- [Julian Johnson-Mortimer](https://sketchfab.com/3d-models/deinocheirus-893d4de08a9e4788938d370b8ad72c17) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
+- Checked 2026-12-30 · `public/specimens/deinocheirus-mirificus/sketchfab-893d4de0.glb`
+- Sketchfab
+- Adaptation history — Scaled and exported as a static GLB. Reduced mesh density and softened surface reflections.
 
 ### Dilophosaurus
 
 - [Marcel Schanz](https://sketchfab.com/3d-models/dilophosaurus-d09b3aa874db4e1cbf29a14797ca351f) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
-- Checked 2026-12-17 · `public/specimens/dilophosaurus-wetherilli/model.glb`
-- [Paleo Sphere](https://github.com/SubashRandika/paleo-sphere/blob/dfddeeba398b4801b499847543646e24b54eb284/src/content/species/dilophosaurus-wetherilli.ts) lists the adapted model under the same CC BY 4.0. File matches SHA-256.
-- Adaptation history — Paleo Sphere: Reoriented, rescaled and converted materials, added a rig and idle animation, optimized textures and compressed geometry. The atlas displays a static pose.
-- [Recorded model file](https://raw.githubusercontent.com/SubashRandika/paleo-sphere/dfddeeba398b4801b499847543646e24b54eb284/public/models/dilophosaurus-wetherilli/dilophosaurus-wetherilli-high.glb)
+- Checked 2026-12-30 · `public/specimens/dilophosaurus-wetherilli/sketchfab-d09b3aa8.glb`
+- Sketchfab
+- Adaptation history — Scaled and exported as a static GLB.
 
-### Diplodocus skeleton
+### Diplodocus 1
 
-- [Mint (Mint Modeler, AI-generated)](https://mint.gg/free-3d-models/diplodocus-skeleton) · [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/)
-- Checked 2026-12-17 · `public/specimens/diplodocus-carnegii/mint-diplodocus-skeleton.glb`
-- Direct from Mint. No intermediary.
-- Adaptation history — File matches the Mint download byte for byte.
-- [Recorded model file](https://cdn.mint.gg/owned-artifacts/59fae58a28adb77b984b8a74d6558c016c4724aea3a523e795287b89662595c6)
+- [Modbuff](https://sketchfab.com/3d-models/diplodocus-1-01e88bcef1b94f14a80d7123243eb1a0) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
+- Checked 2026-12-30 · `public/specimens/diplodocus-carnegii/sketchfab-01e88bce.glb`
+- Sketchfab
+- Adaptation history — Scaled and exported as a static GLB.
 
-### Diplodocus
+### Gallimimus
 
-- [Mint (Mint Modeler, AI-generated)](https://mint.gg/free-3d-models/diplodocus) · [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/)
-- Checked 2026-12-17 · `public/specimens/diplodocus-carnegii/mint-diplodocus.glb`
-- Direct from Mint. No intermediary.
-- Adaptation history — File matches the Mint download byte for byte.
-- [Recorded model file](https://cdn.mint.gg/owned-artifacts/9fd20e0a0a5f5f94db6da35df49673e97729fa294c4e6095b41db4dda3a82271)
+- [htqj寒潭秋镜](https://sketchfab.com/3d-models/gallimimus-3694e4706ca844549ce9a6d57c555091) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
+- Checked 2026-12-30 · `public/specimens/gallimimus-bullatus/sketchfab-3694e470.glb`
+- Sketchfab
+- Adaptation history — Scaled and exported as a static GLB. Baked the posed mesh to preserve the limbs.
 
-### Dreadnoughtus
+### Self-made Giganotosaurus
 
-- [Mint (Mint Modeler, AI-generated)](https://mint.gg/free-3d-models/dreadnoughtus) · [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/)
-- Checked 2026-12-17 · `public/specimens/dreadnoughtus-schrani/mint-dreadnoughtus.glb`
-- Direct from Mint. No intermediary.
-- Adaptation history — File matches the Mint download byte for byte.
-- [Recorded model file](https://cdn.mint.gg/owned-artifacts/9f2bdfbe5d733601f3d944ce8b7636f11681cc0de0691d599eaa4c0e9dc8d2f0)
+- [htqj寒潭秋镜](https://sketchfab.com/3d-models/self-made-giganotosaurus-271ae8117ee543e4a3e73abb6acd1758) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
+- Checked 2026-12-30 · `public/specimens/giganotosaurus-carolinii/sketchfab-271ae811.glb`
+- Sketchfab
+- Adaptation history — Scaled and exported as a static GLB.
 
-### Edmontosaurus
+### Pachycephalosaurus_animation
 
-- [Mint (Mint Modeler, AI-generated)](https://mint.gg/free-3d-models/edmontosaurus) · [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/)
-- Checked 2026-12-17 · `public/specimens/edmontosaurus-annectens/mint-edmontosaurus.glb`
-- Direct from Mint. No intermediary.
-- Adaptation history — File matches the Mint download byte for byte.
-- [Recorded model file](https://cdn.mint.gg/owned-artifacts/d426a653aba4d7e7b3315409a91623e7ed993c19906eb29aed73f618a5a1dbf0)
-
-### Gallimimus bullatus
-
-- [Leon Made This / s010s](https://leon-made-this.work/lowpoly-vault/models/gallimimus/) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
-- Checked 2026-12-17 · `public/specimens/gallimimus-bullatus/model.glb`
-- Creator’s own Lowpoly Vault repository. Archived revision matches SHA-256. No intermediary.
-- Adaptation history — Unchanged archived GLB. Current download is a different revision.
-- [Recorded model file](https://raw.githubusercontent.com/s010s/lowpoly-vault/51e0335f4ba16490be541f94cd011cc04d96c2ab/assets/additions/gallimimus/phase3-metric-yaw-20261126/model.glb)
-
-### Giganotosaurus skeleton
-
-- [Mint (Mint Modeler, AI-generated)](https://mint.gg/free-3d-models/giganotosaurus-skeleton) · [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/)
-- Checked 2026-12-17 · `public/specimens/giganotosaurus-carolinii/mint-giganotosaurus-skeleton.glb`
-- Direct from Mint. No intermediary.
-- Adaptation history — File matches the Mint download byte for byte.
-- [Recorded model file](https://cdn.mint.gg/owned-artifacts/ef71d236735877118d5bb0a368edf15035cc8534d72bcebddab81a39a662ceea)
-
-### Giganotosaurus
-
-- [Mint (Mint Modeler, AI-generated)](https://mint.gg/free-3d-models/giganotosaurus) · [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/)
-- Checked 2026-12-17 · `public/specimens/giganotosaurus-carolinii/mint-giganotosaurus.glb`
-- Direct from Mint. No intermediary.
-- Adaptation history — File matches the Mint download byte for byte.
-- [Recorded model file](https://cdn.mint.gg/owned-artifacts/87652f716e48bd5725f54944f942a96e9200e39bcc8c62965ec1b2f4a35da139)
-
-### Herrerasaurus
-
-- [Mint (Mint Modeler, AI-generated)](https://mint.gg/free-3d-models/herrerasaurus) · [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/)
-- Checked 2026-12-17 · `public/specimens/herrerasaurus-ischigualastensis/mint-herrerasaurus.glb`
-- Direct from Mint. No intermediary.
-- Adaptation history — File matches the Mint download byte for byte.
-- [Recorded model file](https://cdn.mint.gg/owned-artifacts/80e1616545cdb7575f44ddb52d602c7fc990a3ef1912883ed2bfbce0b5f000cf)
-
-### Iguanodon
-
-- [Mint (Mint Modeler, AI-generated)](https://mint.gg/free-3d-models/iguanodon) · [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/)
-- Checked 2026-12-17 · `public/specimens/iguanodon-bernissartensis/mint-iguanodon.glb`
-- Direct from Mint. No intermediary.
-- Adaptation history — File matches the Mint download byte for byte.
-- [Recorded model file](https://cdn.mint.gg/owned-artifacts/6e5c675e4bccd31bed76bb1bd374c350a96d8119b5ac92f2a90b8afd281edb80)
-
-### Kentrosaurus dinosaur
-
-- [Mint (Mint Modeler, AI-generated)](https://mint.gg/free-3d-models/kentrosaurus-dinosaur) · [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/)
-- Checked 2026-12-17 · `public/specimens/kentrosaurus-aethiopicus/mint-kentrosaurus-dinosaur.glb`
-- Direct from Mint. No intermediary.
-- Adaptation history — File matches the Mint download byte for byte.
-- [Recorded model file](https://cdn.mint.gg/owned-artifacts/aefe87c4f67d585178994e9f10d99f4c25033cc23fd1d0d538d1844a0c0b8fe8)
-
-### Maiasaura dinosaur
-
-- [Mint (Mint Modeler, AI-generated)](https://mint.gg/free-3d-models/maiasaura-dinosaur) · [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/)
-- Checked 2026-12-17 · `public/specimens/maiasaura-peeblesorum/mint-maiasaura-dinosaur.glb`
-- Direct from Mint. No intermediary.
-- Adaptation history — File matches the Mint download byte for byte.
-- [Recorded model file](https://cdn.mint.gg/owned-artifacts/d159fe25ba119d6a9c0922015b560fdee5b33f4520634f3dfa672491c793a83f)
-
-### Microraptor
-
-- [Mint (Mint Modeler, AI-generated)](https://mint.gg/free-3d-models/microraptor) · [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/)
-- Checked 2026-12-17 · `public/specimens/microraptor-gui/mint-microraptor.glb`
-- Direct from Mint. No intermediary.
-- Adaptation history — File matches the Mint download byte for byte.
-- [Recorded model file](https://cdn.mint.gg/owned-artifacts/160478808fb3fe087b58237a7a38030679627356b4b01cb1d04f5e0e4fd11154)
-
-### Oviraptor dinosaur
-
-- [Mint (Mint Modeler, AI-generated)](https://mint.gg/free-3d-models/oviraptor-dinosaur) · [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/)
-- Checked 2026-12-17 · `public/specimens/oviraptor-philoceratops/mint-oviraptor-dinosaur.glb`
-- Direct from Mint. No intermediary.
-- Adaptation history — File matches the Mint download byte for byte.
-- [Recorded model file](https://cdn.mint.gg/owned-artifacts/771ec84f116176ceb677cf1365e0dc665232ddbd7346e816551629960390b3f7)
-
-### Pachycephalosaurus
-
-- [Mint (Mint Modeler, AI-generated)](https://mint.gg/free-3d-models/pachycephalosaurus) · [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/)
-- Checked 2026-12-17 · `public/specimens/pachycephalosaurus-wyomingensis/mint-pachycephalosaurus.glb`
-- Direct from Mint. No intermediary.
-- Adaptation history — File matches the Mint download byte for byte.
-- [Recorded model file](https://cdn.mint.gg/owned-artifacts/96ab44227880799396c6e99f79e6c6c2bd5d331bc7e0ae760b3a9e8adb327aaa)
-
-### Pachyrhinosaurus
-
-- [Mint (Mint Modeler, AI-generated)](https://mint.gg/free-3d-models/pachyrhinosaurus) · [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/)
-- Checked 2026-12-17 · `public/specimens/pachyrhinosaurus-canadensis/mint-pachyrhinosaurus.glb`
-- Direct from Mint. No intermediary.
-- Adaptation history — File matches the Mint download byte for byte.
-- [Recorded model file](https://cdn.mint.gg/owned-artifacts/fa47b0303bd8b650e826b6b79f52ad9aa894f9f6dc0c06be222c652d3ad40d99)
+- [seirogan](https://sketchfab.com/3d-models/pachycephalosaurus-animation-740349873ae244ef8a19155b525d9193) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
+- Checked 2026-12-30 · `public/specimens/pachycephalosaurus-wyomingensis/sketchfab-74034987.glb`
+- Sketchfab
+- Adaptation history — Scaled and exported as a static GLB. Reduced mesh density and corrected the upright orientation.
 
 ### Parasaurolophus
 
-- [Leon Made This / s010s](https://leon-made-this.work/lowpoly-vault/models/parasaurolophus/) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
-- Checked 2026-12-17 · `public/specimens/parasaurolophus-walkeri/leon-parasaurolophus.glb`
-- Creator’s own Lowpoly Vault repository. Archived revision matches SHA-256. No intermediary.
-- Adaptation history — Unchanged archived GLB. Current download is a different revision.
-- [Recorded model file](https://raw.githubusercontent.com/s010s/lowpoly-vault/5cb3519dbbfb12fd9913b3127dc2122037be2676/assets/revisions/creature36-20261031/parasaurolophus/model.glb)
-
-### Plateosaurus
-
-- [Mint (Mint Modeler, AI-generated)](https://mint.gg/free-3d-models/plateosaurus) · [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/)
-- Checked 2026-12-17 · `public/specimens/plateosaurus-trossingensis/mint-plateosaurus.glb`
-- Direct from Mint. No intermediary.
-- Adaptation history — File matches the Mint download byte for byte.
-- [Recorded model file](https://cdn.mint.gg/owned-artifacts/13a17e2090b30dbd3ebb79af9fb0a289e96d3a14b95aaf4d5c05fd4e7e0a5f51)
-
-### Protoceratops dinosaur
-
-- [Mint (Mint Modeler, AI-generated)](https://mint.gg/free-3d-models/protoceratops-dinosaur) · [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/)
-- Checked 2026-12-17 · `public/specimens/protoceratops-andrewsi/life.glb`
-- Direct from Mint. No intermediary.
-- Adaptation history — File matches the Mint download byte for byte.
-- [Recorded model file](https://cdn.mint.gg/owned-artifacts/760888e90a196aa6d3963db84bc3379dc41a60733accb3c479268dcbedbcc2b0)
-
-### Shantungosaurus
-
-- [Mint (Mint Modeler, AI-generated)](https://mint.gg/free-3d-models/shantungosaurus) · [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/)
-- Checked 2026-12-17 · `public/specimens/shantungosaurus-giganteus/mint-shantungosaurus.glb`
-- Direct from Mint. No intermediary.
-- Adaptation history — File matches the Mint download byte for byte.
-- [Recorded model file](https://cdn.mint.gg/owned-artifacts/a4debbb0da4c9fc9c2710fef2ee9ab8ef7dfd63d69fc1f1533102d3d87a10b96)
-
-### Spinosaurus skeleton
-
-- [Mint (Mint Modeler, AI-generated)](https://mint.gg/free-3d-models/spinosaurus-skeleton) · [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/)
-- Checked 2026-12-17 · `public/specimens/spinosaurus-aegyptiacus/mint-spinosaurus-skeleton.glb`
-- Direct from Mint. No intermediary.
-- Adaptation history — File matches the Mint download byte for byte.
-- [Recorded model file](https://cdn.mint.gg/owned-artifacts/9f3c05b4a5dae0982704c6c56b1dabb2109d132d51338e6c24a7a7a4dcac008f)
+- [htqj寒潭秋镜](https://sketchfab.com/3d-models/parasaurolophus-0f25fa4a55ba48c88adef066161f5e83) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
+- Checked 2026-12-30 · `public/specimens/parasaurolophus-walkeri/sketchfab-0f25fa4a.glb`
+- Sketchfab
+- Adaptation history — Scaled and exported as a static GLB. Baked the posed mesh and removed detached geometry.
 
 ### Spinosaurus
 
-- [Mint (Mint Modeler, AI-generated)](https://mint.gg/free-3d-models/spinosaurus) · [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/)
-- Checked 2026-12-17 · `public/specimens/spinosaurus-aegyptiacus/mint-spinosaurus.glb`
-- Direct from Mint. No intermediary.
-- Adaptation history — File matches the Mint download byte for byte.
-- [Recorded model file](https://cdn.mint.gg/owned-artifacts/5730178f18630cc83c5b04b90b397e1e9d7519abc4be3916cfa2434105be12b9)
+- [Julian Johnson-Mortimer](https://sketchfab.com/3d-models/spinosaurus-4f2332ee93874d59a55fb60ed2873ec2) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
+- Checked 2026-12-30 · `public/specimens/spinosaurus-aegyptiacus/sketchfab-4f2332ee.glb`
+- Sketchfab
+- Adaptation history — Scaled and exported as a static GLB. Reduced mesh density and softened surface reflections.
 
-### Stegosaurus skeleton
+### Styracosaurus
 
-- [Mint (Mint Modeler, AI-generated)](https://mint.gg/free-3d-models/stegosaurus-skeleton) · [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/)
-- Checked 2026-12-17 · `public/specimens/stegosaurus-stenops/mint-stegosaurus-skeleton.glb`
-- Direct from Mint. No intermediary.
-- Adaptation history — File matches the Mint download byte for byte.
-- [Recorded model file](https://cdn.mint.gg/owned-artifacts/79c76ea51741b3e023ac1f7e20e77282103ff63532f940e82053a0426352d894)
+- [Modbuff](https://sketchfab.com/3d-models/styracosaurus-a8e6f7b53c994f0081c8c78c19ef9ee7) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
+- Checked 2026-12-30 · `public/specimens/styracosaurus-albertensis/sketchfab-a8e6f7b5.glb`
+- Sketchfab
+- Adaptation history — Scaled the model, resized the texture and exported a static GLB.
 
-### Stegosaurus
+### Suchomimus
 
-- [PAndras](https://sketchfab.com/3d-models/stegosaurus-b2545ed6031e49939b823b1c8435989e) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
-- Checked 2026-12-17 · `public/specimens/stegosaurus-stenops/model.glb`
-- [Paleo Sphere](https://github.com/SubashRandika/paleo-sphere/blob/dfddeeba398b4801b499847543646e24b54eb284/src/content/species/stegosaurus-stenops.ts) lists the adapted model under the same CC BY 4.0. File matches SHA-256.
-- Adaptation history — Paleo Sphere: Rescaled and updated materials, added a rig and idle animation, optimized textures and compressed geometry. The atlas displays a static pose.
-- [Recorded model file](https://raw.githubusercontent.com/SubashRandika/paleo-sphere/dfddeeba398b4801b499847543646e24b54eb284/public/models/stegosaurus-stenops/stegosaurus-stenops-high.glb)
+- [budiastuti1271](https://sketchfab.com/3d-models/suchomimus-8e99b397220240e497261de07a5b250c) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
+- Checked 2026-12-30 · `public/specimens/suchomimus-tenerensis/sketchfab-8e99b397.glb`
+- Sketchfab
+- Adaptation history — Scaled and exported as a static GLB.
 
-### Styracosaurus albertensis
+### Triceratops dinosaur
 
-- [Leon Made This / s010s](https://leon-made-this.work/lowpoly-vault/models/styracosaurus/) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
-- Checked 2026-12-17 · `public/specimens/styracosaurus-albertensis/model.glb`
-- Creator’s own Lowpoly Vault repository. Archived revision matches SHA-256. No intermediary.
-- Adaptation history — Unchanged archived GLB. Current download is a different revision.
-- [Recorded model file](https://raw.githubusercontent.com/s010s/lowpoly-vault/1425ee101ad266c336bc2e9b5a4d3e4a733ece23/assets/additions/styracosaurus/phase3-metric-yaw-20261126/model.glb)
-
-### Suchomimus dinosaur
-
-- [Mint (Mint Modeler, AI-generated)](https://mint.gg/free-3d-models/suchomimus-dinosaur) · [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/)
-- Checked 2026-12-17 · `public/specimens/suchomimus-tenerensis/mint-suchomimus-dinosaur.glb`
-- Direct from Mint. No intermediary.
-- Adaptation history — File matches the Mint download byte for byte.
-- [Recorded model file](https://cdn.mint.gg/owned-artifacts/4e9cdb9a46d8a1c8041bb581d9ae5faff1fa010218438b6b6753a1deb688155d)
-
-### Therizinosaurus
-
-- [Mint (Mint Modeler, AI-generated)](https://mint.gg/free-3d-models/therizinosaurus) · [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/)
-- Checked 2026-12-17 · `public/specimens/therizinosaurus-cheloniformis/mint-therizinosaurus.glb`
-- Direct from Mint. No intermediary.
-- Adaptation history — File matches the Mint download byte for byte.
-- [Recorded model file](https://cdn.mint.gg/owned-artifacts/30336867c64b8df793470d753d827b5903fcb72c34febc4bbf454ab59e20b7a9)
-
-### Torosaurus
-
-- [Mint (Mint Modeler, AI-generated)](https://mint.gg/free-3d-models/torosaurus) · [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/)
-- Checked 2026-12-17 · `public/specimens/torosaurus-latus/mint-torosaurus.glb`
-- Direct from Mint. No intermediary.
-- Adaptation history — File matches the Mint download byte for byte.
-- [Recorded model file](https://cdn.mint.gg/owned-artifacts/442e31f3fc316bb7fbadaace64d2cc55c998e137180da152b8a87ad6cf114dcf)
-
-### Tyrant King - Tyrannosaurus
-
-- [Marcel Schanz](https://sketchfab.com/3d-models/tyrant-king-tyrannosaurus-6465a297fa784598adc49f6e0042d449) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
-- Checked 2026-12-17 · `public/specimens/tyrannosaurus-rex/tyrant-king.glb`
-- [Paleo Sphere](https://github.com/SubashRandika/paleo-sphere/blob/dfddeeba398b4801b499847543646e24b54eb284/src/content/species/tyrannosaurus-rex.ts) lists the adapted model under the same CC BY 4.0. File matches SHA-256.
-- Adaptation history — Paleo Sphere: Rescaled and converted materials, added a rig and idle animation, optimized textures and compressed geometry. The atlas displays a static pose.
-- [Recorded model file](https://raw.githubusercontent.com/SubashRandika/paleo-sphere/dfddeeba398b4801b499847543646e24b54eb284/public/models/tyrannosaurus-rex/tyrannosaurus-rex-high.glb)
-
-### Utahraptor dinosaur
-
-- [Mint (Mint Modeler, AI-generated)](https://mint.gg/free-3d-models/utahraptor-dinosaur) · [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/)
-- Checked 2026-12-17 · `public/specimens/utahraptor-ostrommaysi/mint-utahraptor-dinosaur.glb`
-- Direct from Mint. No intermediary.
-- Adaptation history — File matches the Mint download byte for byte.
-- [Recorded model file](https://cdn.mint.gg/owned-artifacts/11db3ab8700c2cd3c92bda54b3df8bdafe18fc960b0e9e70b6d8eb7624c42881)
-
-### Feathered velociraptor
-
-- [Mint (Mint Modeler, AI-generated)](https://mint.gg/free-3d-models/feathered-velociraptor) · [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/)
-- Checked 2026-12-17 · `public/specimens/velociraptor-mongoliensis/mint-feathered-velociraptor.glb`
-- Direct from Mint. No intermediary.
-- Adaptation history — File matches the Mint download byte for byte.
-- [Recorded model file](https://cdn.mint.gg/owned-artifacts/8ff2d3cc84cb2fa83e1b8072c0aca419a1cfe4145c0622bed5dc20fb4aa9f2e7)
-
-### Yutyrannus
-
-- [Mint (Mint Modeler, AI-generated)](https://mint.gg/free-3d-models/yutyrannus) · [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/)
-- Checked 2026-12-17 · `public/specimens/yutyrannus-huali/mint-yutyrannus.glb`
-- Direct from Mint. No intermediary.
-- Adaptation history — File matches the Mint download byte for byte.
-- [Recorded model file](https://cdn.mint.gg/owned-artifacts/a8fb2e6ea06e623a3586e56845a078aca1cbfa427c289af2dfdc7e7b6829c9f8)
+- [wojciechmiedziocha](https://sketchfab.com/3d-models/triceratops-dinosaur-87527079bad44917ab1b98a456b46c7e) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
+- Checked 2026-12-30 · `public/specimens/triceratops-horridus/sketchfab-87527079.glb`
+- Sketchfab
+- Adaptation history — Scaled and exported as a static GLB.
 
 ## Research data
 

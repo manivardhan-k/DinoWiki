@@ -88,10 +88,20 @@ Each third-party asset, data source and software component retains its own terms
 This inventory records the evidence found for the files in this export.
 
 ## Models and fonts
+
+The Sketchfab adaptations listed below and their gallery images use
+[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). DinoWiki rendered each
+gallery image from the opening view of the adapted model. The other models
+and gallery images use [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/). The
+[asset ledger](data/asset-provenance.json) records file origins, transformations and digests.
 """)
     for a in ledger["assets"]:
-        if a["status"] != "verified" or a["license"] not in {"CC BY 4.0", "CC0 1.0", "OFL-1.1"}:
+        font = a["path"].startswith("app/fonts/")
+        allowed = {"OFL-1.1"} if font else {"CC0 1.0", "CC BY 4.0"}
+        if a["status"] != "verified" or a["license"] not in allowed:
             raise ValueError("Asset needs review before inclusion")
+        if not font and not (a["license"] == "CC BY 4.0" and a["path"].endswith(".glb")):
+            continue
         print(f"### {a['title']}\n")
         print(f"- [{a['creator']}]({a['sourceUrl']}) · [{a['license']}]({a['licenseUrl']})")
         print(f"- Checked {ledger['checkedOn']} · `{a['path']}`")

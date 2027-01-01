@@ -1,9 +1,7 @@
 import { matchesPublication, type PublicationBinding } from "./publication";
 import rawReferences from "../../data/references/references.json";
 import rawTaxa from "../../data/taxa/index.json";
-import webModels from "../../data/taxa/assets/web-models.json";
-import lifeIllustrations from "../../data/taxa/assets/life-illustrations.json";
-import mintModels from "../../data/taxa/assets/mint-models.json";
+import models from "../../data/taxa/assets/models.json";
 import { getModelViews } from "../specimen/model-views";
 import catalog from "../../data/taxa/research-dossiers.json";
 import rawTriceratopsHorridus from "../../data/taxa/records/triceratops-horridus.json";
@@ -30,16 +28,25 @@ export interface ContentSnapshot {
   references: ReferenceRecord[];
 }
 
-const modelsBySlug = new Map(Object.entries(webModels));
-const illustrationsBySlug = new Map(Object.entries(lifeIllustrations));
-const mintModelsBySlug = new Map(Object.entries(mintModels));
+const modelsBySlug = new Map(Object.entries(models));
 const replacements = Object.entries(catalog.replaces);
 const archivedSlugs = new Set<string>(replacements.map(([, slug]) => slug));
 const originalSlugs = new Set<string>(rawTaxa.map(({ slug }) => slug));
-const catalogRecords = z.array(taxonRecordSchema).parse(catalog.records.map((record) => ({
-  ...record,
-  assets: { ...record.assets, webModel: modelsBySlug.get(record.slug), illustrativeLife: illustrationsBySlug.get(record.slug) },
-})));
+// The model catalog supersedes illustration fields in the frozen research snapshots.
+function parseRecord(record: typeof catalog.records[number] | typeof rawTyrannosaurusRex | typeof rawTriceratopsHorridus) {
+  return taxonRecordSchema.parse({
+    ...record,
+    assets: {
+      ...record.assets,
+      illustrativeLife: undefined,
+      webModel: undefined,
+      evidenceSkeleton: null,
+      models: modelsBySlug.get(record.slug) ?? [],
+    },
+  });
+}
+
+const catalogRecords = catalog.records.map(parseRecord);
 const catalogBySlug = new Map(catalogRecords.map((record) => [record.slug, record]));
 const newTaxa = replacements.map(([incoming, outgoing]) => {
   const record = catalogBySlug.get(incoming);
@@ -49,9 +56,6 @@ const newTaxa = replacements.map(([incoming, outgoing]) => {
   return { ...record, status: "index_only" };
 });
 if (replacements.length !== archivedSlugs.size) throw new Error("Each atlas replacement must fill a distinct slot");
-for (const slug of [...modelsBySlug.keys(), ...illustrationsBySlug.keys()]) {
-  if (!catalogBySlug.has(slug)) throw new Error(`Web model has no matching species record: ${slug}`);
-}
 const committedTaxa = z.array(searchTaxonSchema).parse([...rawTaxa, ...newTaxa]).map((taxon) => {
   const dossier = catalogBySlug.get(taxon.slug);
   if (!dossier) return taxon;
@@ -61,18 +65,15 @@ const committedTaxa = z.array(searchTaxonSchema).parse([...rawTaxa, ...newTaxa])
   return { ...taxon, status: dossier.status };
 });
 const committedReferences = z.array(referenceRecordSchema).parse([...rawReferences, ...catalog.references]);
-const committedRecords = z.array(taxonRecordSchema).parse([
-  rawTyrannosaurusRex,
-  rawTriceratopsHorridus,
+const committedRecords = [
+  parseRecord(rawTyrannosaurusRex),
+  parseRecord(rawTriceratopsHorridus),
   ...catalogRecords,
-].map((record) => ({
-  ...record,
-  assets: { ...record.assets, mintModels: mintModelsBySlug.get(record.slug) },
-})));
+];
 
 const recordsBySlug = new Map(committedRecords.map((record) => [record.slug, record]));
-for (const slug of mintModelsBySlug.keys()) {
-  if (!recordsBySlug.has(slug)) throw new Error(`Mint model has no matching species record: ${slug}`);
+for (const slug of modelsBySlug.keys()) {
+  if (!recordsBySlug.has(slug)) throw new Error(`Model has no matching species record: ${slug}`);
 }
 const searchIndex = committedTaxa.map((entry) => {
   const record = recordsBySlug.get(entry.slug);

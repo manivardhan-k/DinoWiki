@@ -40,6 +40,9 @@
     "^where was (?:the )?([a-z]{5,}) (?:found|discovered)$"
   ],
   "period": "^(?:same (?:geological )?(?:time )?period|same era)$",
+  "coexistence": "^(?:(?:did|could) (?:and )?(?:both )?(?:ever )?(?:live|exist) (?:together|with|alongside)|(?:did )?(?:and )?coexist)$",
+  "overview": "^(?:tell me about|what (?:is|was)|facts about|show me|what do we know about)$",
+  "profile_summary": "^(?:what (?:did|does|would) (?:the |a |an |it )?look like|describe (?:its |the )?appearance|what (?:was|is) (?:its |the )?appearance|description|appearance)$",
   "overlap": "^(?:same (?:geological )?time|same time as|contemporaries|contemporaneous|overlap(?: time)?)$",
   "earlier": "^(?:(?:came|comes|come) )?(?:first|earlier|older|before)$",
   "later": "^(?:(?:came|comes|come) )?(?:later|last|younger|after)$",

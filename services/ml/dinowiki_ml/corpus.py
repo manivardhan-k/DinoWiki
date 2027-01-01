@@ -127,6 +127,9 @@ def load_sources(root: Path | None = None, *, catalog: bool = False) -> Sources:
             raise CorpusError(f"unpublished dossier in registry: {slug}")
         claims = unique_by(dossier["claims"], "id")
         used = set(dossier["referenceIds"])
+        for measurement in dossier["measurements"]:
+            if (ref := measurement.get("referenceId")) and ref not in used:
+                raise CorpusError(f"unregistered measurement source in {slug}: {ref}")
         for claim in claims.values():
             used.update(claim["referenceIds"])
         if missing := used.difference(refs):
@@ -187,10 +190,12 @@ def build_records(sources: Sources) -> list[Record]:
                                   claim_id, title, statement, f"{name}\n{title}\n{unit}",
                                   claim["referenceIds"], path, sources.hashes[path],
                                   f"{href}#claim-{claim_id}", "reviewed_dossier", 0, len(unit)))
+        measurement_refs = {f"measurements/{i}": [m["referenceId"]] for i, m in enumerate(dossier["measurements"])
+                            if m.get("referenceId")}
         for key, title, unit in field_units(dossier):
             records.append(Record(f"field:{slug}:{key}:{version}", "field", slug, version,
                                   f"/{key}", title, unit, f"{name}\n{title}\n{unit}",
-                                  [], path, sources.hashes[path], href, "reviewed_dossier", 0, len(unit)))
+                                  measurement_refs.get(key, []), path, sources.hashes[path], href, "reviewed_dossier", 0, len(unit)))
     return records
 
 

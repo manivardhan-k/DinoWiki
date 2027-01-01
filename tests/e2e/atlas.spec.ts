@@ -1,92 +1,96 @@
 import { expect, test } from "@playwright/test";
+import models from "../../data/taxa/assets/models.json" with { type: "json" };
 
-test("opens the atlas home on a phone and goes back home from a dinosaur record", async ({ page }) => {
+test("opens a featured model from the collection", async ({ page }) => {
+  await page.goto("/");
+  const featured = page.getByRole("main").getByRole("link", { name: /Triceratops horridus/ });
+  const render = featured.locator("img");
+  await expect(render).toBeVisible();
+  await expect.poll(() => render.evaluate((image: HTMLImageElement) => image.naturalWidth)).toBeGreaterThan(0);
+  await expect(featured).toContainText("3D");
+  expect((await page.request.get("/local-triceratops/dailyart-triceratops.glb")).status()).toBe(404);
+  await featured.click();
+  await expect(page).toHaveURL(/\/taxa\/triceratops-horridus$/);
+  await expect(page.getByRole("heading", { name: "Triceratops horridus" })).toBeVisible();
+  await expect(page.locator("figure figcaption")).toContainText("Two long brow horns");
+});
+
+test("uses the mobile collection and returns home from a record", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto("/");
-  await expect(page.getByRole("heading", { name: "Explore the dinosaur atlas" })).toBeVisible();
-  await expect(page.locator("html")).toHaveCSS("scroll-behavior", "smooth");
+  const heading = page.getByRole("heading", { name: "The Dinosaur Collection" });
+  await expect(heading).toBeInViewport();
   const nav = page.getByRole("navigation", { name: "Main navigation" });
-  await expect(nav.getByRole("link", { name: "3D models", exact: true })).toHaveCount(0);
-  await nav.getByRole("link", { name: "Dinosaurs", exact: true }).click();
-  await expect(page).toHaveURL(/\/#dinosaur-index$/);
-  await expect(page.getByRole("heading", { name: "Dinosaurs A–Z" })).toBeInViewport();
-  await page.locator("#dinosaur-index").getByRole("link", { name: /Triceratops horridus/ }).click();
+  await expect(nav.getByRole("link", { name: "3D Models" })).toBeVisible();
+  await expect(nav.getByRole("link", { name: "Collection" })).toHaveAttribute("aria-current", "page");
+  await page.getByRole("button", { name: "List view" }).click();
+  await page.getByRole("link", { name: /Triceratops horridus/ }).click();
   await expect(page.getByRole("heading", { name: "Triceratops horridus" })).toBeVisible();
   await page.getByRole("link", { name: "DinoWiki home" }).click();
   await expect(page).toHaveURL(/\/$/);
-  await expect(page.getByRole("heading", { name: "Explore the dinosaur atlas" })).toBeVisible();
+  await expect(heading).toBeInViewport();
 });
 
-test("browses the period controls and clears the directory filter", async ({ page }) => {
+test("combines filters, switches views and clears the directory", async ({ page }) => {
   await page.goto("/");
-  const triassic = page.getByRole("button", { name: /^Triassic/ });
-  const periodHeading = page.getByRole("heading", { name: "Browse by period" });
-  await triassic.press("Enter");
-
-  const directory = page.getByRole("region", { name: "Dinosaurs A–Z" });
-  await expect(triassic).toBeFocused();
-  await expect.poll(() => periodHeading.evaluate(heading => {
-    const top = heading.getBoundingClientRect().top;
-    return top >= 0 && top <= 24;
-  })).toBe(true);
-  await expect(directory.getByRole("heading")).toBeInViewport();
-  await expect(triassic).toHaveAttribute("aria-pressed", "true");
+  const directory = page.getByRole("region", { name: "The Dinosaur Collection" });
+  const period = directory.getByRole("combobox", { name: "Geological period" });
+  await period.selectOption("Triassic");
   await expect(directory.getByRole("listitem")).toHaveCount(3);
   await expect(directory.getByRole("link", { name: /Coelophysis/ })).toBeVisible();
-
+  await directory.getByRole("combobox", { name: "Diet" }).selectOption("plant");
+  await expect(directory.getByRole("listitem")).toHaveCount(1);
+  await directory.getByRole("button", { name: "List view" }).click();
+  await expect(directory.getByRole("link", { name: /Plateosaurus trossingensis/ })).toBeVisible();
   await directory.getByRole("searchbox").fill("Spinosaurus");
-  await expect(directory.getByText("No dinosaurs match these filters.")).toBeVisible();
-  await page.getByRole("button", { name: /^Jurassic/ }).click();
-  await expect.poll(() => periodHeading.evaluate(heading => {
-    const top = heading.getBoundingClientRect().top;
-    return top >= 0 && top <= 24;
-  })).toBe(true);
-  await expect(directory.getByText("No dinosaurs match these filters.")).toBeVisible();
+  await expect(directory.getByText("No matching species")).toBeVisible();
   await directory.getByRole("button", { name: "Clear filters" }).click();
   await expect(directory.getByRole("listitem")).toHaveCount(50);
   await expect(directory.getByRole("searchbox")).toBeFocused();
+  await directory.getByRole("checkbox", { name: "With 3D model" }).check();
+  await expect(directory.getByRole("listitem")).toHaveCount(Object.keys(models).length);
+  await directory.getByRole("combobox", { name: "Sort" }).selectOption("A–Z");
+  await expect(directory.getByRole("listitem").first()).toContainText("Acrocanthosaurus");
 });
 
-test("fades between Methodology and Dinosaurs and smoothly scrolls to the index", async ({ page }) => {
+test("Back restores the collection's filters and list view", async ({ page }) => {
+  await page.setViewportSize({ width: 375, height: 812 });
+  await page.goto("/");
+  const directory = page.getByRole("region", { name: "The Dinosaur Collection" });
+  const period = directory.getByRole("combobox", { name: "Geological period" });
+  const search = directory.getByRole("searchbox");
+  await period.selectOption("Triassic");
+  await directory.getByRole("button", { name: "List view" }).click();
+  await search.fill("Coe");
+  await directory.getByRole("link", { name: /Coelophysis bauri/ }).click();
+  await expect(page).toHaveURL(/\/taxa\/coelophysis-bauri$/);
+  await page.goBack();
+  await expect(period).toHaveValue("Triassic");
+  await expect(search).toHaveValue("Coe");
+  await expect(directory.getByRole("button", { name: "List view" })).toHaveAttribute("aria-pressed", "true");
+  await expect(directory.getByRole("listitem")).toHaveCount(1);
+});
+
+test("keeps the collection and methodology headings visible across navigation", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "no-preference" });
   await page.goto("/methodology");
-  const motion = await page.evaluateHandle(() => {
-    const state = { positions: [window.scrollY], arrivals: 0 };
-    window.addEventListener("scroll", () => state.positions.push(window.scrollY), { passive: true });
-    document.documentElement.addEventListener("animationstart", event => {
-      if (event.animationName === "atlas-page-fade" && event.pseudoElement.startsWith("::view-transition-new")) {
-        state.arrivals++;
-      }
-    });
-    return state;
-  });
-
   const nav = page.getByRole("navigation", { name: "Main navigation" });
-  await nav.getByRole("link", { name: "Dinosaurs", exact: true }).click();
-  await expect(page).toHaveURL(/\/#dinosaur-index$/);
-  const heading = page.getByRole("heading", { name: "Dinosaurs A–Z" });
-  await expect.poll(() => heading.evaluate(element => {
-    const top = element.getBoundingClientRect().top;
-    return top >= 0 && top <= 56;
-  })).toBe(true);
-  expect(await motion.evaluate(({ positions }) => new Set(positions).size)).toBeGreaterThan(2);
-  await expect.poll(() => motion.evaluate(({ arrivals }) => arrivals)).toBe(1);
-
-  await nav.getByRole("link", { name: "Methodology", exact: true }).press("Enter");
+  await nav.getByRole("link", { name: "Collection" }).click();
+  await expect(page.getByRole("heading", { name: "The Dinosaur Collection" })).toBeInViewport();
+  await expect(page.getByRole("searchbox")).toBeInViewport();
+  await nav.getByRole("link", { name: "Methodology" }).press("Enter");
   await expect(page).toHaveURL(/\/methodology$/);
   await expect(page.getByRole("heading", { level: 1 })).toBeInViewport();
-  await expect.poll(() => motion.evaluate(({ arrivals }) => arrivals)).toBe(2);
-  await motion.dispose();
 });
 
 test("opens the sourced Apatosaurus dossier without the discovery service", async ({ page }) => {
   await page.route("**/search/text", (route) => route.abort());
   await page.goto("/taxa/tyrannosaurus-rex");
-  await page.getByRole("button", { name: /search dinosaurs/i }).click();
+  await page.getByRole("banner").getByRole("button", { name: "Ask DinoWiki" }).click();
   await page.getByRole("combobox", { name: /search dinosaurs/i }).fill("Apatosaurus");
 
   const option = page.getByRole("option", {
-    name: /Apatosaurus ajax.*3D model available/i,
+    name: /Apatosaurus ajax/i,
   });
   await expect(option).toBeVisible();
   await option.click();
@@ -98,12 +102,16 @@ test("opens the sourced Apatosaurus dossier without the discovery service", asyn
     "href",
     /^https:\/\/paleobiodb\.org\/data1\.2\/taxa\/single\.json\?id=\d+/,
   );
-  await expect(page.getByLabel("Apatosaurus ajax 3D model")).toBeVisible();
+  const figure = page.locator("figure.atlas-model");
+  await expect(figure.getByLabel("Apatosaurus ajax 3D model")).toBeVisible();
+  await expect(figure.locator("figcaption")).toContainText("Life illustration");
+  await expect(figure.getByRole("link", { name: models["apatosaurus-ajax"][0].attribution }))
+    .toHaveAttribute("href", models["apatosaurus-ajax"][0].sourceUrl);
 });
 
 test("supports keyboard-only search selection and focus restoration", async ({ page }) => {
   await page.goto("/taxa/tyrannosaurus-rex");
-  const trigger = page.getByRole("button", { name: /search dinosaurs/i });
+  const trigger = page.getByRole("banner").getByRole("button", { name: "Ask DinoWiki" });
   await expect(trigger).toBeEnabled();
   await trigger.focus();
   await page.keyboard.press("Enter");
@@ -111,7 +119,7 @@ test("supports keyboard-only search selection and focus restoration", async ({ p
   const search = page.getByRole("combobox", { name: /search dinosaurs/i });
   await expect(search).toBeFocused();
   await page.keyboard.press("Tab");
-  await expect(page.getByRole("button", { name: /which dinos are from africa/i })).toBeFocused();
+  await expect(page.getByRole("button", { name: /how big was t. rex/i })).toBeFocused();
   await page.keyboard.press("Shift+Tab");
   await expect(search).toBeFocused();
   await search.press("Escape");
@@ -131,27 +139,20 @@ test("shows claim-level evidence, citation destinations, and methodology", async
   const research = page.getByRole("complementary", { name: "Tyrannosaurus rex research record" });
   const skinEvidence = page.getByRole("link", { name: "Skin evidence", exact: true });
   const skinClaim = research.locator("#claim-trex-scaled-skin");
-  // Watch the rendered frames during navigation. On a software renderer the
-  // 1.5s outline can fade before the click or viewport check returns.
-  async function expectHighlight(id: string, navigate: () => Promise<void>) {
-    await Promise.all([
-      page.waitForFunction((id) => {
-        const target = document.getElementById(id);
-        return target?.matches(":target") && getComputedStyle(target).outlineColor !== "rgba(0, 0, 0, 0)";
-      }, id, { polling: "raf", timeout: 5_000 }),
-      navigate(),
-    ]);
-  }
-
-  await expectHighlight("claim-trex-scaled-skin", () => skinEvidence.press("Enter"));
+  await expect(research.getByRole("link", { name: "Questions", exact: true })).toHaveCount(0);
+  await expect(research.getByRole("heading", { name: "Questions", exact: true })).toHaveCount(0);
+  await skinEvidence.press("Enter");
   await expect(page).toHaveURL(/#claim-trex-scaled-skin$/);
   await expect(skinClaim).toBeInViewport();
-  await expect(skinClaim).toHaveCSS("outline-color", "rgba(0, 0, 0, 0)");
-  await expectHighlight("claim-trex-scaled-skin", () => skinEvidence.click());
+  await expect(skinClaim).toHaveCSS("animation-name", "none");
+  await skinEvidence.click();
+  await expect(skinClaim).toBeInViewport();
 
   await expect(research.locator('a[href="#references"]')).toHaveCount(1);
-  await expectHighlight("references", () => research.getByRole("link", { name: "Sources", exact: true }).click());
+  await research.getByRole("link", { name: "Sources", exact: true }).click();
+  await expect(page).toHaveURL(/#references$/);
   await expect(research.locator("#references")).toBeInViewport();
+  await expect(research.locator("#references")).toHaveCSS("outline-style", "none");
   await expect(research.getByRole("heading", { name: "References" })).toBeInViewport();
   await expect(page.getByRole("heading", { name: "Reconstruction evidence" })).toBeVisible();
   await expect(page.getByText("Direct fossil evidence").first()).toBeVisible();
@@ -169,9 +170,9 @@ test("shows claim-level evidence, citation destinations, and methodology", async
   await expect(page.getByRole("heading", { name: /five evidence classes/i })).toBeVisible();
 });
 
-test("opens a credited T. rex life illustration without offering an absent skeleton", async ({ page }) => {
+test("opens a CC0 T. rex life illustration without offering an absent skeleton", async ({ page }) => {
   const paintLoaded = page.waitForResponse((response) =>
-    response.url().endsWith("/specimens/tyrannosaurus-rex/tyrant-king.glb") && response.ok(),
+    response.url().endsWith("/specimens/tyrannosaurus-rex/realistic-t-rex.glb") && response.ok(),
   );
   await page.goto("/taxa/tyrannosaurus-rex");
   await paintLoaded;
@@ -180,77 +181,58 @@ test("opens a credited T. rex life illustration without offering an absent skele
   const reset = figure.getByRole("button", { name: "Reset view" });
   await expect(figure.getByLabel("Tyrannosaurus rex 3D model")).toBeVisible();
   await expect(reset).toBeEnabled({ timeout: 30_000 });
-  await expect(figure.locator("figcaption")).toContainText(/Marcel Schanz.*Paleo Sphere/);
-  await expect(figure.getByRole("link", { name: "CC BY 4.0", exact: true })).toHaveAttribute("href", "https://creativecommons.org/licenses/by/4.0/");
+  await expect(figure.locator("figcaption")).not.toContainText(/Paleo Sphere|Schanz|Grab3D|Model source/);
   await expect(figure.getByRole("link", { name: "Skin evidence" })).toHaveAttribute("href", "#claim-trex-scaled-skin");
-  await expect(figure.getByRole("link", { name: "Model source" })).toHaveAttribute("href", /sketchfab\.com/);
-
   await expect(bones).toHaveCount(0);
 });
 
-test("keeps references clear when the T. rex research pane is resized", async ({ page }) => {
-  await page.setViewportSize({ width: 1024, height: 850 });
+test("keeps the research references aligned across desktop, tablet and phone widths", async ({ page }) => {
   await page.goto("/taxa/tyrannosaurus-rex");
-  await expect(page.getByRole("button", { name: "Reset view" })).toBeEnabled({ timeout: 30_000 });
-
-  const splitter = page.getByRole("separator", { name: "Resize research pane" });
   const pane = page.getByRole("complementary", { name: "Tyrannosaurus rex research record" });
-  const initialWidth = (await pane.boundingBox())!.width;
-  const handle = (await splitter.boundingBox())!;
-  expect(handle.width).toBe(1);
-  const x = handle.x + handle.width / 2;
-  const y = handle.y + handle.height / 2;
-  await page.mouse.move(x + 4, y);
-  await page.mouse.down();
-  await page.mouse.move(x - 126, y, { steps: 6 });
-  await page.mouse.up();
-  expect((await pane.boundingBox())!.width).toBeGreaterThan(initialWidth + 100);
-
-  await splitter.press("Home");
-  await expect(splitter).toHaveAttribute("aria-valuenow", "32");
-  await pane.getByRole("link", { name: "Sources", exact: true }).click();
   const references = pane.locator(".reference-list li");
   await expect(references).toHaveCount(13);
-  expect(await references.evaluateAll((rows) => rows.every((row) => {
-    const label = row.querySelector(".reference-list__type")!.getBoundingClientRect();
-    const title = row.querySelector("a")!.getBoundingClientRect();
-    return label.right < title.left && title.right <= row.getBoundingClientRect().right;
-  }))).toBe(true);
+  for (const width of [1280, 820, 768, 320]) {
+    await page.setViewportSize({ width, height: 850 });
+    await pane.getByRole("link", { name: "Sources", exact: true }).click();
+    await expect(pane.getByRole("heading", { name: "References" })).toBeInViewport();
+    expect(await references.evaluateAll(rows => rows.every(row => {
+      const label = row.querySelector(".reference-list__type")!.getBoundingClientRect();
+      const title = row.querySelector("a")!.getBoundingClientRect();
+      return label.right < title.left && title.right <= row.getBoundingClientRect().right + 1;
+    }))).toBe(true);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+  }
 });
 
-test("keeps the Triceratops dossier usable without a model on a phone", async ({ page }) => {
+test("opens the Triceratops dossier with the configured model access on a phone", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto("/taxa/triceratops-horridus");
-  await expect(page.getByText("No 3D model is available for this dinosaur yet.")).toBeVisible();
-  await expect(page.locator("canvas")).toHaveCount(0);
+  await expect(page.getByLabel("Triceratops horridus 3D model")).toBeVisible();
+  await expect(page.getByRole("button", { name: "Reset view" })).toBeEnabled({ timeout: 25_000 });
+  await expect(page.locator("figure figcaption")).not.toContainText(/DailyArt|Paleo Sphere|Mint/);
+  await expect(page.getByRole("link", { name: "Skin evidence" })).toHaveAttribute("href", "#claim-triceratops-scaled-skin");
+  await page.getByRole("button", { name: "Turn right" }).click();
+  await page.getByRole("button", { name: "Reset view" }).click();
   await expect(page.getByRole("complementary", { name: "Triceratops horridus research record" })).toBeVisible();
 });
 
-test("switches between the credited Carnotaurus illustration and skeleton", async ({ page }) => {
-  await page.goto("/taxa/carnotaurus-sastrei");
-  const figure = page.locator("figure.atlas-model");
-  const reset = figure.getByRole("button", { name: "Reset view" });
-  await expect(reset).toBeEnabled({ timeout: 30_000 });
-  await expect(figure.locator("figcaption")).toContainText("carnotaurusarms");
-  const bones = figure.getByRole("button", { name: "Skeletal reconstruction" });
-  await bones.click();
-  await expect(bones).toHaveAttribute("aria-pressed", "true");
-  await expect(reset).toBeEnabled({ timeout: 30_000 });
-  await expect(figure.locator("figcaption")).toContainText("Magorius");
+test("Archaeopteryx only shows the living animal", async ({ page }) => {
+  await page.goto("/taxa/archaeopteryx-lithographica");
+  await expect(page.locator("figure figcaption")).toContainText("clawed fingers");
+  await expect(page.getByRole("button", { name: "Fossil cast" })).toHaveCount(0);
 });
 
 test("snaps and drags the model with the 3D orientation gizmo", async ({ page }) => {
   if (process.env.GITHUB_ACTIONS) test.setTimeout(120_000); // Software WebGL on the hosted runner.
-  await page.goto("/taxa/carnotaurus-sastrei");
-  await page.getByRole("button", { name: "Skeletal reconstruction" }).click();
+  await page.goto("/taxa/stegosaurus-stenops");
+  await expect(page.getByRole("button", { name: "Reset view" })).toBeEnabled({ timeout: 30_000 });
   await page.locator("figure.atlas-model summary").filter({ hasText: "View angles" }).click();
-  const canvas = page.getByLabel("Carnotaurus sastrei 3D model");
+  const canvas = page.getByLabel("Stegosaurus stenops 3D model");
   const gizmo = page.getByRole("group", { name: "3D orientation" });
   const top = gizmo.getByRole("button", { name: "Top view (+Z)", exact: true });
   await expect(gizmo.getByRole("button")).toHaveCount(6);
   await expect(page.getByRole("button", { name: "Rotate left", exact: true })).toHaveCount(0);
   await expect(page.getByRole("button", { name: "Resume rotation" })).toBeVisible();
-  await expect(page.getByRole("button", { name: "Reset view" })).toBeEnabled({ timeout: 30_000 });
 
   const bounds = (await canvas.boundingBox())!;
   const clip = {
@@ -291,16 +273,15 @@ test("snaps and drags the model with the 3D orientation gizmo", async ({ page })
 });
 
 test("rolls around the line of sight without orbiting away from a snapped view", async ({ page }) => {
-  if (process.env.GITHUB_ACTIONS) test.setTimeout(120_000); // Software WebGL on the hosted runner.
-  await page.goto("/taxa/carnotaurus-sastrei");
-  await page.getByRole("button", { name: "Skeletal reconstruction" }).click();
+  test.setTimeout(120_000);
+  await page.goto("/taxa/archaeopteryx-lithographica");
+  await expect(page.getByRole("button", { name: "Reset view" })).toBeEnabled({ timeout: 30_000 });
   await page.locator("figure.atlas-model summary").filter({ hasText: "View angles" }).click();
   const gizmo = page.getByRole("group", { name: "3D orientation" });
   const roll = gizmo.getByRole("slider", { name: "Roll view" });
   const top = gizmo.getByRole("button", { name: "Top view (+Z)", exact: true });
   await expect(gizmo).toBeVisible();
   await expect(page.getByRole("button", { name: "Resume rotation" })).toBeVisible();
-  await expect(page.getByRole("button", { name: "Reset view" })).toBeEnabled({ timeout: 30_000 });
   await top.click();
   await expect(top).toHaveAttribute("aria-pressed", "true");
 
@@ -310,7 +291,7 @@ test("rolls around the line of sight without orbiting away from a snapped view",
     y: parseFloat((element as HTMLElement).style.getPropertyValue("--axis-y")),
   }));
   const before = await axisPosition();
-  const canvas = page.getByLabel("Carnotaurus sastrei 3D model");
+  const canvas = page.getByLabel("Archaeopteryx lithographica 3D model");
   const area = (await canvas.boundingBox())!;
   const clip = {
     x: Math.round(area.x + area.width / 4),
@@ -338,7 +319,6 @@ test("rolls around the line of sight without orbiting away from a snapped view",
 
   await canvas.press("q");
   await expect(roll).toHaveAttribute("aria-valuenow", "75");
-  await page.getByRole("button", { name: "Life illustration" }).click();
   await expect(page.getByRole("button", { name: "Reset view" })).toBeEnabled({ timeout: 30_000 });
   await expect(roll).toHaveAttribute("aria-valuenow", "75");
   await page.getByRole("button", { name: "Reset view" }).click();
@@ -365,17 +345,19 @@ test("hydrates with Grammarly attributes on the document body", async ({ page })
 
   await page.goto("/taxa/triceratops-horridus");
   await expect(page.locator("body")).toHaveAttribute("data-gr-ext-installed", "");
-  await page.getByRole("button", { name: /search dinosaurs/i }).click();
+  await page.getByRole("banner").getByRole("button", { name: "Ask DinoWiki" }).click();
   await expect(page.getByRole("combobox", { name: /search dinosaurs/i })).toBeFocused();
   expect(hydrationErrors).toEqual([]);
 });
 
 test("opens a previously published research link on a phone", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "no-preference" });
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto("/taxa/megalosaurus-bucklandii");
+  await expect(page.locator("html")).toHaveCSS("scroll-behavior", "smooth");
 
   await expect(page.getByRole("heading", { name: "Megalosaurus bucklandii" })).toBeVisible();
-  await expect(page.getByText("No 3D model is available for this dinosaur yet.")).toBeVisible();
+  await expect(page.locator("figure.atlas-model, canvas")).toHaveCount(0);
   const record = page.getByRole("complementary", { name: "Megalosaurus bucklandii research record" });
   await expect(record.getByRole("heading", { name: "Overview" })).toBeVisible();
   await record.getByRole("link", { name: "Sources", exact: true }).click();
@@ -388,15 +370,24 @@ test("honors the operating system reduced-motion preference", async ({ browser }
   const page = await context.newPage();
   await page.goto("/");
   await expect(page.locator("html")).toHaveCSS("scroll-behavior", "auto");
-  await expect(page.locator("figure svg[viewBox='0 0 600 380']")).toHaveCSS("animation-name", "none");
-
-  await page.getByRole("link", { name: "Browse dinosaurs" }).click();
-  await expect(page.getByRole("heading", { name: "Dinosaurs A–Z" })).toBeInViewport();
+  const firstModel = page.locator("main li img").first();
+  await firstModel.hover();
+  await expect(firstModel).toHaveCSS("transform", "none");
+  const duration = await firstModel.evaluate(image => getComputedStyle(image).transitionDuration);
+  expect(Number.parseFloat(duration)).toBeLessThanOrEqual(duration.endsWith("ms") ? .01 : .00001);
+  await page.getByRole("button", { name: "List view" }).click();
+  await expect(page.getByRole("button", { name: "List view" })).toHaveAttribute("aria-pressed", "true");
   await page.goto("/taxa/tyrannosaurus-rex");
 
+  await expect(page.locator("html")).toHaveCSS("scroll-behavior", "auto");
+  await page.getByRole("banner").getByRole("button", { name: "Ask DinoWiki" }).click();
+  await expect(page.getByRole("dialog")).toHaveCSS("animation-name", "none");
+  await page.keyboard.press("Escape");
+  await expect(page.getByRole("dialog")).toHaveCount(0);
   await expect.poll(() =>
     page.evaluate(() => window.matchMedia("(prefers-reduced-motion: reduce)").matches),
   ).toBe(true);
+  await expect(page.getByRole("button", { name: "Reset view" })).toBeEnabled({ timeout: 30_000 });
   await page.locator("figure.atlas-model summary").filter({ hasText: "View angles" }).click();
   await expect(page.getByRole("button", { name: /resume rotation/i })).toBeVisible();
   const animationDurationMs = await page.locator("body").evaluate((body) => {

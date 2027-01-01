@@ -1,6 +1,6 @@
 # DinoWiki discovery progress
 
-> These notes describe experiments from December 2026. Counts, inputs and features reflect each stage. The current atlas omits the experimental renders and walkthroughs. See the [README](../README.md#verification-commands) for current setup and verification.
+> These notes describe experiments from December 2026. Counts, inputs and features reflect each stage. The current atlas omits the experimental renders and walkthroughs. See the [release guide](local-release.md#verification-commands) for current setup and verification.
 
 ## December 4, 2026 · baseline and decisions
 

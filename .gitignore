@@ -2,6 +2,7 @@
 .local-tools/
 tripo-out/
 *.blend1
+__pycache__/
 node_modules
 .next/
 /tsconfig.tsbuildinfo
@@ -13,3 +14,4 @@ playwright/.cache/
 .env*
 !.env.example
 .DS_Store
+/next-env.d.ts

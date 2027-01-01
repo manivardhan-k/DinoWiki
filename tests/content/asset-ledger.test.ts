@@ -6,7 +6,7 @@ const publicMedia = {
   sha256: "a".repeat(64),
   sourceUrl: "https://example.org/source",
   sourceRecord: "fixture",
-  license: "CC BY 4.0",
+  license: "CC0 1.0",
   attribution: "Example creator",
   commercial: true,
   shareAlike: false,
@@ -26,7 +26,7 @@ describe("export asset ledger", () => {
 
   it.each([
     { status: "unverified" }, { status: "partially verified" }, { commercial: null },
-    { license: "CC BY-NC 4.0" }, { license: "CC BY-SA 4.0" }, { license: null },
+    { license: "CC BY 4.0" }, { license: "CC BY-NC 4.0" }, { license: "CC BY-SA 4.0" }, { license: null },
     { noncommercial: true }, { shareAlike: true }, { visibility: "internal" },
     { attribution: null }, { sourceUrl: null }, { sha256: "b".repeat(64) },
   ])("rejects a policy or integrity violation %j", (changes) => {

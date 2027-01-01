@@ -1,126 +1,188 @@
 "use client";
 
-import { Check, ChevronDown, Search } from "lucide-react";
+import { ArrowRight, Box, ChevronDown, LayoutGrid, List, Search, ScrollText } from "lucide-react";
+import Image from "next/image";
 import Link from "next/link";
-import { useRef, useState, type CSSProperties } from "react";
+import { useRef, useState, useSyncExternalStore } from "react";
 import type { SearchTaxon } from "../../lib/content/schemas";
 import { searchTaxa } from "../../lib/search/search";
-import styles from "../../app/home.module.css";
+import { candidateName } from "../../lib/discovery/research";
+import { ResearchName, useSavedResearch } from "../research/PublicResearch";
+import research from "../research/PublicResearch.module.css";
+import s from "../../app/home.module.css";
 
-const periods = [
-  { label: "Triassic", start: 252, end: 201 },
-  { label: "Jurassic", start: 201, end: 143 },
-  { label: "Cretaceous", start: 143, end: 66 },
-] as const;
+type Entry = SearchTaxon & { period?: string; diet?: string; region?: string };
+const examples = ["How big was T. rex?", "Which dinosaurs lived in Africa?", "Did Velociraptor have feathers?"];
+const initialFilters = { name: "", period: "", diet: "", modelsOnly: false, list: false, sort: "Featured" };
+const filterEvent = "dinowiki:collection-filters";
 
-const periodColumns = periods.map(({ start, end }) => `minmax(0, ${start - end}fr)`).join(" ");
+function subscribeToFilters(callback: () => void) {
+  window.addEventListener(filterEvent, callback);
+  window.addEventListener("popstate", callback);
+  return () => {
+    window.removeEventListener(filterEvent, callback);
+    window.removeEventListener("popstate", callback);
+  };
+}
 
-type Period = (typeof periods)[number]["label"];
-type DirectoryTaxon = SearchTaxon & { period?: string };
+function readFilters(): string {
+  return window.history.state?.dinoWikiCollection ?? "";
+}
 
-export function DinosaurDirectory({ taxa }: { taxa: DirectoryTaxon[] }) {
-  const [name, setName] = useState("");
-  const [modelsOnly, setModelsOnly] = useState(false);
-  const [period, setPeriod] = useState<Period | null>(null);
-  const periodHeading = useRef<HTMLHeadingElement>(null);
+const readInitialFilters = () => "";
+
+function ask(value: string) {
+  window.dispatchEvent(new CustomEvent("dinowiki:ask", { detail: value.trim() }));
+}
+
+export function DinosaurDirectory({ taxa }: { taxa: Entry[] }) {
   const nameInput = useRef<HTMLInputElement>(null);
-  const normalizedName = name.trim();
-  const nameMatches = normalizedName ? new Set(searchTaxa(normalizedName, taxa).map(({ slug }) => slug)) : null;
-  const shown = taxa.filter((taxon) => (
-    (!nameMatches || nameMatches.has(taxon.slug)) &&
-    (!modelsOnly || taxon.hasModel) &&
-    (!period || taxon.period?.endsWith(period))
-  ));
-  const modelCount = taxa.filter(({ hasModel }) => hasModel).length;
-  const filtersActive = Boolean(normalizedName || modelsOnly || period);
+  const stored = useSyncExternalStore(subscribeToFilters, readFilters, readInitialFilters);
+  const filters: typeof initialFilters = stored ? JSON.parse(stored) : initialFilters;
+  const [typedName, setTypedName] = useState<string | null>(null);
+  const { period, diet, modelsOnly, list, sort } = filters;
+  const name = typedName ?? filters.name;
+  const query = name.trim();
+  const question = /\?|^(how|what|where|when|who|why|which|did|was|were|can|is|do|are|does|tell|show)\b/i.test(query);
+  const records = useSavedResearch();
+  const saved = period || diet || modelsOnly || question ? [] :
+    records.filter(page => page.name.toLowerCase().includes(query.toLowerCase()));
+  const results = query && !question ? searchTaxa(query, taxa) : null;
+  const matches = results ? new Set(results.map(t => t.slug)) : null;
+  const candidate = results && !results.some(t => !t.spellingSuggestion) && !saved.length && !period && !diet && !modelsOnly
+    ? candidateName(query) : "";
+  const shown = taxa.filter(t =>
+    (!matches || matches.has(t.slug)) &&
+    (!period || t.period?.endsWith(period)) &&
+    (!diet || t.diet?.includes(diet)) &&
+    (!modelsOnly || t.hasModel)
+  );
+  if (sort !== "Featured") {
+    shown.sort((a, b) => a.scientificName.localeCompare(b.scientificName) * (sort === "A–Z" ? 1 : -1));
+  }
 
-  function choosePeriod(value: Period) {
-    setPeriod((current) => current === value ? null : value);
-    periodHeading.current?.scrollIntoView({ block: "start" });
+  function updateFilters(changes: Partial<typeof initialFilters>) {
+    const next = JSON.stringify({ ...filters, name, ...changes });
+    if (next === stored) return;
+    // Keep each collection entry independent when the user goes Back or Forward.
+    window.history.replaceState({ ...window.history.state, dinoWikiCollection: next }, "");
+    window.dispatchEvent(new Event(filterEvent));
   }
 
   function clearFilters() {
-    setName("");
-    setModelsOnly(false);
-    setPeriod(null);
+    updateFilters({ name: "", period: "", diet: "", modelsOnly: false });
+    setTypedName(null);
     nameInput.current?.focus({ preventScroll: true });
   }
 
   return (
-    <>
-      <section className={styles.periodSection} aria-labelledby="period-heading">
-        <div className={styles.periodHeader}>
-          <h2 id="period-heading" ref={periodHeading}>Browse by period</h2>
-          <a href="https://stratigraphy.org/chart/">Geologic time scale</a>
+    <section className={s.collection} id="dinosaur-index" aria-labelledby="collection-title">
+      <h1 id="collection-title">The Dinosaur Collection</h1>
+      <form role="search" className={s.search} onSubmit={event => {
+        event.preventDefault();
+        updateFilters({});
+        ask(query);
+      }}>
+        <Search aria-hidden size={23} strokeWidth={1.7} />
+        <input ref={nameInput} type="search" aria-label="Search by name or ask a question" value={name}
+          onChange={e => setTypedName(e.target.value)}
+          onBlur={() => { if (typedName !== null) { updateFilters({}); setTypedName(null); } }}
+          placeholder="Search or ask a question" maxLength={500} />
+        <button aria-label="Ask DinoWiki" type="submit">
+          <span>Ask<span className={s.askSuffix}> DinoWiki</span></span> <ArrowRight aria-hidden size={20} />
+        </button>
+      </form>
+      <div className={s.examples}>
+        Try asking
+        {examples.map(q => <button key={q} onClick={() => ask(q)}>{q}</button>)}
+      </div>
+
+      <div className={s.bar}>
+        <div className={s.filters}>
+          <label className={s.select}>
+            <select aria-label="Geological period" value={period} onChange={e => updateFilters({ period: e.target.value })}>
+              <option value="">All periods</option>
+              {["Triassic", "Jurassic", "Cretaceous"].map(p => <option key={p}>{p}</option>)}
+            </select>
+            <ChevronDown aria-hidden size={15} />
+          </label>
+          <label className={s.select}>
+            <select aria-label="Diet" value={diet} onChange={e => updateFilters({ diet: e.target.value })}>
+              <option value="">All diets</option>
+              <option value="plant">Plant eaters</option>
+              <option value="meat">Meat eaters</option>
+              <option value="mixed">Mixed diet</option>
+            </select>
+            <ChevronDown aria-hidden size={15} />
+          </label>
+          <label className={s.check}>
+            <input type="checkbox" checked={modelsOnly} aria-label="With 3D model" onChange={e => updateFilters({ modelsOnly: e.target.checked })} />
+            <span>With 3D model</span><span>3D model</span>
+          </label>
         </div>
-        <div aria-labelledby="period-heading" className={styles.periodTrack} role="group"
-          style={{ "--period-columns": periodColumns } as CSSProperties}>
-          {periods.map(({ label, start, end }) => {
-            const selected = period === label;
-            const Indicator = selected ? Check : ChevronDown;
-            return (
-              <button aria-controls="dinosaur-index" aria-pressed={selected} className={styles.periodOption}
-                key={label} onClick={() => choosePeriod(label)} type="button">
-                <span>{label}</span>
-                <small>{start}–{end} million years ago</small>
-                <Indicator aria-hidden="true" size={18} />
-              </button>
-            );
-          })}
-        </div>
-      </section>
-      <section className={styles.index} id="dinosaur-index" aria-labelledby="index-heading" tabIndex={-1}>
-        <div className={styles.indexHeading}>
-          <div>
-            <h2 id="index-heading">Dinosaurs A–Z</h2>
-            <p>{taxa.length} research records, {modelCount} with 3D models</p>
+        <div className={s.view}>
+          <div className={s.count}>
+            <span aria-live="polite">{shown.length} species</span>
+            {(period || diet || modelsOnly || matches) && (
+              <button className={s.clear} onClick={clearFilters} aria-label="Clear filters">Clear</button>
+            )}
           </div>
-          <div className={styles.filters}>
-            <label className={styles.filterField}>
-              Filter by name
-              <span>
-                <Search aria-hidden="true" size={17} strokeWidth={1.75} />
-                <input
-                  autoComplete="off"
-                  maxLength={100}
-                  name="dinosaur-name"
-                  onChange={(event) => setName(event.target.value)}
-                  placeholder="e.g. Triceratops…"
-                  ref={nameInput}
-                  type="search"
-                  value={name}
-                />
-              </span>
-            </label>
-            <label className={styles.filterCheck}>
-              <input checked={modelsOnly} onChange={(event) => setModelsOnly(event.target.checked)} type="checkbox" />
-              With 3D models
-            </label>
-          </div>
+          <label className={s.select}>
+            <select aria-label="Sort" value={sort} onChange={e => updateFilters({ sort: e.target.value })}>
+              <option>Featured</option><option>A–Z</option><option>Z–A</option>
+            </select>
+            <ChevronDown aria-hidden size={15} />
+          </label>
+          <button aria-label="Grid view" aria-pressed={!list} onClick={() => updateFilters({ list: false })}>
+            <LayoutGrid aria-hidden size={19} />
+          </button>
+          <button aria-label="List view" aria-pressed={list} onClick={() => updateFilters({ list: true })}>
+            <List aria-hidden size={21} />
+          </button>
         </div>
-        <div className={styles.resultsMeta}>
-          <p aria-live="polite" className={styles.resultCount}>
-            {filtersActive && `${shown.length} ${shown.length === 1 ? "record" : "records"}${period ? ` · ${period}` : ""}`}
-          </p>
-          {filtersActive && <button className={styles.clearFilters} onClick={clearFilters} type="button">Clear filters</button>}
+      </div>
+
+      {candidate && <ResearchName key={candidate} name={candidate} />}
+      {shown.length === 0 && !candidate && !saved.length && (
+        <div className={s.empty}>
+          <h2>No matching species</h2>
+          <p>Try a different name or <button className={s.clear} onClick={clearFilters}>clear the filters</button>.</p>
         </div>
-        {shown.length ? (
-          <ul className={styles.directory}>
-            {shown.map((taxon) => (
-              <li key={taxon.slug}>
-                <Link href={`/taxa/${taxon.slug}`} prefetch={false}>
-                  <em>{taxon.scientificName}</em>
-                  {taxon.hasModel && <small>3D model</small>}
-                </Link>
-              </li>
-            ))}
-          </ul>
-        ) : (
-          <div className={styles.empty}>
-            <p>No dinosaurs match these filters.</p>
-          </div>
-        )}
-      </section>
-    </>
+      )}
+      <ul className={list ? s.list : s.gallery}>
+        {shown.map((t, i) => (
+          <li className={t.hasModel ? undefined : s.evidence} key={t.slug}>
+            <Link href={"/taxa/" + t.slug} prefetch={false}>
+              <div className={s.plate}>
+                {t.hasModel ? (
+                  <>
+                    <Image src={"/gallery/" + t.slug + ".webp"} alt="" fill unoptimized loading={i < 3 ? "eager" : "lazy"} />
+                    <span><Box aria-hidden size={16} strokeWidth={1.6} /> 3D</span>
+                  </>
+                ) : (
+                  <><ScrollText aria-hidden size={32} strokeWidth={1.25} /> Research record</>
+                )}
+              </div>
+              <div className={s.caption}>
+                <h2>{t.scientificName}</h2>
+                <p>
+                  {t.period && <span>{t.period}</span>}
+                  {t.region && <span>{t.region}</span>}
+                </p>
+              </div>
+              <ArrowRight className={s.arrow} aria-hidden size={20} />
+            </Link>
+          </li>
+        ))}
+      </ul>
+      {saved.length > 0 && <section className={research.saved} aria-labelledby="saved-title">
+        <h2 id="saved-title">Saved research</h2>
+        <p>Pages created on this device from public sources. These haven’t been reviewed for the atlas.</p>
+        {saved.map(page => <Link key={page.slug} href={"/research/" + page.slug} prefetch={false}>
+          {page.name} <ArrowRight aria-hidden size={18} />
+        </Link>)}
+      </section>}
+      {shown.some(t => t.hasModel) && <p className={s.credits}><Link href="/models/credits">Model and image credits</Link></p>}
+    </section>
   );
 }

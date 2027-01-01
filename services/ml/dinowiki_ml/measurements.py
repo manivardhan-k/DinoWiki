@@ -904,28 +904,32 @@ def measurement_answer(sparse, dense, papers, query, scope, measure, sources):
             stage=measure.stage if (slug, specimen) in staged else None,
         )
         named_fields = {title for owner, alias, title in headings if (slug, specimen) == (owner, alias)}
-        literature = [] if measure.museum_only or named_fields else readings(
-            paper_sparse, paper_dense, query, slug, current, sources, papers=True, specimen=specimen
-        )
+        # Use the profile's whole-animal estimate for general questions. A
+        # particular study, specimen or method can describe a different sample.
         atlas = [] if measure.papers_only and not measure.museum_only else readings(
             sparse, dense, query, slug, current, sources, papers=False, specimen=specimen, named_fields=named_fields
         )
-        # A bound in a paper introduction is less informative than a
-        # complete interval for the same metric in a cited dossier.
-        options = literature or atlas
-        if literature and atlas and None in (literature[0].value["low"], literature[0].value["high"]):
-            complete = [option for option in literature + atlas
-                        if option.value["low"] is not None and option.value["high"] is not None]
-            options = complete or options
-        # A study's length range need not coincide with the atlas estimate.
-        # Keep the two sources separate for an unqualified size question.
-        if (len(plans) == 1 and measure.operation == "value" and current.label == "body length"
-                and not any((specimen, current.specimen, current.stage, measure.study_dates, measure.authors,
-                             measure.oldest_study, measure.endpoint, measure.qualifiers))
-                and literature and atlas and options is literature):
-            field = atlas[0]
-            if field.item["record_type"] == "field" and None not in (field.value["low"], field.value["high"]):
-                options = [literature[0], field, *literature[1:]]
+        general = (
+            current.label in {"body length", "body mass"} and not specimen and not current.specimen
+            and not current.posture and not current.without_tail and not current.oldest_study
+            and not LIMB_METHOD.search(current.prompt) and not current.papers_only
+            and (len(targets) > 1 or current.operation == "value")
+        )
+        profile = [r for r in atlas if general and r.item["record_type"] == "field"
+                   and re.fullmatch(r"(?:estimated |museum reference )?(?:adult )?(?:body )?(?:length|mass)",
+                                    r.item["title"], re.I)
+                   and None not in (r.value["low"], r.value["high"])]
+        if profile:
+            options = profile
+        else:
+            literature = [] if measure.museum_only or named_fields else readings(
+                paper_sparse, paper_dense, query, slug, current, sources, papers=True, specimen=specimen
+            )
+            options = literature or atlas
+            if literature and None in (literature[0].value["low"], literature[0].value["high"]):
+                complete = [option for option in literature + atlas
+                            if None not in (option.value["low"], option.value["high"])]
+                options = complete or literature
         if not options:
             return None
         per_target.append(options)
@@ -938,7 +942,7 @@ def measurement_answer(sparse, dense, papers, query, scope, measure, sources):
         if not matched:
             return None
         chosen = list(matched)
-    if len(plans) == 1 and not measure.oldest_study and measure.operation != "spread":
+    if len(plans) == 1 and not measure.oldest_study and measure.operation in {"comparison", "difference", "ratio", "overlap"}:
         primary = chosen[0]
         alternatives = [option for option in per_target[0][1:] if option.reference != primary.reference
                         and (option.value["low"], option.value["high"]) != (primary.value["low"], primary.value["high"])]
@@ -946,9 +950,7 @@ def measurement_answer(sparse, dense, papers, query, scope, measure, sources):
             alternatives = [option for option in alternatives if option.year > primary.year]
         elif measure.study_dates:
             alternatives = [option for option in alternatives if option.year in measure.study_dates]
-        if alternatives and (measure.operation != "value" or (
-            not plans[0][0][1] and primary.item["record_type"] != "field"
-        )):
+        if alternatives:
             chosen.append(alternatives[0])
 
     if measure.study_dates and not measure.study_dates <= {choice.year for choice in chosen}:

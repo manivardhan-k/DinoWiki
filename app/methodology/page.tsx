@@ -96,19 +96,37 @@ export default function MethodologyPage() {
           </div>
         </section>
 
-        <section aria-labelledby="mesh-limits" className="methodology-section methodology-section--split">
+        <section aria-labelledby="public-research" className="methodology-section methodology-section--split">
           <div>
-            <h2 id="mesh-limits">Generated meshes begin as drafts</h2>
+            <h2 id="public-research">How Ask DinoWiki researches a question</h2>
           </div>
           <div>
             <p>
-              A generated mesh is a draft—not scientific evidence. Its silhouette, joints, proportions,
-              integument, claws, teeth, and soft tissues must be corrected against the taxon brief before
-              publication. Automatic geometry can invent or omit anatomy even when an image looks convincing.
+              Ask checks the atlas, indexed studies and saved research first. For unanswered questions it can send a
+              dinosaur name and topic keywords to the Natural History Museum, Paleobiology Database, Europe PMC
+              and Wikipedia. It saves relevant passages locally, then selects a fact or excerpt with a source and date.
             </p>
             <p>
-              Color variants remain plausible unless pigment evidence is available for the relevant tissue.
-              Texture detail, cinematic lighting, and visual polish do not convert inference into fact.
+              You decide whether to save a page for a new dinosaur. DinoWiki checks the name against a museum or
+              fossil database first. Public results and saved pages haven’t been reviewed for the atlas.
+              If a search comes up short, other research may still exist.
+            </p>
+          </div>
+        </section>
+
+        <section aria-labelledby="mesh-limits" className="methodology-section methodology-section--split">
+          <div>
+            <h2 id="mesh-limits">What the models show</h2>
+          </div>
+          <div>
+            <p>
+              Each 3D view opens with a full-body illustration of the living animal. We only include a skeleton
+              as a second view when we have a complete reconstruction. Other profiles go straight to the research record.
+            </p>
+            <p>
+              Colours, posture and soft tissues are often inferred. Some illustrations use AI-generated
+              shapes or textures. We check the models from several angles. Their anatomy has not been
+              independently reviewed by a specialist.
             </p>
           </div>
         </section>

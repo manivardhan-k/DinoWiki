@@ -26,13 +26,13 @@ def resolve(row: dict, sources: Sources) -> dict:
         claim = next(c for c in record["claims"] if c["id"] == row["locator"])
         result.update(text=claim["claim"], confidence=claim["confidence"], evidence_class=claim["evidenceClass"],
                       reviewed_at=claim["reviewedAt"], competing_interpretation=claim.get("competingInterpretation"))
-        for ref_id in claim["referenceIds"]:
-            ref = sources.references[ref_id]
-            url = f"https://doi.org/{ref['doi']}" if ref.get("doi") else ref["url"]
-            result["references"].append({"id": ref_id, "title": ref["title"], "url": url})
     elif row["locator"].startswith("/measurements/"):
         position = int(row["locator"].split("/")[-1])
         result["confidence"] = record["measurements"][position]["confidence"]
+    for ref_id in row.get("source_ids", []):
+        ref = sources.references[ref_id]
+        url = f"https://doi.org/{ref['doi']}" if ref.get("doi") else ref["url"]
+        result["references"].append({"id": ref_id, "title": ref["title"], "url": url})
     return result
 
 

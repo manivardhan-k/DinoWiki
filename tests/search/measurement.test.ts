@@ -1,6 +1,13 @@
 import { expect, it } from "vitest";
 import { comparisonSummary, measurementValue, requestedMeasurementUnit, verifiesMeasurement, type MeasurementAnswer } from "../../lib/discovery/measurement";
 
+it("retains an approximate bound without stacking qualifiers", () => {
+  const lower = { evidence_id: "a", value_text: "About 10 m or more", unit: "m", low: 10, high: null } as const;
+  expect(measurementValue(lower, "m")).toBe("About 10 m or more");
+  const upper = { ...lower, value_text: "Approximately 10 m or less", low: null, high: 10 };
+  expect(measurementValue(upper, "cm")).toBe("About 1,000 cm or less");
+});
+
 it("checks the requested centimeters and the cited skull dimension before conversion", () => {
   const unit = requestedMeasurementUnit("How many centimetres long was the actually preserved skull?");
   expect(unit).toBe("cm");

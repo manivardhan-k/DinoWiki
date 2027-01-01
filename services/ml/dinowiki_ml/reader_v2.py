@@ -17,7 +17,7 @@ from .reader_contracts import (
 from .reader_facts import catalog_age, catalog_request, catalog_rows, make_catalog_block
 from .reader_locomotion import stage_gait
 from .reader_plan import independent_parts, topic_for
-from .reader_query import catalog_text, example_size, glossary_terms, reference_scope
+from .reader_query import RULES, catalog_text, example_size, glossary_terms, reference_scope
 from .reader_relevance import requested_action, review_excerpt, supports_finding
 from .retrieval import ranked
 
@@ -121,11 +121,18 @@ def responsive_uncertainty(part, sources, sparse, dense):
         query = "horn use fighting injury inference encounters display"
         accepts = lambda entry: ("horn" in topic_terms(entry["title"]) and
                                 HORN_USE.search(entry["text"]) and entry["competing_interpretation"])
-    elif "feather" in required and (FEATHER_EXTENT.search(part.query) or required <= {"feather", "really", "had", "probably"}):
-        if not required <= {"feather", "covering", "covered", "whole", "really", "actually", "probably", "extent"}:
+    elif required & {"feather", "feathered"} and (FEATHER_EXTENT.search(part.query)
+                                               or required <= {"feather", "feathered", "really", "had", "probably"}):
+        if not required <= {"feather", "feathered", "covering", "covered", "whole", "really", "actually",
+                            "probably", "extent", "had"}:
             return []
-        query = "feather plumage extent covering"
-        accepts = lambda entry: "feather" in topic_terms(entry["title"]) and bool(entry["competing_interpretation"])
+        query = "feather plumage extent covering integument"
+
+        def accepts(entry):
+            limitation = entry["competing_interpretation"]
+            # Scale impressions alone cannot settle the presence of feathers.
+            return bool(limitation and ("feather" in topic_terms(entry["title"])
+                                        or "filamentous covering" in limitation.casefold()))
     else:
         return []
 
@@ -288,6 +295,12 @@ class ReaderInputs:
             return self.resolve_catalog(part, lookup)
         if not self.sparse:
             return gap(part, "index_unavailable", "unavailable")
+        focus = catalog_text(part.scope.without_subject)
+        if len(part.subjects) == 1 and any(re.fullmatch(RULES[key], focus) for key in ("profile_summary", "overview")):
+            row = next((row for row in self.sparse.records if row["taxon_slug"] == part.subjects[0]
+                        and row["record_type"] == "field" and row["locator"] == "/summary"), None)
+            if row:
+                return self.quoted(part, [resolve(row, self.sources)])
         if gait := stage_gait(part.scope, self.sources, self.sparse, self.dense):
             status = "source_uncertain" if gait["evidence_class"] != "direct" else "answered"
             return self.quoted(part, [gait], status)

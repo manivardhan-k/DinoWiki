@@ -63,6 +63,8 @@ def age_operation(text, subject_count):
         return "oldest"
     if subject_count != 2:
         return None
+    if re.fullmatch(RULES["coexistence"], text):
+        return "overlap"
     if order := re.fullmatch(RULES["timeline"], text):
         oldest_first = order[1].startswith("oldest")
         return "earlier" if oldest_first == (order[2] == "first") else "later"

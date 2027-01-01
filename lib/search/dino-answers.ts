@@ -160,7 +160,12 @@ function asksForDiet(question: string) {
 function speciesAnswer(fact: DinoFacts, rest: string): DinoAnswer | undefined {
   let summary: string;
   let sources: FactSource[] | undefined;
-  if (asksForFossilLocations(rest)) {
+  if (new RegExp(rules.profile_summary).test(rest)) {
+    const record = getTaxon(fact.slug);
+    if (!record) return;
+    summary = record.summary;
+    sources = [{ label: "Species description", href: "/taxa/" + fact.slug + "#species-summary" }];
+  } else if (asksForFossilLocations(rest)) {
     summary = "Fossils have been found at the sites below.";
   } else if (/^(?:when (?:did|does) (?:it )?live|how (?:long|many years) ago (?:did|was) (?:it )?(?:live|alive)|when (?:was|were) (?:it )?(?:alive|around)|(?:what|which) (?:time |time period|period|era)(?: did (?:it )?live(?: in| during)?| was (?:it )?from)?|period)$/.test(rest)) {
     summary = whenItLived(fact);
@@ -171,9 +176,11 @@ function speciesAnswer(fact: DinoFacts, rest: string): DinoAnswer | undefined {
   } else if (/^(?:(?:what|which) (?:type|kind|group)(?: of (?:dino|dinosaur))? (?:(?:was|is)(?: it)?|(?:did|does) (?:it )?belong to)|how (?:was|is) (?:it )?classified|(?:type|kind|group))$/.test(rest)) {
     sources = fact.groupSources;
     summary = `It was ${/^[aeiou]/.test(fact.kind) ? "an" : "a"} ${fact.kind}.`;
-  } else if (/^(?:tell me about|what (?:is|was)|facts about|show me|what do we know about)$/.test(rest)) {
-    summary = `${whenItLived(fact)} ${fact.dietAnswer}`;
+  } else if (new RegExp(rules.overview).test(rest)) {
+    const record = getTaxon(fact.slug);
+    summary = [record?.summary, whenItLived(fact), fact.dietAnswer].filter(Boolean).join(" ");
     sources = [...fact.ageSources, ...fact.dietSources];
+    if (record) sources.unshift({ label: "Species description", href: "/taxa/" + fact.slug + "#species-summary" });
   } else {
     return undefined;
   }

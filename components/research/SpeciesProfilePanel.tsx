@@ -1,14 +1,11 @@
 import type { SpeciesProfile } from "../../lib/content/species-profiles";
 
-import { DinoQuestions } from "./DinoQuestions";
-
 interface SpeciesProfilePanelProps {
-  slug: string;
   scientificName: string;
   profile: SpeciesProfile;
 }
 
-export function SpeciesProfilePanel({ slug, scientificName, profile }: SpeciesProfilePanelProps) {
+export function SpeciesProfilePanel({ scientificName, profile }: SpeciesProfilePanelProps) {
   const { provenance } = profile;
 
   return (
@@ -18,7 +15,6 @@ export function SpeciesProfilePanel({ slug, scientificName, profile }: SpeciesPr
         {profile.snapshotDate && <time dateTime={profile.snapshotDate}>{profile.snapshotDate}</time>}
       </header>
       <div className="research-rail__body">
-        <DinoQuestions slug={slug} />
         <h2>Fossil record</h2>
         <p>Catalog data from the Paleobiology Database.</p>
         <dl className="fact-list">

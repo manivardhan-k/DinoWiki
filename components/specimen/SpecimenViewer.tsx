@@ -27,6 +27,7 @@ function AtlasModelViewer({ taxon, views }: { taxon: TaxonRecord; views: ModelVi
     <figure className="atlas-model">
       <ModelStage
         url={view.url}
+        previewUrl={selectedIndex === 0 ? `/gallery/${taxon.slug}.webp` : undefined}
         label={`${taxon.scientificName} 3D model`}
         lifeView={view.kind === "Life illustration"}
         initialDirection={view.initialDirection}
@@ -58,11 +59,14 @@ function AtlasModelViewer({ taxon, views }: { taxon: TaxonRecord; views: ModelVi
         )}
       </ModelStage>
       <figcaption aria-live="polite">
-        <p>{view.kind === "Skeleton illustration" && <strong>Skeleton illustration. </strong>}{view.description} {view.coveringClaimId && <a href={`#claim-${view.coveringClaimId}`}>Skin evidence</a>}</p>
-        <small>
-          {view.attribution} · <a href={view.sourceUrl}>Model source</a> · {view.licenseUrl ? <a href={view.licenseUrl}>{view.license}</a> : view.license}
-          {view.adaptationUrl && <> · <a href={view.adaptationUrl}>Adaptation details</a></>}
-        </small>
+        <p>{view.kind.endsWith("illustration") && <strong>{view.kind}. </strong>}{view.description} {view.coveringClaimId && <a href={`#claim-${view.coveringClaimId}`}>Skin evidence</a>}</p>
+        {view.license === "CC BY 4.0" && (
+          <p className="model-credit">
+            <a href={view.sourceUrl} target="_blank" rel="noreferrer">{view.attribution}</a>
+            {" · "}<a href={view.licenseUrl} target="_blank" rel="noreferrer">{view.license}</a>
+            {" · "}{view.modificationSummary}
+          </p>
+        )}
       </figcaption>
     </figure>
   );

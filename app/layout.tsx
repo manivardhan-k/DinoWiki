@@ -21,7 +21,7 @@ const newsreader = localFont({
   variable: "--type-newsreader",
 });
 
-export const viewport: Viewport = { themeColor: "#262821" };
+export const viewport: Viewport = { themeColor: "#ffffff" };
 
 export const metadata: Metadata = {
   title: {
@@ -33,7 +33,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: Readonly<{ children: ReactNode }>) {
   return (
-    <html className={`${instrument.variable} ${newsreader.variable}`} lang="en">
+    <html data-scroll-behavior="smooth" className={`${instrument.variable} ${newsreader.variable}`} lang="en">
       {/* Extensions such as Grammarly can add body attributes before hydration. */}
       <body suppressHydrationWarning>
         <a className="skip-link" href="#main-content">Skip to main content</a>

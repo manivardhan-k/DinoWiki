@@ -4,12 +4,52 @@ import saved from "../fixtures/reader-v2-responses.json" with { type: "json" };
 
 async function openReader(page: Page) {
   await page.goto("/");
-  await page.getByRole("button", { name: "Search dinosaurs", exact: true }).click();
+  await page.getByRole("banner").getByRole("button", { name: "Ask DinoWiki" }).click();
   const dialog = page.getByRole("dialog");
   const input = dialog.getByRole("combobox");
   await expect(input).toBeFocused();
   return { dialog, input };
 }
+
+test("a general size question agrees with the species profile and links to its measurements", async ({ page }) => {
+  test.skip(process.env.DINOWIKI_LIVE_TEST !== "1", "Requires the current local reader.");
+  const { dialog, input } = await openReader(page);
+  await input.fill("How long was T. rex?");
+  await input.press("Enter");
+  const answer = dialog.getByRole("region", { name: "Dinosaur answers" });
+  await expect(answer.locator("article strong")).toHaveText(["About 12–13 m"], { timeout: 20_000 });
+  await expect(answer.locator('a[href$="tyrannosaurus-rex#measurements"]')).toHaveCount(1);
+  await expect(answer).not.toContainText("11–12 m");
+  await input.fill("How long was T. rex? How big was it?");
+  await input.press("Enter");
+  await expect(answer.locator("article strong")).toHaveText(["About 12–13 m"]);
+  await expect(answer.getByRole("link")).toHaveCount(1);
+  await input.fill("How long was Argentinosaurus?");
+  await input.press("Enter");
+  await expect(answer.locator("article strong")).toHaveText(["About 35 m"]);
+  await expect(answer).toContainText("very incomplete remains");
+  await expect(answer.getByRole("link")).toHaveText("Natural History Museum, London");
+  await expect(answer.getByRole("link")).toHaveAttribute("href", "https://www.nhm.ac.uk/discover/dino-directory/argentinosaurus.html");
+  await input.fill("How long was Allosaurus?");
+  await input.press("Enter");
+  await expect(answer.locator("article strong")).toHaveText(["About 10 m or more"]);
+});
+
+test("keeps the study sample separate and preserves feather uncertainty", async ({ page }) => {
+  test.skip(process.env.DINOWIKI_LIVE_TEST !== "1", "Requires the current local reader.");
+  const { dialog, input } = await openReader(page);
+  const result = dialog.getByRole("region", { name: "Dinosaur answers" });
+  await input.fill("How long was T. rex in the 2011 study?");
+  await input.press("Enter");
+  await expect(result.locator("article strong")).toHaveText(["11–12 m"], { timeout: 20_000 });
+  await expect(result.getByRole("link")).toHaveText("Hutchinson et al. (2011)");
+  await expect(result.getByRole("link")).toHaveAttribute("href", "https://pmc.ncbi.nlm.nih.gov/articles/PMC3192160/#s2a");
+  await expect(result.locator("details")).toHaveCount(0);
+  await input.fill("Did T. rex have feathers?");
+  await input.press("Enter");
+  await expect(result).toContainText("small scales", { timeout: 20_000 });
+  await expect(result).toContainText("cannot by themselves rule out");
+});
 
 test("submits the original question and preserves its sourced diet and egg-weight gap", async ({ page }) => {
   const requests: string[] = [];
@@ -22,7 +62,7 @@ test("submits the original question and preserves its sourced diet and egg-weigh
   const { dialog, input } = await openReader(page);
   await input.fill(saved.D26.query);
   expect(requests).toEqual([]);
-  await dialog.getByRole("button", { name: "Search", exact: true }).click();
+  await dialog.getByRole("button", { name: "Ask", exact: true }).click();
   const answer = dialog.getByRole("region", { name: "Dinosaur answers" });
   await expect(answer).toContainText("It ate plants.");
   await expect(answer).toContainText("its eggs weigh");
@@ -56,7 +96,7 @@ test("names and catalog examples work before any evidence request", async ({ pag
   await expect(page).toHaveURL(/\/taxa\/velociraptor-mongoliensis$/);
   expect(posted).toEqual([]);
   controls = await openReader(page);
-  await controls.dialog.getByRole("button", { name: "Which dinos are from Africa?" }).click();
+  await controls.dialog.getByRole("button", { name: "Which dinosaurs lived in Africa?" }).click();
   await expect(controls.dialog.getByRole("region", { name: "Dinosaur answers" })).toContainText("Kentrosaurus");
   expect(posted).toEqual([]);
   await controls.input.fill("How big was T. rex?");
@@ -132,7 +172,7 @@ for (const [id, alter] of [
       await route.fulfill({ json: { ...body, request_id: request.request_id } });
     });
     const { input, dialog } = await openReader(page);
-    await input.fill(saved[id].query);
+    await input.fill(alter === "live paper" ? "How long was T. rex in the 2011 study?" : saved[id].query);
     await input.press("Enter");
     await expect(dialog.getByRole("status")).toContainText("could not be verified");
     await expect(dialog.getByRole("region", { name: "Dinosaur answers" })).toHaveCount(0);

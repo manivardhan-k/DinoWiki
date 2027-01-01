@@ -16,7 +16,6 @@ export function deriveViewerCapabilities(
         manifest.skeleton &&
         manifest.skeleton.alignedToExterior === true,
     ),
-    canExploreEvidenceSkeleton: Boolean(manifest.evidenceSkeleton),
     canChangeColor: hasReviewedExterior && manifest.colorVariants.length > 0,
     hasHotspots: hasReviewedExterior && manifest.hotspots.length > 0,
   };

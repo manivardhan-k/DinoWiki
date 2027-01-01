@@ -1,13 +1,29 @@
 import { describe, expect, it } from "vitest";
 import catalog from "../../data/taxa/index.json";
 import { getDinoFacts, whenItLived } from "../../lib/content/dino-facts";
-import { listTaxa } from "../../lib/content/repository";
+import { getTaxon, listTaxa } from "../../lib/content/repository";
 import { searchTaxonSchema } from "../../lib/content/schemas";
 import { answerDinoQuestion } from "../../lib/search/dino-answers";
 
 // Older catalog cases exercise the original index, including archived names.
 const taxa = catalog.map(row => searchTaxonSchema.parse(row));
 const activeTaxa = listTaxa();
+
+it("supports appearance questions for species without images, without guessing about body parts", () => {
+  for (const entry of activeTaxa) {
+    const result = answerDinoQuestion("What did " + entry.scientificName + " look like?", activeTaxa);
+    expect(result).toMatchObject({ kind: "species", summary: getTaxon(entry.slug)?.summary,
+      sources: [{ href: "/taxa/" + entry.slug + "#species-summary" }] });
+  }
+  expect(answerDinoQuestion("What did Allosaurus eggs look like?", activeTaxa).kind).toBe("unsupported");
+});
+
+it("distinguishes fossil age overlap from evidence of an encounter", () => {
+  expect(answerDinoQuestion("Did T. rex live with Stegosaurus?", activeTaxa))
+    .toMatchObject({ summary: expect.stringContaining("age ranges do not overlap") });
+  expect(answerDinoQuestion("Did Tyrannosaurus and Triceratops live together?", activeTaxa))
+    .toMatchObject({ summary: expect.stringContaining("possible overlap") });
+});
 
 it("answers a follow-up about a selection only for the selected species", () => {
   const question = "Which dinosaurs were found in Morocco";

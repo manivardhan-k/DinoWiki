@@ -203,6 +203,8 @@ export function measurementValue(value: Reading, unit: Unit, endpoint?: "low" | 
     return `Less than ${rangeText(high, high, unit)}`;
   }
   const estimate = /^(?:about|approximately|roughly|around|[~∼≈])/i.test(value.value_text) ? "About " : "";
+  if (estimate && high === null && low !== null) return estimate + rangeText(low, low, unit) + " or more";
+  if (estimate && low === null && high !== null) return estimate + rangeText(high, high, unit) + " or less";
   return estimate + rangeText(low, high, unit);
 }
 

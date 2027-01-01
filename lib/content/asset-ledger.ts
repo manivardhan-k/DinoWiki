@@ -33,9 +33,13 @@ export function validateAssetLedger(ledger: unknown, files: ReadonlyMap<string, 
   const internalHashes = new Set<string>();
   for (const asset of result.data.assets) {
     const { path, visibility, sha256 } = asset;
+    const allowed = path.startsWith("app/fonts/") ? asset.license === "OFL-1.1"
+      : asset.license === "CC0 1.0" ||
+        (asset.license === "CC BY 4.0" && asset.licenseUrl === "https://creativecommons.org/licenses/by/4.0/" &&
+          asset.sourceUrl?.startsWith("https://sketchfab.com/3d-models/"));
     if (asset.status !== "verified" || visibility !== "public" || asset.commercial !== true ||
         asset.noncommercial !== false || asset.shareAlike !== false ||
-        !["CC0 1.0", "CC BY 4.0", "OFL-1.1"].includes(asset.license ?? "")) {
+        !allowed) {
       errors.push(`Asset outside export policy: ${path}`);
     }
     if (listed.has(path)) errors.push(`Duplicate ledger entry: ${path}`);

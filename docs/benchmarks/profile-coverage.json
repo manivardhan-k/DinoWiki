@@ -1,0 +1,27 @@
+{
+  "versions": {
+    "atlas": "8c4eeafbbd0d8f51bbbc37a66b8ac2615d1f594e5441d969aaa3bafd86c7f16a",
+    "facts": "3d8e3b48dc3b6c082396b9208e096242d54bec6cd9af63dfcd661f877900f9f5",
+    "literature": "ea1cdfce9f40e02eb0046b40f8e493c734a931bf5c848379c7b1db8691d96d59"
+  },
+  "profiles": 50,
+  "prompts": 550,
+  "complete_profiles": {
+    "diet": 50,
+    "when": 50,
+    "where": 50,
+    "length": 50,
+    "mass": 50,
+    "overview": 50
+  },
+  "paired_questions": 250,
+  "matching_pairs": {
+    "diet": 50,
+    "when": 50,
+    "where": 50,
+    "length": 50,
+    "mass": 50
+  },
+  "source_checks_passed": 550,
+  "source_mismatches": []
+}

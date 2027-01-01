@@ -24,6 +24,25 @@ export const evidenceSchema = z.object({
   }).nullish(),
 });
 export type Evidence = z.infer<typeof evidenceSchema>;
+
+export function citationHref(item: Evidence) {
+  if (item.passage_location) {
+    const pmcid = item.id.split(":")[2];
+    if (item.passage_location.section.startsWith("dataset-")) return item.provenance?.source_url ?? item.href;
+    if (item.passage_location.section.startsWith("heading-")) return item.references[0]?.url ?? item.href;
+    return `https://pmc.ncbi.nlm.nih.gov/articles/${pmcid}/#${encodeURIComponent(item.passage_location.section)}`;
+  }
+  if (item.record_type === "field") {
+    const section = item.locator.split("/")[1];
+    const anchors: Record<string, string> = {
+      summary: "species-summary", discovery: "discovery", fossilBasis: "fossil-basis",
+      temporalRange: "time-place", diet: "time-place", localities: "time-place", measurements: "measurements",
+    };
+    if (anchors[section]) return `${item.href}#${anchors[section]}`;
+  }
+  return item.href;
+}
+
 const segmentSchema = z.object({ text: value, evidence_id: value, quote: value });
 export type Segment = z.infer<typeof segmentSchema>;
 const searchSchema = z.object({
@@ -102,9 +121,11 @@ function verifyEvidence(item: Evidence) {
   ]);
   dossier.localities.forEach((place, index) => fields.set(`localities/${index}`, ["Locality", place, null]));
   dossier.measurements.forEach((item, index) => fields.set(`measurements/${index}`, [item.label, `${item.label}: ${item.value}`, item.confidence]));
+  const sourceId = key.startsWith("measurements/") ? dossier.measurements[Number(key.slice(13))]?.referenceId : undefined;
+  if (sourceId ? item.references.length !== 1 || item.references[0].id !== sourceId : item.references.length !== 0) invalid();
   const field = fields.get(key);
   if (!field || item.title !== field[0] || item.text !== field[1] || item.confidence !== field[2] ||
-      item.reviewed_at !== dossier.reviewedAt || item.references.length) invalid();
+      item.reviewed_at !== dossier.reviewedAt) invalid();
 }
 
 function uniqueItems(items: Evidence[]) {

@@ -20,6 +20,8 @@ test("offers a keyboard bypass to the main atlas content", async ({ page }) => {
 
 async function expectNoSeriousViolations(page: Page) {
   await page.addScriptTag({ path: axeScriptPath });
+  // Measure the rendered text after the page fade reaches its final contrast.
+  await expect(page.locator("#main-content")).toHaveCSS("opacity", "1");
   const results = await page.evaluate(async () => {
     const axe = (window as typeof window & {
       axe: { run: (context: Document) => Promise<AxeResult> };
@@ -41,7 +43,7 @@ for (const route of ["/", "/taxa/tyrannosaurus-rex", "/taxa/acrocanthosaurus-ato
 
 test("has no serious or critical automated accessibility violations with search answers open", async ({ page }) => {
   await page.goto("/");
-  await page.getByRole("button", { name: "Search dinosaurs" }).click();
+  await page.getByRole("banner").getByRole("button", { name: "Ask DinoWiki" }).click();
   const search = page.getByRole("combobox", { name: "Search dinosaurs" });
   await search.fill("Which dinos are from Africa?");
   await search.press("Enter");

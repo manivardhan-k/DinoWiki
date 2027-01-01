@@ -44,6 +44,13 @@
           "label": "Modeled hatchling body mass",
           "value": "About 70 g from the 2019 growth study's two central estimates",
           "confidence": "medium"
+        },
+        {
+          "label": "Estimated body length",
+          "value": "About 8 m",
+          "confidence": "low",
+          "referenceId": "princeton-mussaurus",
+          "scopeNote": "This reconstruction represents a large animal. Published lengths vary with growth stage."
         }
       ],
       "claims": [
@@ -98,10 +105,11 @@
         "otero-cuff-2019-mussaurus",
         "pol-2021-mussaurus-herds",
         "nhm-mussaurus",
-        "pbdb-mussaurus-patagonicus"
+        "pbdb-mussaurus-patagonicus",
+        "princeton-mussaurus"
       ],
-      "reviewedAt": "2026-12-13",
-      "recordVersion": "1.0.1",
+      "reviewedAt": "2026-12-31",
+      "recordVersion": "1.0.2",
       "summary": "Mussaurus was an early long-necked relative of sauropods. Fossils from Patagonia include eggs, hatchlings, juveniles and adults. Digital models suggest a shift from four-legged to two-legged walking as it grew.",
       "discovery": "The species was named in 1979 from very small skeletons. Finds from the Laguna Colorada Formation in Santa Cruz subsequently revealed eggs, juveniles and adults.",
       "fossilBasis": "The type material PVL 4068 comprises very young individuals. Adult and juvenile remains have since been recovered from the same area.",
@@ -149,6 +157,13 @@
           "label": "Type specimen femur length",
           "value": "1.73 m",
           "confidence": "high"
+        },
+        {
+          "label": "Estimated body length",
+          "value": "Up to 22 m",
+          "confidence": "low",
+          "referenceId": "degruyter-brontosaurus",
+          "scopeNote": "This is the upper length in one published reconstruction."
         }
       ],
       "claims": [
@@ -189,10 +204,11 @@
       "referenceIds": [
         "tschopp-2015-diplodocidae",
         "benson-2014-dinosaur-mass",
-        "pbdb-brontosaurus-excelsus"
+        "pbdb-brontosaurus-excelsus",
+        "degruyter-brontosaurus"
       ],
-      "reviewedAt": "2026-12-12",
-      "recordVersion": "1.0.0",
+      "reviewedAt": "2026-12-31",
+      "recordVersion": "1.0.1",
       "summary": "Brontosaurus was a large plant-eating sauropod with a long neck and a tapering tail. Its skeleton comes from the Late Jurassic of western North America.",
       "discovery": "The type skeleton was collected at Quarry 10 at Como Bluff in Wyoming. O. C. Marsh named it in 1879.",
       "fossilBasis": "The type skeleton YPM 1980, in the collections of the Yale Peabody Museum, preserves much of the trunk, limbs and tail.",
@@ -1032,6 +1048,13 @@
           "label": "Sophie’s mounted length",
           "value": "Approximately 5.6 m",
           "confidence": "high"
+        },
+        {
+          "label": "Estimated body mass",
+          "value": "About 1,560 kg",
+          "confidence": "medium",
+          "referenceId": "brassey-2015-stegosaurus-mass",
+          "scopeNote": "This is a volume estimate for Sophie, who was still growing. Larger adults could weigh more."
         }
       ],
       "claims": [
@@ -1092,8 +1115,8 @@
         "brassey-2015-stegosaurus-mass",
         "nhm-sophie"
       ],
-      "reviewedAt": "2026-12-07",
-      "recordVersion": "1.0.0",
+      "reviewedAt": "2026-12-31",
+      "recordVersion": "1.0.1",
       "assets": {
         "exterior": null,
         "skeleton": null,
@@ -1448,6 +1471,13 @@
           "label": "Type forelimb bone",
           "value": "Humerus about 2 m long",
           "confidence": "high"
+        },
+        {
+          "label": "Estimated body length",
+          "value": "About 22 m",
+          "confidence": "medium",
+          "referenceId": "nhm-brachiosaurus",
+          "scopeNote": "The North American animal used for this estimate may still have been growing."
         }
       ],
       "claims": [
@@ -1507,10 +1537,11 @@
         "pbdb-occ-541715",
         "taylor-2009-brachiosaurus",
         "taylor-2011-brachiosaurus",
-        "benson-2014-body-mass"
+        "benson-2014-body-mass",
+        "nhm-brachiosaurus"
       ],
-      "reviewedAt": "2026-12-07",
-      "recordVersion": "1.0.0",
+      "reviewedAt": "2026-12-31",
+      "recordVersion": "1.0.1",
       "assets": {
         "exterior": null,
         "skeleton": null,
@@ -1552,6 +1583,13 @@
           "label": "Museum reference body length",
           "value": "About 26 m in the Natural History Museum guide",
           "confidence": "medium"
+        },
+        {
+          "label": "Estimated body mass",
+          "value": "Up to 15 tonnes",
+          "confidence": "medium",
+          "referenceId": "nhm-carnegii-size",
+          "scopeNote": "The museum gives an approximate upper limit for Diplodocus carnegii."
         }
       ],
       "claims": [
@@ -1610,10 +1648,11 @@
         "pbdb-occ-557969",
         "tschopp-2015-diplodocidae",
         "taylor-2025-diplodocus",
-        "nhm-diplodocus"
+        "nhm-diplodocus",
+        "nhm-carnegii-size"
       ],
-      "reviewedAt": "2026-12-07",
-      "recordVersion": "1.0.0",
+      "reviewedAt": "2026-12-31",
+      "recordVersion": "1.0.1",
       "assets": {
         "exterior": null,
         "skeleton": null,
@@ -1762,6 +1801,13 @@
           "label": "Estimated length of the type",
           "value": "About 9 m",
           "confidence": "medium"
+        },
+        {
+          "label": "Estimated body mass",
+          "value": "About 1,400 kg",
+          "confidence": "medium",
+          "referenceId": "australian-museum-yutyrannus",
+          "scopeNote": "The Australian Museum gives this estimate for the type specimen."
         }
       ],
       "claims": [
@@ -1822,8 +1868,8 @@
         "xu-2012-yutyrannus",
         "australian-museum-yutyrannus"
       ],
-      "reviewedAt": "2026-12-07",
-      "recordVersion": "1.0.0",
+      "reviewedAt": "2026-12-31",
+      "recordVersion": "1.0.1",
       "assets": {
         "exterior": null,
         "skeleton": null,
@@ -2059,6 +2105,20 @@
           "label": "Large preserved vertebra",
           "value": "About 1.6 m tall",
           "confidence": "high"
+        },
+        {
+          "label": "Estimated body length",
+          "value": "About 35 m",
+          "confidence": "low",
+          "referenceId": "nhm-argentinosaurus",
+          "scopeNote": "The museum reconstructed this size from very incomplete remains."
+        },
+        {
+          "label": "Estimated body mass",
+          "value": "About 70,000 kg",
+          "confidence": "low",
+          "referenceId": "nhm-argentinosaurus",
+          "scopeNote": "The museum reconstructed this size from very incomplete remains."
         }
       ],
       "claims": [
@@ -2120,8 +2180,8 @@
         "bonaparte-coria-1993-argentinosaurus",
         "nhm-argentinosaurus"
       ],
-      "reviewedAt": "2026-12-07",
-      "recordVersion": "1.0.0",
+      "reviewedAt": "2026-12-31",
+      "recordVersion": "1.0.1",
       "assets": {
         "exterior": null,
         "skeleton": null,
@@ -2163,6 +2223,13 @@
           "label": "Estimated body length",
           "value": "Approximately 10 m in the museum's genus guide",
           "confidence": "medium"
+        },
+        {
+          "label": "Estimated body mass",
+          "value": "About 2,000 kg",
+          "confidence": "medium",
+          "referenceId": "nhm-baryonyx",
+          "scopeNote": "A rounded estimate from the museum’s guide to the genus."
         }
       ],
       "claims": [
@@ -2210,8 +2277,8 @@
         "charig-milner-1997-baryonyx",
         "nhm-baryonyx"
       ],
-      "reviewedAt": "2026-12-07",
-      "recordVersion": "1.0.0",
+      "reviewedAt": "2026-12-31",
+      "recordVersion": "1.0.1",
       "assets": {
         "exterior": null,
         "skeleton": null,
@@ -2529,6 +2596,13 @@
           "label": "Museum reference body length",
           "value": "About 8–9 m for large individuals",
           "confidence": "medium"
+        },
+        {
+          "label": "Estimated body mass",
+          "value": "About 3,080 kg",
+          "confidence": "medium",
+          "referenceId": "sereno-2007-mass",
+          "scopeNote": "This figure comes from a reconstruction tabulated by Sereno and colleagues."
         }
       ],
       "claims": [
@@ -2574,10 +2648,11 @@
         "pbdb-corythosaurus-taxon",
         "pbdb-occ-517537",
         "nhm-corythosaurus",
-        "corythosaurus-2026-biomechanics"
+        "corythosaurus-2026-biomechanics",
+        "sereno-2007-mass"
       ],
-      "reviewedAt": "2026-12-07",
-      "recordVersion": "1.0.0",
+      "reviewedAt": "2026-12-31",
+      "recordVersion": "1.0.1",
       "assets": {
         "exterior": null,
         "skeleton": null,
@@ -2624,6 +2699,13 @@
           "label": "Estimated large individual length",
           "value": "About 11 m",
           "confidence": "medium"
+        },
+        {
+          "label": "Estimated body mass",
+          "value": "About 6,400 kg",
+          "confidence": "medium",
+          "referenceId": "hokkaido-deinocheirus",
+          "scopeNote": "This estimate describes one unusually large individual."
         }
       ],
       "claims": [
@@ -2679,10 +2761,11 @@
       "referenceIds": [
         "pbdb-deinocheirus-taxon",
         "pbdb-occ-403400",
-        "lee-2014-deinocheirus"
+        "lee-2014-deinocheirus",
+        "hokkaido-deinocheirus"
       ],
-      "reviewedAt": "2026-12-07",
-      "recordVersion": "1.0.0",
+      "reviewedAt": "2026-12-31",
+      "recordVersion": "1.0.1",
       "assets": {
         "exterior": null,
         "skeleton": null,
@@ -3470,6 +3553,13 @@
           "label": "Estimated body length",
           "value": "About 2 m in the Natural History Museum guide",
           "confidence": "medium"
+        },
+        {
+          "label": "Estimated body mass",
+          "value": "About 20 kg",
+          "confidence": "medium",
+          "referenceId": "nhm-oviraptor",
+          "scopeNote": "A rounded estimate from the museum’s guide to the genus."
         }
       ],
       "claims": [
@@ -3520,8 +3610,8 @@
         "amnh-oviraptor",
         "nhm-oviraptor"
       ],
-      "reviewedAt": "2026-12-07",
-      "recordVersion": "1.0.0",
+      "reviewedAt": "2026-12-31",
+      "recordVersion": "1.0.1",
       "assets": {
         "exterior": null,
         "skeleton": null,
@@ -3654,6 +3744,20 @@
           "label": "Estimated length of the juvenile Fabian",
           "value": "About 2.3 m",
           "confidence": "medium"
+        },
+        {
+          "label": "Estimated body length",
+          "value": "7–8 m",
+          "confidence": "medium",
+          "referenceId": "frick-plateosaurus",
+          "scopeNote": "The Frick museum gives this range for the genus. Individual sizes vary considerably."
+        },
+        {
+          "label": "Estimated adult body mass",
+          "value": "0.5–4 tonnes",
+          "confidence": "medium",
+          "referenceId": "bonn-adult-plateosaurus",
+          "scopeNote": "The Bonn researchers report a wide range across adults of this genus."
         }
       ],
       "claims": [
@@ -3701,10 +3805,12 @@
         "pbdb-occ-220070",
         "mallison-2010-plateosaurus",
         "nau-2020-plateosaurus",
-        "bonn-plateosaurus"
+        "bonn-plateosaurus",
+        "frick-plateosaurus",
+        "bonn-adult-plateosaurus"
       ],
-      "reviewedAt": "2026-12-07",
-      "recordVersion": "1.0.0",
+      "reviewedAt": "2026-12-31",
+      "recordVersion": "1.0.1",
       "assets": {
         "exterior": null,
         "skeleton": null,
@@ -3850,6 +3956,13 @@
           "label": "Museum reference length",
           "value": "About 2 m for Psittacosaurus",
           "confidence": "medium"
+        },
+        {
+          "label": "Estimated body mass",
+          "value": "About 12.1 kg",
+          "confidence": "medium",
+          "referenceId": "sereno-2007-mass",
+          "scopeNote": "This figure is a model estimate for P. mongoliensis."
         }
       ],
       "claims": [
@@ -3899,10 +4012,11 @@
         "sereno-2009-psittacosaurus-jaws",
         "vinther-2016-psittacosaurus-color",
         "bell-2022-ceratopsian-skin",
-        "nhm-psittacosaurus"
+        "nhm-psittacosaurus",
+        "sereno-2007-mass"
       ],
-      "reviewedAt": "2026-12-07",
-      "recordVersion": "1.0.0",
+      "reviewedAt": "2026-12-31",
+      "recordVersion": "1.0.1",
       "assets": {
         "exterior": null,
         "skeleton": null,
@@ -4035,6 +4149,20 @@
           "label": "Length of a large hand claw bone",
           "value": "More than 0.5 m before adding a sheath",
           "confidence": "high"
+        },
+        {
+          "label": "Estimated body length",
+          "value": "About 10 m",
+          "confidence": "low",
+          "referenceId": "nhm-therizinosaurus",
+          "scopeNote": "The museum inferred the body length from incomplete remains."
+        },
+        {
+          "label": "Estimated body mass",
+          "value": "About 6,650 kg",
+          "confidence": "low",
+          "referenceId": "zanno-therizinosaurus-mass",
+          "scopeNote": "This model relies on an inferred thigh bone length. The result is especially uncertain."
         }
       ],
       "claims": [
@@ -4081,10 +4209,11 @@
         "pbdb-therizinosaurus-taxon",
         "pbdb-occ-1333017",
         "lautenschlager-2014-therizinosaurs",
-        "nhm-therizinosaurus"
+        "nhm-therizinosaurus",
+        "zanno-therizinosaurus-mass"
       ],
-      "reviewedAt": "2026-12-07",
-      "recordVersion": "1.0.0",
+      "reviewedAt": "2026-12-31",
+      "recordVersion": "1.0.1",
       "assets": {
         "exterior": null,
         "skeleton": null,
@@ -4126,6 +4255,20 @@
           "label": "Large skull length including the frill",
           "value": "Approximately 2.6 m or more in described material",
           "confidence": "high"
+        },
+        {
+          "label": "Estimated body length",
+          "value": "About 7.5 m",
+          "confidence": "low",
+          "referenceId": "nhm-torosaurus",
+          "scopeNote": "The museum gives this length for the genus."
+        },
+        {
+          "label": "Estimated body mass",
+          "value": "About 9,700 kg",
+          "confidence": "low",
+          "referenceId": "benson-torosaurus-mass",
+          "scopeNote": "A highly uncertain model estimate. The study’s 95% confidence interval spans 1,400 to 66,000 kg."
         }
       ],
       "claims": [
@@ -4171,10 +4314,12 @@
         "pbdb-torosaurus-taxon",
         "pbdb-occ-465723",
         "longrich-field-2012-torosaurus",
-        "scannella-horner-2010-torosaurus"
+        "scannella-horner-2010-torosaurus",
+        "nhm-torosaurus",
+        "benson-torosaurus-mass"
       ],
-      "reviewedAt": "2026-12-07",
-      "recordVersion": "1.0.0",
+      "reviewedAt": "2026-12-31",
+      "recordVersion": "1.0.1",
       "assets": {
         "exterior": null,
         "skeleton": null,
@@ -4217,6 +4362,13 @@
           "label": "Estimated body length",
           "value": "Around 5–6 m for a large individual",
           "confidence": "medium"
+        },
+        {
+          "label": "Estimated body mass",
+          "value": "About 290 kg",
+          "confidence": "low",
+          "referenceId": "zanno-utahraptor-mass",
+          "scopeNote": "The researchers inferred thigh bone length from a relative. Other reconstructions give higher weights."
         }
       ],
       "claims": [
@@ -4282,10 +4434,11 @@
         "usu-utahraptor",
         "smithsonian-utahraptor",
         "napoli-2026-cryptic-species",
-        "turner-2007-velociraptor"
+        "turner-2007-velociraptor",
+        "zanno-utahraptor-mass"
       ],
-      "reviewedAt": "2026-12-09",
-      "recordVersion": "1.0.1",
+      "reviewedAt": "2026-12-31",
+      "recordVersion": "1.0.2",
       "assets": {
         "exterior": null,
         "skeleton": null,
@@ -7721,6 +7874,138 @@
       ],
       "year": 2009,
       "url": "https://pubmed.ncbi.nlm.nih.gov/19605396/"
+    },
+    {
+      "id": "nhm-brachiosaurus",
+      "type": "museum",
+      "title": "Brachiosaurus",
+      "authors": [
+        "Natural History Museum, London"
+      ],
+      "year": null,
+      "url": "https://www.nhm.ac.uk/discover/dino-directory/brachiosaurus.html"
+    },
+    {
+      "id": "nhm-torosaurus",
+      "type": "museum",
+      "title": "Torosaurus",
+      "authors": [
+        "Natural History Museum, London"
+      ],
+      "year": null,
+      "url": "https://www.nhm.ac.uk/discover/dino-directory/torosaurus.html"
+    },
+    {
+      "id": "nhm-carnegii-size",
+      "type": "museum",
+      "title": "How big was Diplodocus carnegii?",
+      "authors": [
+        "Natural History Museum, London"
+      ],
+      "year": null,
+      "url": "https://www.nhm.ac.uk/discover/quick-questions/how-big-was-diplodocus-carnegii.html"
+    },
+    {
+      "id": "degruyter-brontosaurus",
+      "type": "institutional",
+      "title": "Überblick über die Erdgeschichte, figure 65",
+      "authors": [
+        "De Gruyter"
+      ],
+      "year": null,
+      "url": "https://www.degruyterbrill.com/document/doi/10.1515/9783110830088-008/pdf#page=54"
+    },
+    {
+      "id": "sereno-2007-mass",
+      "type": "paper",
+      "title": "New psittacosaurid highlights skull enlargement in horned dinosaurs, table 2",
+      "authors": [
+        "Paul C. Sereno",
+        "Zhao Xijin",
+        "Lorin Brown",
+        "Tan Lin"
+      ],
+      "year": 2007,
+      "url": "https://d3qi0qp55mx5f5.cloudfront.net/paulsereno/i/docs/07-APP-Psittacosaurus_major.pdf?mtime=1591814616#page=5"
+    },
+    {
+      "id": "hokkaido-deinocheirus",
+      "type": "institutional",
+      "title": "Deinocheirus mirificus, no longer an enigma",
+      "authors": [
+        "Hokkaido University"
+      ],
+      "year": null,
+      "url": "https://www.global.hokudai.ac.jp/blog/65-deinocheirus-mirificus-no-longer-an-enigma/index.htm"
+    },
+    {
+      "id": "princeton-mussaurus",
+      "type": "institutional",
+      "title": "The Princeton Encyclopedia of Dinosaurs, Sauropods · Mussaurus patagonicus",
+      "authors": [
+        "Bryce Jones",
+        "Egidio Viola"
+      ],
+      "year": null,
+      "url": "https://pup-assets.imgix.net/onix/images/9780691250243/9780691250236.pdf?fm=pdf#page=25"
+    },
+    {
+      "id": "frick-plateosaurus",
+      "type": "museum",
+      "title": "Plateosaurus · Portrait",
+      "authors": [
+        "Sauriermuseum Frick"
+      ],
+      "year": null,
+      "url": "https://sauriermuseum-frick.ch/ausstellung/plateosaurus/portrait/"
+    },
+    {
+      "id": "bonn-adult-plateosaurus",
+      "type": "institutional",
+      "title": "Dinosaur species · Everyone’s unique",
+      "authors": [
+        "University of Bonn"
+      ],
+      "year": 2021,
+      "url": "https://www.uni-bonn.de/de/neues/053-2021"
+    },
+    {
+      "id": "zanno-therizinosaurus-mass",
+      "type": "paper",
+      "title": "No evidence for directional evolution of body mass in herbivorous theropod dinosaurs",
+      "authors": [
+        "Lindsay E. Zanno",
+        "Peter J. Makovicky"
+      ],
+      "year": 2013,
+      "url": "https://doi.org/10.1098/rspb.2012.2526",
+      "doi": "10.1098/rspb.2012.2526"
+    },
+    {
+      "id": "zanno-utahraptor-mass",
+      "type": "paper",
+      "title": "Neovenatorid theropods are apex predators in the Late Cretaceous of North America",
+      "authors": [
+        "Lindsay E. Zanno",
+        "Peter J. Makovicky"
+      ],
+      "year": 2013,
+      "url": "https://doi.org/10.1038/ncomms3827",
+      "doi": "10.1038/ncomms3827"
+    },
+    {
+      "id": "benson-torosaurus-mass",
+      "type": "paper",
+      "title": "Cope’s rule and the adaptive landscape of dinosaur body size evolution, table 4",
+      "authors": [
+        "Roger B. J. Benson",
+        "Gene Hunt",
+        "Matthew T. Carrano",
+        "Nicolas Campione"
+      ],
+      "year": 2018,
+      "url": "https://doi.org/10.1111/pala.12329",
+      "doi": "10.1111/pala.12329"
     }
   ]
 }

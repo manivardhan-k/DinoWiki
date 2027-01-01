@@ -85,16 +85,27 @@ export const assetManifestSchema = z
   .object({
     exterior: assetFileSchema.extend({ briefVersion: z.string().regex(/^\d+\.\d+\.\d+$/) }).nullable(),
     skeleton: assetFileSchema.nullable(),
-    mintModels: z.array(assetFileSchema.extend({
-      label: z.string().min(1),
-      kind: z.enum(["Life illustration", "Skeleton illustration"]),
+    models: z.array(assetFileSchema.extend({
+      label: z.string().min(1).optional(),
+      license: z.enum(["CC0 1.0", "CC BY 4.0"]),
+      kind: z.enum(["Life illustration", "Skeleton illustration", "Skeletal reconstruction"]),
+      coverage: z.literal("whole-body"),
+      exposure: z.number().positive().optional(),
+      rotation: z.tuple([z.number(), z.number(), z.number(), z.number()]).optional(),
       description: z.string().min(1),
       licenseUrl: z.url(),
-      downloadUrl: z.url(),
+      downloadUrl: z.url().optional(),
+      modificationSummary: z.string().trim().min(1).optional(),
+      coveringClaimId: z.string().min(1).optional(),
       initialDirection: z.tuple([z.number(), z.number(), z.number()]).optional(),
-    })).optional(),
+    }).refine((view) => view.license === "CC0 1.0"
+      ? view.licenseUrl === "https://creativecommons.org/publicdomain/zero/1.0/" && !!view.downloadUrl
+      : view.licenseUrl === "https://creativecommons.org/licenses/by/4.0/" &&
+        view.sourceUrl.startsWith("https://sketchfab.com/3d-models/") &&
+        !!view.attribution.trim() && !!view.modificationSummary,
+    "Provide the matching license, source and required model credits")).optional(),
     webModel: assetFileSchema.extend({
-      kind: z.enum(["Life illustration", "Skeletal reconstruction", "Mounted skeleton"]),
+      kind: z.enum(["Life illustration", "Skeletal reconstruction", "Mounted skeleton", "Fossil scan"]),
       description: z.string().min(1),
       licenseUrl: z.url(),
       downloadUrl: z.url().optional(),
@@ -123,6 +134,10 @@ export const assetManifestSchema = z
     reviewedAgainstBrief: z.boolean(),
   })
   .superRefine((manifest, context) => {
+    const views = manifest.models ?? [];
+    if (views.length && (views[0].kind !== "Life illustration" || views.slice(1).some(v => v.kind === "Life illustration"))) {
+      context.addIssue({ code: "custom", message: "A model needs one full-body life illustration first", path: ["models"] });
+    }
     if (manifest.skeleton && manifest.skeleton.alignedToExterior !== true) {
       context.addIssue({
         code: "custom",
@@ -153,6 +168,8 @@ export const taxonRecordSchema = searchTaxonSchema
           label: z.string().min(1),
           value: z.string().min(1),
           confidence: confidenceSchema,
+          referenceId: z.string().min(1).optional(),
+          scopeNote: z.string().min(1).optional(),
         }),
       )
       .min(1),
@@ -165,9 +182,15 @@ export const taxonRecordSchema = searchTaxonSchema
     assets: assetManifestSchema,
   })
   .superRefine((record, context) => {
-    const coveringClaim = record.assets.illustrativeLife?.coveringClaimId;
-    if (coveringClaim && !record.claims.some((claim) => claim.id === coveringClaim)) {
-      context.addIssue({ code: "custom", message: "The illustrative life view must cite a covering claim", path: ["assets", "illustrativeLife", "coveringClaimId"] });
+    record.measurements.forEach((measurement, index) => {
+      if (measurement.referenceId && !record.referenceIds.includes(measurement.referenceId)) {
+        context.addIssue({ code: "custom", path: ["measurements", index], message: "Measurement source missing from this record" });
+      }
+    });
+    for (const view of [record.assets.illustrativeLife, ...record.assets.models ?? []]) {
+      if (view?.coveringClaimId && !record.claims.some((claim) => claim.id === view.coveringClaimId)) {
+        context.addIssue({ code: "custom", message: "Unknown covering claim for " + view.id, path: ["assets"] });
+      }
     }
     if (record.status !== "reconstruction_available") {
       if (record.assets.exterior || record.assets.reviewedAgainstBrief) {

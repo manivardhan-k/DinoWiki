@@ -53,20 +53,18 @@ describe("viewer capabilities", () => {
     expect(deriveViewerCapabilities(taxon, reconstructionApprovalFixture)).toEqual({
       hasReviewedExterior: true,
       canShowSkeleton: true,
-      canExploreEvidenceSkeleton: false,
       canChangeColor: true,
       hasHotspots: true,
     });
   });
 
-  it("exposes a standalone evidence skeleton without opening the life-reconstruction gate", () => {
+  it("keeps an archived cast out of the viewer", () => {
     const taxon = structuredClone(trexResearchOnlyFixture);
     taxon.assets.evidenceSkeleton = makeAssetFile({ id: "sample-cast" });
 
-    const capabilities = deriveViewerCapabilities(taxon);
-
-    expect(capabilities.hasReviewedExterior).toBe(false);
-    expect(capabilities.canExploreEvidenceSkeleton).toBe(true);
-    expect(capabilities.canShowSkeleton).toBe(false);
+    expect(deriveViewerCapabilities(taxon)).toMatchObject({
+      hasReviewedExterior: false,
+      canShowSkeleton: false,
+    });
   });
 });
