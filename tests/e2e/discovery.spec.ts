@@ -25,7 +25,8 @@ test("Ask finds a reviewed claim with its limitations and opens the cited sectio
   await page.route("**/ask/reader/v2", route => route.fulfill({
     json: { ...saved.D17.response, request_id: route.request().postDataJSON().request_id },
   }));
-  await page.goto("/taxa/velociraptor-mongoliensis");
+  // Start on an evidence-only profile so rendering a second model cannot delay Ask.
+  await page.goto("/taxa/baryonyx-walkeri");
   await page.getByRole("banner").getByRole("button", { name: "Ask DinoWiki" }).click();
   const dialog = page.getByRole("dialog");
   await dialog.getByRole("combobox").fill(saved.D17.query);
@@ -39,7 +40,7 @@ test("Ask finds a reviewed claim with its limitations and opens the cited sectio
 
 test("preserves keyboard lookup when the local service is unreachable", async ({ page }) => {
   await page.route("**/ask/reader/v2", route => route.abort("connectionrefused"));
-  await page.goto("/taxa/tyrannosaurus-rex");
+  await page.goto("/");
   await page.getByRole("banner").getByRole("button", { name: "Ask DinoWiki" }).click();
   const input = page.getByRole("combobox", { name: "Search dinosaurs", exact: true });
   await input.fill("How big was T. rex?");

@@ -93,9 +93,9 @@ const confirmation: Case[] = [
 
 for (const [split, cases] of [["first pass", firstPass], ["confirmation", confirmation]] as const) {
   test(`source-checked menu questions · ${split}`, async ({ page }) => {
-    // This suite covers the shipped catalog with no evidence service.
+    // Exercise the catalog without a reader or a WebGL scene behind the dialog.
     await page.route("**/ask/reader**", (route) => route.abort());
-    await page.goto("/taxa/triceratops-horridus");
+    await page.goto("/");
     await page.getByRole("banner").getByRole("button", { name: "Ask DinoWiki" }).click();
     const dialog = page.getByRole("dialog");
     const input = dialog.getByRole("combobox");
