@@ -4,6 +4,9 @@
   "private": true,
   "type": "module",
   "scripts": {
+    "setup": "npm run setup:reader && npm run build",
+    "setup:reader": "npm run facts:prepare && bash scripts/prepare-reader.sh",
+    "demo": "node scripts/demo.mjs",
     "dev": "next dev",
     "build": "next build --webpack",
     "start": "next start",
@@ -15,6 +18,7 @@
     "test:e2e:debug": "playwright test --debug",
     "content:validate": "tsx scripts/validate-content.ts",
     "facts:export": "node --import tsx scripts/discovery/export-reader-facts.ts",
+    "facts:prepare": "npm run facts:export -- --if-missing && npm run facts:validate",
     "facts:validate": "npm run facts:export -- --check",
     "assets:validate": "tsx scripts/validate-assets.ts",
     "ledger:validate": "tsx scripts/validate-ledger.ts",
@@ -22,11 +26,11 @@
     "glb:inspect": "tsx scripts/reconstruction/inspect-glb.ts",
     "tripo:doctor": "tripo doctor --json --yes --no-open",
     "reconstruct:tripo": "tsx scripts/reconstruction/run-tripo-pilot.ts",
-    "check": "npm run facts:export -- --if-missing && npm run facts:validate && npm run lint && npm run test && npm run content:validate && npm run assets:validate && npm run ledger:validate && npm run production:validate && npm run build"
+    "check": "npm run facts:prepare && npm run lint && npm run test && npm run content:validate && npm run assets:validate && npm run ledger:validate && npm run production:validate && npm run build"
   },
   "dependencies": {
     "lucide-react": "^1.31.0",
-    "next": "^16.5.1",
+    "next": "^16.5.3",
     "react": "^19.2.8",
     "react-dom": "^19.2.8",
     "three": "^0.185.1",
@@ -44,7 +48,7 @@
     "@types/three": "^0.185.4",
     "axe-core": "^4.13.0",
     "eslint": "^9.39.5",
-    "eslint-config-next": "^16.3.0",
+    "eslint-config-next": "^16.5.3",
     "jsdom": "^29.1.1",
     "tailwindcss": "^4.3.3",
     "tripo-cli": "0.2.0",

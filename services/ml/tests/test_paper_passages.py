@@ -1,10 +1,14 @@
 import json
 import shutil
+from io import BytesIO
+from unittest.mock import Mock
+from urllib.error import HTTPError
 from xml.etree import ElementTree as ET
 
 import pytest
 from fastapi.testclient import TestClient
 
+from dinowiki_ml import papers
 from dinowiki_ml.answers import question_scope
 from dinowiki_ml.corpus import ROOT, CorpusError, build_index, digest, load_sources
 from dinowiki_ml.main import create_app
@@ -15,6 +19,26 @@ from dinowiki_ml.paper_passages import (
 from dinowiki_ml.papers import CACHE, PAPERS, inspect_xml, matches_frozen_envelope, verified_article
 from dinowiki_ml.reader_answers import paper_answer
 from dinowiki_ml.retrieval import BM25
+
+
+def test_pmc_retries_transient_failures_before_returning_original_bytes(monkeypatch):
+    responses = Mock(side_effect=[HTTPError("url", 429, "busy", {}, None), TimeoutError(), BytesIO(b"article")])
+    pauses = []
+    monkeypatch.setattr(papers, "urlopen", responses)
+    monkeypatch.setattr(papers.time, "sleep", pauses.append)
+    assert papers.download("url") == b"article"
+    assert pauses == [10, 30]
+
+
+@pytest.mark.parametrize("status, attempts", [(404, 1), (503, 5)])
+def test_pmc_stops_on_permanent_error_or_after_last_retry(monkeypatch, status, attempts):
+    responses = Mock(side_effect=HTTPError("url", status, "unavailable", {}, None))
+    monkeypatch.setattr(papers, "urlopen", responses)
+    monkeypatch.setattr(papers.time, "sleep", lambda _: None)
+    with pytest.raises(HTTPError) as raised:
+        papers.download("url")
+    assert raised.value.code == status
+    assert responses.call_count == attempts
 
 
 def test_paper_api_filters_exact_sources_keeps_ask_separate_and_reports_a_damaged_index(tmp_path):

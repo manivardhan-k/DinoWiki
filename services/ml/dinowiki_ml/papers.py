@@ -7,6 +7,7 @@ import re
 import time
 from datetime import datetime, timezone
 from pathlib import Path
+from urllib.error import HTTPError
 from urllib.request import Request, urlopen
 from xml.etree import ElementTree as ET
 
@@ -123,6 +124,23 @@ def verified_article(cache: Path, pmcid: str, receipt: dict, bibliography):
                   "title": bibliography[ref_id]["title"], "authors": bibliography[ref_id]["authors"]}
 
 
+def download(request):
+    """Retry transient PMC failures only. Content checks run once, outside this loop."""
+    for delay in (10, 30, 60, 120, None):
+        try:
+            with urlopen(request, timeout=40) as response:
+                return response.read(MAX_BYTES + 1)
+        except (HTTPError, TimeoutError, ConnectionError) as error:
+            if isinstance(error, HTTPError):
+                error.close()
+                if error.code not in (408, 429, 500, 502, 503, 504):
+                    raise
+            if delay is None:
+                raise
+            print(f"PMC request failed ({error}). Retrying in {delay}s.", flush=True)
+            time.sleep(delay)
+
+
 def fetch_missing(cache: Path, receipts: dict, pmcid: str, bibliography):
     path = cache / f"{pmcid}.xml"
     if path.exists() and pmcid in receipts:
@@ -131,8 +149,7 @@ def fetch_missing(cache: Path, receipts: dict, pmcid: str, bibliography):
     time.sleep(0.4)
     print(f"Fetching {pmcid} from PubMed Central", flush=True)
     request = Request(source_url(pmcid), headers={"User-Agent": "DinoWiki-local-research/1"})
-    with urlopen(request, timeout=40) as response:
-        raw = response.read(MAX_BYTES + 1)
+    raw = download(request)
     inspect_xml(raw, pmcid, bibliography)
     checksum = digest(raw)
     if pmcid in receipts and receipts[pmcid]["sha256"] != checksum:

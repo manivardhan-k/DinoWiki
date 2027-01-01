@@ -40,7 +40,7 @@ DinoWiki credits the [Benson et al. workbook](https://plos.figshare.com/articles
 
 ## December 13 growth and preserved skin sources
 
-The December 13, 2026 freeze contains 624 passages from 16 papers and supplies the current paper corpus. The two new articles add 19 passages to the preceding 605-passage snapshot. The article XML, license, section or table locators and passage digests are pinned in the local freeze. Both articles use CC BY 4.0. [Frozen passage metadata](../services/ml/sources/paper-passages.json)
+The December 13, 2026 freeze contains 624 passages and data entries from 15 articles and one dataset and supplies the current paper corpus. The two new articles add 19 passages to the preceding 605-passage snapshot. The article XML, license, section or table locators and passage digests are pinned in the local freeze. Both articles use CC BY 4.0. [Frozen passage metadata](../services/ml/sources/paper-passages.json)
 
 - The Mussaurus growth study includes selected text and central mass estimates from Table 1. The extracted values retain the life stage, estimation method and unit. The study models mass and walking posture in hatchlings and older animals. The table provides no measurement for a whole egg. [Otero et al. 2019](https://pmc.ncbi.nlm.nih.gov/articles/PMC6527699/)
 - The Borealopelta paper documents fossil skin and horn sheaths around armor on the back of specimen TMP 2011.033.0001. The dossier bounds that observation to the preserved surface. [Brown 2017](https://pmc.ncbi.nlm.nih.gov/articles/PMC5712211/)

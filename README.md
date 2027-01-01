@@ -1,6 +1,6 @@
 # DinoWiki
 
-**An interactive dinosaur atlas that shows where an answer came from.** Explore a reconstruction, open the fossil evidence behind it, or ask a question in plain English. DinoWiki keeps estimates tied to the animal, specimen or study they describe.
+**A local dinosaur atlas with 50 species, 25 interactive 3D models and a research assistant that cites its sources.** Ask how long a dinosaur was, open the evidence behind the estimate, or rotate a reconstruction to see which features are speculative.
 
 [Run locally](#run-locally) · [Architecture](docs/architecture.md) · [Experiments and results](docs/experiments.md) · [Reproduce the checks](docs/local-release.md) · [Model credits](data/asset-provenance.json)
 
@@ -42,40 +42,34 @@ For eligible gaps, the reader searches its SQLite cache before contacting the Na
 | --- | --- | --- |
 | [Current profile replay](docs/benchmarks/profile-coverage.json) | 550/550 source checks passed · 250/250 phrasing pairs matched | Agreement with stored evidence on fixed question forms across 50 species |
 | [Earlier held-out reader test](docs/benchmarks/reader-v2.md#december-16-consolidation) | 4/6 complete · 3/5 useful mixed answers · 5/5 correct declines | Performance on 16 unfamiliar questions before public lookup was added |
-| [Application checks](docs/local-release.md#verification-results) | 272 frontend, 360 Python and 88 Chromium tests passed | Reader behavior, citations, navigation, accessibility and all 25 model pages |
+| [Application checks](docs/local-release.md#verification-results) | 272 frontend, 363 Python and 88 Chromium tests passed | Reader behavior, citations, navigation, accessibility and all 25 model pages |
 
 The biggest gain came from fixing evidence selection and filling gaps in the index. Length coverage rose from 43 to 50 species and mass coverage from 37 to 50. The broader tests still exposed missed paraphrases and incomplete answers. The [experiment log](docs/experiments.md) covers alternatives, setbacks, timings and evaluation limits.
 
 ## Run locally
 
-The default branch, `main`, contains the museum edition. The tag `museum-ui-2026-12-31` marks the original freeze. Use Node.js 24 or newer and npm from the project root.
+Use the `main` branch with Node.js 24 or newer, npm and [uv](https://docs.astral.sh/uv/getting-started/installation/) on macOS, Linux or WSL. Run these commands from the project root in one terminal. The demo requires no API keys, paid services or Ollama installation.
 
 ```sh
 npm ci
-npm run dev
+npm run setup
+npm run demo
 ```
 
-Open [the atlas](http://localhost:3000) or [the model gallery](http://localhost:3000/models). This runs the collection, basic catalog search and viewer. A WebGL-capable browser is needed for interactive models.
+Open [DinoWiki](http://127.0.0.1:3000). Press **Ctrl+C** to stop both services. **On later visits, run just `npm run demo`.**
 
-**For the full reader**, stop the dev server and run `npm run check` to build the app and export the facts. Follow [Prepare and test the reader](services/ml/README.md#prepare-and-test-the-reader) with uv and Python 3.12. First setup downloads two encoders and the pinned paper inputs. Then start the two processes in separate terminals from the project root.
+The first setup uses uv to prepare Python 3.12, downloads two search models and 15 articles, verifies the files and builds the app. Allow a few minutes and an internet connection. If a transfer fails, rerun `npm run setup` to reuse verified downloads. The atlas and indexed answers work offline after setup. Looking up new research requires internet access.
 
-```sh
-# Terminal 1
-cd services/ml
-uv run --locked uvicorn dinowiki_ml.main:app --host 127.0.0.1 --port 8765
-```
+**Quick tour** · Open [T. rex](http://127.0.0.1:3000/taxa/tyrannosaurus-rex), rotate it and switch to **Point cloud**. Try both [length questions](#one-question-two-scopes) in **Ask DinoWiki** and follow their citations. Search for `Irritator` in the collection to try saving a research page.
 
-```sh
-# Terminal 2
-npm run start -- --hostname 127.0.0.1 --port 3000
-```
+**Atlas only** · With Node.js and npm, run `npm ci` followed by `npm run dev -- --hostname 127.0.0.1`. The collection, catalog answers and [model gallery](http://127.0.0.1:3000/models) work without Python. Interactive models need WebGL.
 
-Check [reader health](http://127.0.0.1:8765/health). The catalog and literature indexes should report `ready`. [Verification commands and troubleshooting](docs/local-release.md)
+[Reader health](http://127.0.0.1:8765/health) · [Verification and troubleshooting](docs/local-release.md) · [Reader setup details](services/ml/README.md#prepare-and-test-the-reader)
 
 ## Limits and attribution
 
 - The benchmark checks agreement with sources. No independent expert has certified the answers or the reconstructions. Some illustrations use AI-generated geometry or textures.
 - Automatic pages can be sparse or put a relevant sentence under the wrong heading. Irritator also has [handwritten, cited notes](services/ml/sources/research-notes.json). First-time public searches depend on network access and source availability.
-- This frozen edition is a local application. Saved pages belong to the reader installation. It has no multi-user hosting or account system.
+- Research pages are stored on the computer running the reader. They do not sync between devices.
 
-Original code and documentation use the [MIT license](LICENSE). The 25 interactive assets include 19 CC BY 4.0 and six CC0 models. Keep the [asset credits and changes](docs/asset-provenance.md) and [third-party notices](THIRD_PARTY_LICENSES.md) with redistributed material. The [release notes](docs/local-release.md) flag a separate legacy artwork review before public distribution.
+Original code and documentation use the [MIT license](LICENSE). The 25 interactive assets include 19 CC BY 4.0 and six CC0 models. Keep the [asset credits and changes](docs/asset-provenance.md) and [third-party notices](THIRD_PARTY_LICENSES.md) with redistributed material.

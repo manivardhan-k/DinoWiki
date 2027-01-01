@@ -458,7 +458,7 @@ These labels report package metadata only.
 | npm | @img/sharp-win32-arm64 | 0.35.6 | Apache-2.0 AND LGPL-3.0-or-later |
 | npm | @img/sharp-win32-ia32 | 0.35.6 | Apache-2.0 AND LGPL-3.0-or-later |
 | npm | @img/sharp-win32-x64 | 0.35.6 | Apache-2.0 AND LGPL-3.0-or-later |
-| npm | @next/env | 16.5.1 | MIT |
+| npm | @next/env | 16.5.3 | MIT |
 | npm | @next/safe-image-optimization | 0.0.5 | MIT |
 | npm | @next/safe-image-optimization-darwin-arm64 | 0.0.5 | MIT |
 | npm | @next/safe-image-optimization-darwin-x64 | 0.0.5 | MIT |
@@ -471,14 +471,14 @@ These labels report package metadata only.
 | npm | @next/safe-image-optimization-webcontainers-wasm | 0.0.5 | MIT |
 | npm | @next/safe-image-optimization-win32-arm64-msvc | 0.0.5 | MIT |
 | npm | @next/safe-image-optimization-win32-x64-msvc | 0.0.5 | MIT |
-| npm | @next/swc-darwin-arm64 | 16.5.1 | MIT |
-| npm | @next/swc-darwin-x64 | 16.5.1 | MIT |
-| npm | @next/swc-linux-arm64-gnu | 16.5.1 | MIT |
-| npm | @next/swc-linux-arm64-musl | 16.5.1 | MIT |
-| npm | @next/swc-linux-x64-gnu | 16.5.1 | MIT |
-| npm | @next/swc-linux-x64-musl | 16.5.1 | MIT |
-| npm | @next/swc-win32-arm64-msvc | 16.5.1 | MIT |
-| npm | @next/swc-win32-x64-msvc | 16.5.1 | MIT |
+| npm | @next/swc-darwin-arm64 | 16.5.3 | MIT |
+| npm | @next/swc-darwin-x64 | 16.5.3 | MIT |
+| npm | @next/swc-linux-arm64-gnu | 16.5.3 | MIT |
+| npm | @next/swc-linux-arm64-musl | 16.5.3 | MIT |
+| npm | @next/swc-linux-x64-gnu | 16.5.3 | MIT |
+| npm | @next/swc-linux-x64-musl | 16.5.3 | MIT |
+| npm | @next/swc-win32-arm64-msvc | 16.5.3 | MIT |
+| npm | @next/swc-win32-x64-msvc | 16.5.3 | MIT |
 | npm | @playwright/test | 1.62.1 | Apache-2.0 |
 | npm | @swc/helpers | 0.5.24 | Apache-2.0 |
 | npm | baseline-browser-mapping | 2.11.13 | Apache-2.0 |
@@ -488,7 +488,7 @@ These labels report package metadata only.
 | npm | fsevents | 2.3.2 | MIT |
 | npm | lucide-react | 1.31.0 | ISC |
 | npm | nanoid | 3.3.20 | MIT |
-| npm | next | 16.5.1 | MIT |
+| npm | next | 16.5.3 | MIT |
 | npm | picocolors | 1.1.1 | ISC |
 | npm | playwright | 1.62.1 | Apache-2.0 |
 | npm | playwright-core | 1.62.1 | Apache-2.0 |
@@ -504,7 +504,7 @@ These labels report package metadata only.
 | npm | tslib | 2.8.1 | 0BSD |
 | npm | zod | 4.6.7 | MIT |
 
-### Components distributed with Next.js 16.5.1
+### Components distributed with Next.js 16.5.3
 
 The checker inventories named manifests inside `next/dist/compiled`, including
 components used by the browser, server and build tools. Directory names distinguish
@@ -661,7 +661,7 @@ npm package. The containing Next.js release identifies the copy.
 
 ### Other embedded code
 
-The Next.js 16.5.1 distribution also includes compiled folders without
+The Next.js 16.5.3 distribution also includes compiled folders without
 named manifests. These are tracked by their containing version. Individual
 versions and license declarations are unavailable in those folders.
 

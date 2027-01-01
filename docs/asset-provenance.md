@@ -14,6 +14,6 @@ For a new model, check its individual license and anatomy. Record `coverage` as 
 
 ## Legacy artwork
 
-The [browser icon](../app/icon.png) is a Blender render of [Hatcher](https://3d.si.edu/object/3d/triceratops-horridus-marsh-1889%3Ad8c623be-4ebc-11ea-b77f-2e728ce88125), Smithsonian National Museum of Natural History, USNM PAL 500000. This *Triceratops horridus* mount combines casts and reconstructed bones from multiple individuals. The interactive Triceratops view uses a separate life illustration.
+The current [browser icon](../app/icon.png) is an original DinoWiki monogram. The frozen museum edition used a Blender render of [Hatcher](https://3d.si.edu/object/3d/triceratops-horridus-marsh-1889%3Ad8c623be-4ebc-11ea-b77f-2e728ce88125), Smithsonian National Museum of Natural History, USNM PAL 500000. This *Triceratops horridus* mount combines casts and reconstructed bones from multiple individuals. The interactive Triceratops view uses a separate life illustration.
 
 The earlier DinoWiki catalog lists the source as [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/). Its visual corpus notes flag the provenance of this specific export for review before publication. The mount GLB is excluded from this edition. Its historical catalog SHA-256 is `f19469a0a9ff03949aa7b3455d3e8d440194470e0d955ec0f811a2c0f92a79c8`.

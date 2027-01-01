@@ -2,30 +2,17 @@
 
 ## Prepare and test the reader
 
-Use CPython 3.12 and uv. From the repository root, first run `npm ci && npm run check` to install the frontend and prepare its verified reader facts. The atlas can run independently. After intentional changes to facts, run `npm run facts:export` at the root. Run `npm run facts:validate` to check freshness without writing.
-
-The full Python suite needs two pinned encoders from Hugging Face and 15 public XML records from [PubMed Central’s OAI-PMH API](https://pmc.ncbi.nlm.nih.gov/tools/oai/). The sixteenth source is the tracked Dataset S1 selection. Start in `services/ml`. If a paper request times out, rerun `.venv/bin/python -m dinowiki_ml.papers fetch` to resume from verified receipts.
-
-For offline reproduction, use verified `.models/minilm`, `.models/bge` and `.cache/papers-oai` from a provisioned checkout of this version. Keep these directories local. The build checks each raw file against its receipt and reproduces the full pinned XML hash after accounting for the OAI response timestamp and [one reviewed archive update](../../docs/ml-paper-access.md#dreadnoughtus-archive-metadata). Investigate any other difference before changing a pin.
+Install [uv](https://docs.astral.sh/uv/getting-started/installation/) and Node.js 24 or newer. Use [the full demo](../../README.md#run-locally) to run the app. To prepare and test just the reader, run the following from the root.
 
 ```sh
-set -e
-uv sync --locked
-.venv/bin/python -m dinowiki_ml.corpus
-.venv/bin/python -m dinowiki_ml.corpus --catalog
-for model in minilm bge; do
-  .venv/bin/python -m dinowiki_ml.embeddings provision "$model"
-  .venv/bin/python -m dinowiki_ml.embeddings build "$model"
-  .venv/bin/python -m dinowiki_ml.embeddings build "$model" --catalog
-  .venv/bin/python -m dinowiki_ml.embeddings build "$model" --catalog --include-supplementary
-done
-.venv/bin/python -m dinowiki_ml.papers fetch
-.venv/bin/python -m dinowiki_ml.papers verify
-.venv/bin/python -m dinowiki_ml.paper_passages build
-.venv/bin/python -m dinowiki_ml.embeddings build minilm --literature
-.venv/bin/python -m dinowiki_ml.embeddings build bge --literature
-uv run --locked pytest
+npm ci
+npm run setup:reader
+uv run --directory services/ml --locked pytest
 ```
+
+[Reader setup](../../scripts/prepare-reader.sh) uses the pinned Python 3.12 environment, two encoders from Hugging Face and 15 public XML records from [PubMed Central’s OAI-PMH API](https://pmc.ncbi.nlm.nih.gov/tools/oai/). The sixteenth source is the tracked Dataset S1 selection. The downloader retries temporary PMC failures up to four times. Rerun setup after an interruption to resume from verified receipts.
+
+For offline reproduction, use verified `.models/minilm`, `.models/bge` and `.cache/papers-oai` from a provisioned checkout of this version. Keep these directories local. The build checks each raw file against its receipt and reproduces the full pinned XML hash after accounting for the OAI response timestamp and [one reviewed archive update](../../docs/ml-paper-access.md#dreadnoughtus-archive-metadata). Investigate any other difference before changing a pin.
 
 Missing required reader fixtures fail the suite. The optional visual index is separate. Start the service from `services/ml` with the following command.
 
@@ -69,11 +56,11 @@ From `services/ml`, run these commands to rebuild just the expanded indexes afte
 
 The expanded indexes reuse vectors from the current dossier catalog and the frozen descriptions. Run `.venv/bin/python -m dinowiki_ml.supplements` to reproduce `sources/pbdb-descriptions.json` from the checked-in PBDB snapshot. A mismatch makes expanded search unavailable until the source and freeze agree. Query `/health` for supplementary readiness, count and version.
 
-The GUI requests `include_supplementary: true` on `/search/text`. API callers can also select `filters.review_layer = "supplementary"` or request the `description` record type. Ask draws from the published dossier corpus and quotes the source text with its limitations.
+For direct API searches, set `include_supplementary: true` on `/search/text`. You can also select `filters.review_layer = "supplementary"` or request the `description` record type. Ask draws from the published dossier corpus and quotes the source text with its limitations.
 
 ## Local paper search
 
-The current paper corpus contains 624 passages from 16 papers.
+The current paper corpus contains 624 passages and data entries from 15 articles and one dataset.
 
 From `services/ml`, fetch the eligible articles once and verify their local bytes. The paper corpus can then be rebuilt and searched offline with the pinned tokenizers.
 
